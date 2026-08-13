@@ -1,0 +1,29 @@
+{"timestamp":"2026-08-13T14:46:20.9264298+08:00","action":"create","task_id":1,"detail":"测试任务：验证看板是否正常"}
+{"timestamp":"2026-08-13T14:49:27.8485812+08:00","action":"move","task_id":1,"detail":"backlog -\u003e done"}
+{"timestamp":"2026-08-13T14:49:43.1024549+08:00","action":"delete","task_id":1,"detail":"测试任务：验证看板是否正常"}
+{"timestamp":"2026-08-13T15:11:09.1933769+08:00","action":"create","task_id":2,"detail":"初始化 git 仓库并验证 worktree 认领工作流"}
+{"timestamp":"2026-08-13T15:12:05.3699936+08:00","action":"create","task_id":3,"detail":"落盘 LICENSE(AGPL-3.0) 并记录合规要点"}
+{"timestamp":"2026-08-13T15:12:05.5025325+08:00","action":"create","task_id":4,"detail":"精读 Pi：三层包与扩展机制"}
+{"timestamp":"2026-08-13T15:12:05.640988+08:00","action":"create","task_id":5,"detail":"精读 Proma 源码：工作区/Skills/MCP/主进程服务拆分"}
+{"timestamp":"2026-08-13T15:12:05.7673713+08:00","action":"create","task_id":6,"detail":"精读 OpenHands：Agent/Runtime/State 分层"}
+{"timestamp":"2026-08-13T15:12:05.897254+08:00","action":"create","task_id":7,"detail":"精读 Happy：daemon / CLI wrapper / E2E / 权限流"}
+{"timestamp":"2026-08-13T15:12:06.0467303+08:00","action":"create","task_id":8,"detail":"ACP 规范精读并评估是否作为一等对接协议"}
+{"timestamp":"2026-08-13T15:12:06.1851597+08:00","action":"create","task_id":9,"detail":"MCP 2026-07-28 规范精读并锁定目标版本"}
+{"timestamp":"2026-08-13T15:12:06.3279054+08:00","action":"create","task_id":10,"detail":"实测官方 Claude Remote Control 与 Happy，产出边界对比"}
+{"timestamp":"2026-08-13T15:12:25.1026442+08:00","action":"create","task_id":11,"detail":"按 2026-07-28 spec 跑通一个最小 MCP server"}
+{"timestamp":"2026-08-13T15:12:25.2453266+08:00","action":"create","task_id":12,"detail":"汇总产出《一页架构笔记》"}
+{"timestamp":"2026-08-13T15:12:47.5821939+08:00","action":"create","task_id":13,"detail":"ADR-001 建设范围决策：三层全建 vs 收窄控制面"}
+{"timestamp":"2026-08-13T15:12:49.1529738+08:00","action":"edit","task_id":12,"detail":"阶段0 汇总产出 architecture-notes 一页架构笔记"}
+{"timestamp":"2026-08-13T15:13:23.1450516+08:00","action":"create","task_id":14,"detail":"ADR-002 模块清单与接口契约"}
+{"timestamp":"2026-08-13T15:13:23.2777554+08:00","action":"create","task_id":15,"detail":"搭建仓库骨架（monorepo / packages 划分）"}
+{"timestamp":"2026-08-13T15:13:23.4223314+08:00","action":"create","task_id":16,"detail":"会话事件总线接口定义"}
+{"timestamp":"2026-08-13T15:13:23.6384002+08:00","action":"create","task_id":17,"detail":"权限门 / 工具批准状态机设计"}
+{"timestamp":"2026-08-13T15:13:37.7061422+08:00","action":"edit","task_id":16,"detail":"会话事件总线接口定义 session event bus"}
+{"timestamp":"2026-08-13T15:13:37.8428274+08:00","action":"edit","task_id":17,"detail":"权限门 permission gate 与工具批准状态机设计"}
+{"timestamp":"2026-08-13T15:13:38.0220411+08:00","action":"edit","task_id":12,"detail":"阶段0 汇总产出 architecture-notes 一页架构笔记"}
+{"timestamp":"2026-08-13T15:13:38.7450515+08:00","action":"claim","task_id":2,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:13:38.7595784+08:00","action":"move","task_id":2,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:14:11.6921074+08:00","action":"claim","task_id":3,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:14:11.7053236+08:00","action":"move","task_id":3,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:14:57.7603117+08:00","action":"edit","task_id":3,"detail":"落盘 LICENSE(AGPL-3.0) 并记录合规要点"}
+{"timestamp":"2026-08-13T15:15:40.9582577+08:00","action":"edit","task_id":2,"detail":"初始化 git 仓库并验证 worktree 认领工作流"}
