@@ -76,21 +76,45 @@ export function createPiChatStream(options: {
   };
 }
 
-/** OpenAI + Anthropic via env keys (ADR-002: do not invent a provider layer). */
-export async function createEnvPiChatStream(): Promise<ChatStream> {
+export const NO_CHAT_PROVIDER =
+  "no pi-ai provider configured (set OPENAI_API_KEY or ANTHROPIC_API_KEY)";
+
+export interface ChatModelInfo {
+  id: string;
+  name: string;
+  provider: string;
+}
+
+function envModels(): Models {
   const models = createModels();
   models.setProvider(openaiProvider());
   models.setProvider(anthropicProvider());
+  return models;
+}
+
+export async function listEnvPiModels(): Promise<ChatModelInfo[]> {
+  const available = await envModels().getAvailable();
+  return available.map((model) => ({
+    id: model.id,
+    name: model.name,
+    provider: model.provider,
+  }));
+}
+
+/** OpenAI + Anthropic via env keys (ADR-002: do not invent a provider layer). */
+export async function createEnvPiChatStream(
+  modelId?: string,
+): Promise<ChatStream> {
+  const models = envModels();
   const available = await models.getAvailable();
-  const model = available[0];
+  if (available.length === 0) {
+    throw new Error(NO_CHAT_PROVIDER);
+  }
+  const model = modelId
+    ? available.find((row) => row.id === modelId)
+    : available[0];
   if (!model) {
-    return async function* () {
-      yield {
-        type: "error",
-        error:
-          "no pi-ai provider configured (set OPENAI_API_KEY or ANTHROPIC_API_KEY)",
-      };
-    };
+    throw new Error(`unknown chat model: ${modelId}`);
   }
   return createPiChatStream({ models, model });
 }

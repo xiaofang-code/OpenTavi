@@ -1,5 +1,6 @@
 type Workspace = { id: string; name: string; projectRootPath: string | null };
 type Session = { id: string; workspaceId: string; kind: string };
+type ChatModel = { id: string; name: string; provider: string };
 type BusEvent = {
   seq: number;
   type: string;
@@ -10,8 +11,17 @@ const events: BusEvent[] = [];
 let workspaces: Workspace[] = [];
 let workspaceId = "";
 let kind: "agent" | "chat" = "agent";
+let models: ChatModel[] = [];
+let modelId = "";
 let session: Session | undefined;
 let source: EventSource | undefined;
+
+function chatHint(): string {
+  if (models.length === 0) {
+    return "Chat 不可用：设置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY。";
+  }
+  return "ChatPath → pi-ai.stream。不经权限门。";
+}
 
 async function api(path: string, init?: RequestInit) {
   const res = await fetch(path, {
@@ -93,7 +103,17 @@ function render(): void {
         <h2>Mode</h2>
         <button id="mode-agent" class="${kind === "agent" ? "active" : ""}">Agent</button>
         <button id="mode-chat" class="${kind === "chat" ? "active" : ""}">Chat</button>
-        <p class="meta">${kind === "chat" ? "ChatPath → pi-ai.stream。不经权限门。" : "RuntimeAdapter + PermissionGate。"}</p>
+        <p class="meta">${kind === "chat" ? chatHint() : "RuntimeAdapter + PermissionGate。"}</p>
+        ${
+          kind === "chat" && models.length
+            ? `<select id="model">${models
+                .map(
+                  (m) =>
+                    `<option value="${m.id}" ${m.id === modelId ? "selected" : ""}>${m.provider} / ${m.name}</option>`,
+                )
+                .join("")}</select>`
+            : ""
+        }
       </div>
       <div class="perm">
         <h2>Permission</h2>
@@ -153,6 +173,9 @@ function render(): void {
   app.querySelector("#mode-chat")?.addEventListener("click", () => {
     if (workspaceId) void selectWorkspace(workspaceId, "chat");
   });
+  app.querySelector("#model")?.addEventListener("change", (event) => {
+    modelId = (event.target as HTMLSelectElement).value;
+  });
   app.querySelector("#send")?.addEventListener("click", () => {
     const draft = app.querySelector<HTMLTextAreaElement>("#draft");
     const text = draft?.value.trim() ?? "";
@@ -160,7 +183,9 @@ function render(): void {
     const path = kind === "chat" ? "chat" : "prompt";
     void api(`/api/sessions/${encodeURIComponent(session.id)}/${path}`, {
       method: "POST",
-      body: JSON.stringify({ text }),
+      body: JSON.stringify(
+        kind === "chat" ? { text, modelId: modelId || undefined } : { text },
+      ),
     });
     if (draft) draft.value = "";
   });
@@ -181,6 +206,9 @@ function render(): void {
 }
 
 async function boot(): Promise<void> {
+  const catalog = await api("/api/models");
+  models = catalog.models as ChatModel[];
+  modelId = models[0]?.id ?? "";
   const data = await api("/api/workspaces");
   workspaces = data.workspaces as Workspace[];
   if (workspaces[0]) await selectWorkspace(workspaces[0].id);

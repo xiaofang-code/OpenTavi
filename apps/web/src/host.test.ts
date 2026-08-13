@@ -198,3 +198,37 @@ test("chat path streams via injected pi-ai adapter and refuses agent sessions", 
     await host.close();
   }
 });
+
+test("missing chat provider is a 400 and /api/models lists what env has", async () => {
+  const home = mkdtempSync(join(tmpdir(), "opentavi-webhost-models-"));
+  const host = await createWebHost({ homeDir: home });
+  try {
+    const models = await fetch(`${host.url}/api/models`).then((r) => r.json());
+    assert.ok(Array.isArray(models.models));
+    const workspaces = await fetch(`${host.url}/api/workspaces`).then((r) =>
+      r.json(),
+    );
+    const chatSession = await fetch(`${host.url}/api/sessions`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        workspaceId: workspaces.workspaces[0].id,
+        kind: "chat",
+      }),
+    }).then((r) => r.json());
+    const res = await fetch(`${host.url}/api/sessions/${chatSession.id}/chat`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: "hi" }),
+    });
+    if (models.models.length === 0) {
+      assert.equal(res.status, 400);
+      const body = await res.json();
+      assert.match(String(body.error), /OPENAI_API_KEY|ANTHROPIC_API_KEY/);
+    } else {
+      assert.equal(res.status, 200);
+    }
+  } finally {
+    await host.close();
+  }
+});
