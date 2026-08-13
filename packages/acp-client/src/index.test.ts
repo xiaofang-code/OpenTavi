@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { createEventBus } from "@opentavi/event-bus";
 import { createPermissionGate } from "@opentavi/permission";
 import {
@@ -11,7 +11,10 @@ import {
   projectAcpUpdate,
 } from "./index.ts";
 
-const fixture = join(dirname(fileURLToPath(import.meta.url)), "fixture-agent.mjs");
+const fixture = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "fixture-agent.mjs",
+);
 
 test("ACP client is locked to protocol v1", () => {
   assert.equal(ACP_PROTOCOL, 1);

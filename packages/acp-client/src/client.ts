@@ -5,8 +5,8 @@ import {
   methods,
   ndJsonStream,
   PROTOCOL_VERSION,
-  type SessionNotification,
   type RequestPermissionRequest,
+  type SessionNotification,
 } from "@agentclientprotocol/sdk";
 import type { EventBus, SessionId } from "@opentavi/event-bus";
 import type { PermissionGate } from "@opentavi/permission";
