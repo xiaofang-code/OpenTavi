@@ -1,10 +1,12 @@
 ---
 id: 7
 title: 精读 Happy：daemon / CLI wrapper / E2E / 权限流
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T15:12:05.8932517+08:00
-updated: 2026-08-13T15:12:05.8932517+08:00
+updated: 2026-08-13T15:28:25.1588665+08:00
+started: 2026-08-13T15:26:16.4300171+08:00
+completed: 2026-08-13T15:28:25.163421+08:00
 tags:
     - research
     - remote
@@ -29,3 +31,9 @@ class: standard
 参考对照 Happier https://github.com/happier-dev/happier （MIT，Happy 贡献者分叉，多 agent + 可自托管）
 
 产出：docs/notes/happy.md
+
+[[2026-08-13]] Thu 15:26
+Claimed by grok-dev-2. Worktree: ../kanban-md-task-7 branch task/7-happy-notes. Cloning slopus/happy.
+
+[[2026-08-13]] Thu 15:28
+Done by grok-dev-2. Notes: docs/notes/happy.md. Wrapper must use structured SDK not PTY. Daemon = machine presence + spawn. E2E keys on device. Permission = canUseTool hang + mobile resolve. Self-host relay required.

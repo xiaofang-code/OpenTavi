@@ -49,3 +49,18 @@
 {"timestamp":"2026-08-13T15:26:05.8046865+08:00","action":"edit","task_id":4,"detail":"精读 Pi：三层包与扩展机制"}
 {"timestamp":"2026-08-13T15:26:05.8205697+08:00","action":"release","task_id":4,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:26:05.969871+08:00","action":"move","task_id":4,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:26:16.4327954+08:00","action":"claim","task_id":7,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:26:16.4468397+08:00","action":"move","task_id":7,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:26:26.4329803+08:00","action":"edit","task_id":7,"detail":"精读 Happy：daemon / CLI wrapper / E2E / 权限流"}
+{"timestamp":"2026-08-13T15:27:12.445555+08:00","action":"edit","task_id":6,"detail":"精读 OpenHands：Agent/Runtime/State 分层"}
+{"timestamp":"2026-08-13T15:27:23.7523081+08:00","action":"edit","task_id":5,"detail":"精读 Proma 源码：工作区/Skills/MCP/主进程服务拆分"}
+{"timestamp":"2026-08-13T15:27:23.8956102+08:00","action":"edit","task_id":5,"detail":"精读 Proma 源码：工作区/Skills/MCP/主进程服务拆分"}
+{"timestamp":"2026-08-13T15:27:23.9175433+08:00","action":"release","task_id":5,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:27:24.0613673+08:00","action":"move","task_id":5,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:27:39.2594843+08:00","action":"claim","task_id":8,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:27:39.276956+08:00","action":"move","task_id":8,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:27:51.389205+08:00","action":"edit","task_id":8,"detail":"ACP 规范精读并评估是否作为一等对接协议"}
+{"timestamp":"2026-08-13T15:28:24.8829667+08:00","action":"edit","task_id":7,"detail":"精读 Happy：daemon / CLI wrapper / E2E / 权限流"}
+{"timestamp":"2026-08-13T15:28:25.0086994+08:00","action":"edit","task_id":7,"detail":"精读 Happy：daemon / CLI wrapper / E2E / 权限流"}
+{"timestamp":"2026-08-13T15:28:25.0285033+08:00","action":"release","task_id":7,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:28:25.1644993+08:00","action":"move","task_id":7,"detail":"in-progress -\u003e done"}
