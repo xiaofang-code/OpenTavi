@@ -36,3 +36,31 @@
 ## 新卡
 
 见看板 **#42**（接通 Daemon–Bridge–PWA）。休眠/真机留给有设备后再开。
+
+---
+
+# 第二轮（#48，复验 #42）
+
+日期：2026-08-13。执行：grok-dev-2。  
+方法：两个独立 `fetch` 客户端打 Daemon HTTP（`/inject` + `/events`），并读 `apps/pwa/src/main.ts`。**没有**打开两个浏览器 profile / 真机。
+
+## 手册四条
+
+| 标准 | 结论 | 证据 |
+|---|---|---|
+| 另一浏览器看到本机会话并双向发消息 | **FAIL（产品）** | `pwa.usesInProcessPort=true`，`pwa.usesHttpRemotePort=false`。UI 仍是进程内 stub 会话。#42 的 `createHttpRemotePort` 未接到 `main.ts`。 |
+| 远程批准 / 拒绝 | **FAIL（产品）** | PWA 批准按钮仍打本进程 bus。Daemon 路径没有权限 UI。 |
+| `fromSeq` 续订 | **PASS（Daemon HTTP）** | 客户端 A `POST /inject` 密文 `message.user`；客户端 B `GET /events?fromSeq=0` 解出 `session.started` + `message.user`。 |
+| relay 读不到 payload | **PASS（本机信封）** | `daemon.inject.wireHasPlaintext=false`，`daemon.poll.wireHasPlaintext=false`。没有独立中继进程。 |
+
+## 附加
+
+| 项 | 结论 |
+|---|---|
+| 休眠唤醒 | **未测** |
+| 超时策略 | 不变：权限 5 分钟默认拒绝；无会话级 10 分钟踢线 |
+| 远程 UI 必现权限（#60385） | **FAIL（产品）** | PWA 未连 Daemon，看不到本机 `permission.requested` |
+
+阶段 3 **仍不能**整体通过。Daemon 密文 HTTP 可用，遥控器页面没接上。
+
+跟进：#52（PWA `main.ts` 改 `createHttpRemotePort`，两 profile 对同一 Daemon）。
