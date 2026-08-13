@@ -1,4 +1,5 @@
 import type { EventBus, EventType, SessionId } from "@opentavi/event-bus";
+import type { McpHost, PiCustomTool } from "@opentavi/mcp-host";
 import type { PermissionGate } from "@opentavi/permission";
 import type { SessionRecord } from "@opentavi/session";
 import type { SkillsDirs } from "./skills.js";
@@ -37,6 +38,7 @@ export type PiSessionFactory = (input: {
   session: SessionRecord;
   cwd?: string;
   additionalSkillPaths?: string[];
+  customTools?: PiCustomTool[];
   beforeToolCall: (toolName: string, args: unknown) => Promise<boolean>;
   onEvent: (event: PiAgentEvent) => void;
 }) => Promise<PiSessionHandle>;
@@ -46,6 +48,7 @@ export interface RuntimeAdapterOptions {
   gate: PermissionGate;
   createSession: PiSessionFactory;
   skillsDirs?: SkillsDirs;
+  mcpHost?: Pick<McpHost, "listTools">;
 }
 
 /**
@@ -131,9 +134,13 @@ export function createRuntimeAdapter(
       const additionalSkillPaths = options.skillsDirs
         ? await options.skillsDirs.listSkillPaths(session.workspaceId)
         : [];
+      const customTools = options.mcpHost
+        ? await options.mcpHost.listTools(session.workspaceId)
+        : [];
       const handle = await options.createSession({
         session,
         additionalSkillPaths,
+        customTools,
         beforeToolCall: (toolName, args) =>
           beforeToolCall(session.id, toolName, args),
         onEvent: (event) => {
@@ -190,6 +197,7 @@ export {
   PI_AGENT_EVENT_TYPES,
   PiSdkLoadError,
   PiSdkNotInstalledError,
+  toPiToolDefinitions,
 } from "./pi-session.js";
 
 /**

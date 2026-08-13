@@ -17,6 +17,7 @@
   "dependencies": {
     "@opentavi/chat": "*",
     "@opentavi/event-bus": "*",
+    "@opentavi/mcp-host": "*",
     "@opentavi/permission": "*",
     "@opentavi/runtime": "*",
     "@opentavi/session": "*",

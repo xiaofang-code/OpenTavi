@@ -9,6 +9,7 @@ import {
   createEnvPiChatStream,
 } from "@opentavi/chat";
 import { createEventBus, type EventBus } from "@opentavi/event-bus";
+import { createMcpHost } from "@opentavi/mcp-host";
 import {
   createPermissionGate,
   type PermissionDecision,
@@ -105,6 +106,7 @@ export async function createWebApp(options: {
     gate,
     createSession: options.createSession ?? createDemoPiFactory(),
     skillsDirs: createSkillsDirs(workspace),
+    mcpHost: createMcpHost({ workspace }),
   });
 
   const chat = createChatPath({

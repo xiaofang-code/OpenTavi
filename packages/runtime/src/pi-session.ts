@@ -2,14 +2,16 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { StreamFn } from "@earendil-works/pi-agent-core";
-import type { Model } from "@earendil-works/pi-ai";
+import { type Model, Type } from "@earendil-works/pi-ai";
 import {
   createAgentSession,
   DefaultResourceLoader,
+  defineTool,
   getAgentDir,
   SessionManager,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
+import type { PiCustomTool } from "@opentavi/mcp-host";
 import type { PiSessionFactory, PiSessionHandle } from "./index.ts";
 
 export class PiSdkNotInstalledError extends Error {
@@ -68,6 +70,28 @@ export function isolatedAgentDir(): string {
   return mkdtempSync(join(tmpdir(), "opentavi-pi-agent-"));
 }
 
+export function toPiToolDefinitions(tools: PiCustomTool[]) {
+  return tools.map((tool) =>
+    defineTool({
+      name: tool.name,
+      label: tool.name,
+      description: tool.description,
+      parameters: Type.Record(Type.String(), Type.Unknown()),
+      prepareArguments: (args) =>
+        args && typeof args === "object" && !Array.isArray(args)
+          ? (args as Record<string, unknown>)
+          : {},
+      async execute(_toolCallId, params) {
+        const text = await tool.execute(params as Record<string, unknown>);
+        return {
+          content: [{ type: "text" as const, text }],
+          details: {},
+        };
+      },
+    }),
+  );
+}
+
 export function createPiSessionFactory(options?: {
   model?: Model<"openai-completions">;
   agentDir?: string;
@@ -86,11 +110,19 @@ export function createPiSessionFactory(options?: {
     });
     await loader.reload();
 
+    const customTools = toPiToolDefinitions(input.customTools ?? []);
     const { session } = await createAgentSession({
       cwd,
       agentDir,
       model: options?.model,
-      tools: ["read", "bash", "edit", "write"],
+      tools: [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        ...customTools.map((tool) => tool.name),
+      ],
+      customTools,
       sessionManager: SessionManager.inMemory(cwd),
       settingsManager,
       resourceLoader: loader,

@@ -12,6 +12,7 @@
     { "path": "../../packages/session" },
     { "path": "../../packages/workspace" },
     { "path": "../../packages/runtime" },
+    { "path": "../../packages/mcp-host" },
     { "path": "../../packages/chat" }
   ]
 }

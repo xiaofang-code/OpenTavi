@@ -153,3 +153,67 @@ test("adapter passes additionalSkillPaths into the Pi factory", async () => {
   });
   assert.deepEqual(received, ["/tmp/skills/foo"]);
 });
+
+test("adapter passes MCP customTools into the Pi factory", async () => {
+  const bus = createEventBus();
+  const gate = createPermissionGate({ policy: "always", bus });
+  let received: string[] | undefined;
+  const adapter = createRuntimeAdapter({
+    bus,
+    gate,
+    mcpHost: {
+      async listTools() {
+        return [
+          {
+            name: "mcp:demo/echo",
+            description: "echo",
+            inputSchema: {},
+            execute: async () => "ok",
+          },
+        ];
+      },
+    },
+    createSession: async (input) => {
+      received = input.customTools?.map((tool) => tool.name);
+      return {
+        async prompt() {},
+        subscribe() {
+          return () => undefined;
+        },
+      };
+    },
+  });
+  await adapter.start({
+    id: "s1",
+    kind: "agent",
+    workspaceId: "w1",
+    createdAt: new Date().toISOString(),
+  });
+  assert.deepEqual(received, ["mcp:demo/echo"]);
+});
+
+test("toPiToolDefinitions keeps mcp tool names for the permission gate", async () => {
+  const { toPiToolDefinitions } = await import("./pi-session.ts");
+  const defs = toPiToolDefinitions([
+    {
+      name: "mcp:minimal/echo",
+      description: "echo",
+      inputSchema: {},
+      async execute(args) {
+        return `echo: ${String(args.text ?? "")}`;
+      },
+    },
+  ]);
+  assert.equal(defs[0]?.name, "mcp:minimal/echo");
+  const result = await defs[0].execute(
+    "call-1",
+    { text: "ping" },
+    undefined,
+    undefined,
+    {} as never,
+  );
+  assert.equal(result.content[0]?.type, "text");
+  if (result.content[0]?.type === "text") {
+    assert.equal(result.content[0].text, "echo: ping");
+  }
+});
