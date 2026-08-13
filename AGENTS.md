@@ -8,7 +8,22 @@
 4. 认领后必须创建独立 git worktree，禁止直接在主目录修改代码
 5. 严格只完成当前认领的任务，禁止扩展范围
 
-## 核心原则
+## Dev Agent 连续工作规则（重要）
+当你完成当前任务后，必须自动执行以下循环：
+
+1. 把当前任务状态更新为 `done`（或 `review`）
+2. 释放认领：`kanban-md edit <ID> --release`
+3. 立即尝试认领下一个任务：
+   `kanban-md pick --claim <你的agent-id> --move in-progress`
+4. 如果成功认领到新任务，继续开发
+5. 如果没有可认领的任务，停下并明确报告：「当前没有更多可认领的任务」
+
+规则补充：
+- 一次只允许持有 1 个 in-progress 任务
+- 必须先完成并释放当前任务，才能认领下一个
+- 优先认领没有未完成依赖的任务
+
+## 核心原则（Karpathy 范式）
 - Think Before Coding
 - Simplicity First
 - Surgical Changes

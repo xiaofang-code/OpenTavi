@@ -215,3 +215,43 @@
 {"timestamp":"2026-08-13T15:56:57.1247313+08:00","action":"edit","task_id":27,"detail":"阶段3：PWA 控制面（列表/聊天/批准）"}
 {"timestamp":"2026-08-13T15:56:57.156728+08:00","action":"release","task_id":27,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:56:57.3372999+08:00","action":"move","task_id":27,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:57:20.8486261+08:00","action":"edit","task_id":23,"detail":"阶段2：Skills 目录加载接到 Pi ResourceLoader"}
+{"timestamp":"2026-08-13T15:57:20.9885595+08:00","action":"edit","task_id":23,"detail":"阶段2：Skills 目录加载接到 Pi ResourceLoader"}
+{"timestamp":"2026-08-13T15:57:21.0040763+08:00","action":"release","task_id":23,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:57:21.1596896+08:00","action":"move","task_id":23,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T16:06:49.5864005+08:00","action":"create","task_id":29,"detail":"A1 修复 typecheck：同步 package-lock 与 4 个编译错误"}
+{"timestamp":"2026-08-13T16:06:49.7414571+08:00","action":"create","task_id":30,"detail":"A2 修复 lint：37 个 biome errors 与行尾统一"}
+{"timestamp":"2026-08-13T16:06:49.8926557+08:00","action":"create","task_id":31,"detail":"A3 让 CI 真实生效：合流关卡"}
+{"timestamp":"2026-08-13T16:07:37.0195201+08:00","action":"create","task_id":32,"detail":"A4 ACP v1 Client 实现 acp-client"}
+{"timestamp":"2026-08-13T16:07:37.1874124+08:00","action":"create","task_id":33,"detail":"A5 ChatPath 最小实现 chat package"}
+{"timestamp":"2026-08-13T16:07:37.3438483+08:00","action":"create","task_id":34,"detail":"A6 双实现收敛：docs/design mjs 与 packages 定唯一真相源"}
+{"timestamp":"2026-08-13T16:07:37.492464+08:00","action":"create","task_id":35,"detail":"A8 spike 可复现：minimal-mcp-server 依赖锁定"}
+{"timestamp":"2026-08-13T16:07:37.6376234+08:00","action":"create","task_id":36,"detail":"A9 仓库卫生 gitignore 与待提交变更"}
+{"timestamp":"2026-08-13T16:08:12.7771724+08:00","action":"create","task_id":37,"detail":"A7 bridge pairing push 从原型提升为正式 package"}
+{"timestamp":"2026-08-13T16:08:12.9217111+08:00","action":"create","task_id":38,"detail":"A10 阶段2 验收：对照建设手册 6 条标准实测"}
+{"timestamp":"2026-08-13T16:08:24.538532+08:00","action":"create","task_id":39,"detail":"A11 阶段3 验收：远程接管实测"}
+{"timestamp":"2026-08-13T16:08:36.0783785+08:00","action":"create","task_id":40,"detail":"A12 ADR-003 v0.1 完成定义与 dogfooding 计划"}
+{"timestamp":"2026-08-13T16:10:26.6404921+08:00","action":"create","task_id":41,"detail":"A13 真实接入 Pi：安装 SDK 并核对事件名"}
+{"timestamp":"2026-08-13T16:10:49.3812638+08:00","action":"edit","task_id":38,"detail":"A10 阶段2 验收：对照建设手册 6 条标准实测"}
+{"timestamp":"2026-08-13T16:14:01.2187498+08:00","action":"claim","task_id":29,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T16:14:01.2345605+08:00","action":"move","task_id":29,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T16:14:02.0658917+08:00","action":"claim","task_id":31,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T16:14:02.0844633+08:00","action":"move","task_id":31,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T16:14:09.1800476+08:00","action":"edit","task_id":29,"detail":"A1 修复 typecheck：同步 package-lock 与 4 个编译错误"}
+{"timestamp":"2026-08-13T16:14:46.979683+08:00","action":"claim","task_id":30,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T16:14:46.9980241+08:00","action":"move","task_id":30,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T16:14:55.4203279+08:00","action":"edit","task_id":30,"detail":"A2 修复 lint：37 个 biome errors 与行尾统一"}
+{"timestamp":"2026-08-13T16:15:58.5132189+08:00","action":"edit","task_id":31,"detail":"A3 让 CI 真实生效：合流关卡"}
+{"timestamp":"2026-08-13T16:16:06.5201971+08:00","action":"edit","task_id":29,"detail":"A1 修复 typecheck：同步 package-lock 与 4 个编译错误"}
+{"timestamp":"2026-08-13T16:16:06.7341223+08:00","action":"edit","task_id":29,"detail":"A1 修复 typecheck：同步 package-lock 与 4 个编译错误"}
+{"timestamp":"2026-08-13T16:16:06.7616757+08:00","action":"release","task_id":29,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T16:16:06.982803+08:00","action":"move","task_id":29,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T16:16:09.4518131+08:00","action":"claim","task_id":32,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T16:16:09.4688083+08:00","action":"move","task_id":32,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T16:16:24.4851435+08:00","action":"edit","task_id":32,"detail":"A4 ACP v1 Client 实现 acp-client"}
+{"timestamp":"2026-08-13T16:17:40.3885028+08:00","action":"edit","task_id":30,"detail":"A2 修复 lint：37 个 biome errors 与行尾统一"}
+{"timestamp":"2026-08-13T16:17:40.5429952+08:00","action":"edit","task_id":30,"detail":"A2 修复 lint：37 个 biome errors 与行尾统一"}
+{"timestamp":"2026-08-13T16:17:40.5620506+08:00","action":"release","task_id":30,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T16:17:40.7271452+08:00","action":"move","task_id":30,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T16:17:42.7891863+08:00","action":"claim","task_id":41,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T16:17:42.8039958+08:00","action":"move","task_id":41,"detail":"backlog -\u003e in-progress"}
