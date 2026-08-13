@@ -1,16 +1,15 @@
 ---
 id: 46
 title: B1 清掉 22 个 lint 错误让 CI 真正全绿
-status: in-progress
+status: done
 priority: high
 created: 2026-08-13T17:18:33.0718565+08:00
-updated: 2026-08-13T17:22:47.1318094+08:00
+updated: 2026-08-13T17:27:49.2411956+08:00
 started: 2026-08-13T17:22:30.4175305+08:00
+completed: 2026-08-13T17:27:49.2545262+08:00
 tags:
     - fix
     - ci
-claimed_by: grok-dev-2
-claimed_at: 2026-08-13T17:22:47.1323442+08:00
 class: standard
 ---
 
@@ -33,3 +32,6 @@ class: standard
 
 [[2026-08-13]] Thu 17:22
 Claimed by grok-dev-2. Worktree: ../kanban-md-task-46. biome --write then fix deprecated biome.json key; confirm verify includes lint.
+
+[[2026-08-13]] Thu 17:27
+Done by grok-dev-2. biome migrate: rules.recommended -> rules.preset. Auto-fixed acp-client imports/format. typecheck+test+lint all 0. verify already includes lint. Merged task/46-lint-green.
