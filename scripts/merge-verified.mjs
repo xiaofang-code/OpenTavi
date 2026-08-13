@@ -33,8 +33,40 @@ if (current.stdout.trim() !== "main") {
 
 const dirty = git(["status", "--porcelain"]);
 if (dirty.status !== 0) fail(dirty.stderr || "git status failed");
-if (dirty.stdout.trim()) {
-  fail("working tree dirty; commit or stash before merge-verified");
+
+// The clean-tree rule exists so that stray work never rides into the merge commit.
+// Two refinements, both required to make the gate usable with concurrent agents:
+//
+//  1. STAGED changes are the actual hazard. `merge --no-commit` stages its result and
+//     the follow-up `git commit` commits the whole index, so anything already staged
+//     gets swept in. Always fatal.
+//  2. `kanban/**` is exempt when merely unstaged/untracked. kanban-md writes board
+//     state into board home continuously and does not commit it, so with several
+//     agents running the board is never clean — and a gate that can never pass is a
+//     gate that gets bypassed. Unstaged files are not in the index, so they cannot
+//     enter the merge commit; and if the merge itself would clobber one, git refuses
+//     on its own. (Hit live during #62: two other agents' cards were dirty.)
+const entries = dirty.stdout.split("\n").filter(Boolean);
+const pathOf = (line) => line.slice(3);
+const staged = entries.filter((l) => l[0] !== " " && l[0] !== "?");
+if (staged.length) {
+  fail(
+    `staged changes would be swept into the merge commit; commit or reset them first:\n${staged
+      .map((l) => `  ${l}`)
+      .join("\n")}`,
+  );
+}
+const codeDirty = entries.filter((l) => !pathOf(l).startsWith("kanban/"));
+if (codeDirty.length) {
+  fail(
+    `working tree dirty outside kanban/; commit or stash before merge-verified:\n${codeDirty
+      .map((l) => `  ${l}`)
+      .join("\n")}`,
+  );
+}
+const boardDirty = entries.length - codeDirty.length;
+if (boardDirty > 0) {
+  console.log(`  note: ignoring ${boardDirty} unstaged kanban/ file(s) — other agents' live board state`);
 }
 
 const hasBranch = git(["rev-parse", "--verify", branch]);

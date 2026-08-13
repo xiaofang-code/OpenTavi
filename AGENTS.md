@@ -46,6 +46,19 @@
 - 合流必须走：`npm run merge-verified -- <task-branch>`
   - 在 board home、当前分支是 `main`、工作区干净、任务分支**已包含最新 main**
   - 先 `merge --no-commit`，再跑 `verify`；红则 `merge --abort`，坏提交进不了 main
+
+### 「工作区干净」的确切含义
+
+多 agent 并发时 kanban-md 会不停往 board home 写看板状态且不提交，**board home 几乎永远不干净**。
+一个永远过不了的关卡等于没有关卡——大家会绕过它。所以判定收紧到真正的危险面：
+
+| 情况 | 判定 | 为什么 |
+|---|---|---|
+| 任何**已暂存**改动（含 `kanban/`） | **拒绝** | `merge --no-commit` 之后的 `git commit` 提交整个 index，暂存的东西会被卷进合流提交 |
+| `kanban/**` 未暂存 / 未跟踪 | **放行**（打印一行提示） | 不在 index 里，进不了合流提交；真要被 merge 覆盖时 git 自己会拒 |
+| 其他路径未暂存 / 未跟踪 | **拒绝** | 代码脏就是代码脏 |
+
+所以：**别的 agent 正在写的看板文件不再挡你合流，你自己 `git add` 过的东西一定挡。**
 - 禁止直接 `git merge` 到 `main`（会绕开关卡）
 - 钩子源在 **`.githooks/`**（`pre-commit` = typecheck，`pre-push` = verify），不是 `.git/hooks`。`npm run hooks:install` 把 `core.hooksPath` 指到这里。`.git/hooks/*.sample` 在 hooksPath 生效后不会跑。
 - 多 worktree：共用 `git-common-dir` 和同一条 `core.hooksPath`。在任意 worktree 装一次，全部生效。
