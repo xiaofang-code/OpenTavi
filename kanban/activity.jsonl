@@ -337,3 +337,9 @@
 {"timestamp":"2026-08-13T16:54:23.7192266+08:00","action":"edit","task_id":40,"detail":"A12 ADR-003 v0.1 完成定义与 dogfooding 计划"}
 {"timestamp":"2026-08-13T16:54:23.7349892+08:00","action":"release","task_id":40,"detail":"grok-dev-3"}
 {"timestamp":"2026-08-13T16:54:23.8986303+08:00","action":"move","task_id":40,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T16:54:29.0216236+08:00","action":"claim","task_id":44,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T16:54:29.0356884+08:00","action":"move","task_id":44,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:01:53.6803232+08:00","action":"edit","task_id":44,"detail":"A15 把 ChatPath 接到真实 pi-ai 并在 UI 提供 Chat 模式"}
+{"timestamp":"2026-08-13T17:01:53.8302593+08:00","action":"edit","task_id":44,"detail":"A15 把 ChatPath 接到真实 pi-ai 并在 UI 提供 Chat 模式"}
+{"timestamp":"2026-08-13T17:01:53.8445709+08:00","action":"release","task_id":44,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T17:01:53.9935363+08:00","action":"move","task_id":44,"detail":"in-progress -\u003e done"}
