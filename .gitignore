@@ -17,8 +17,11 @@ node_modules/
 dist/
 *.tsbuildinfo
 
-# Local agent/tool state
+# Local agent/tool state (session caches, not skills)
 .trinity/
+
+# Team skill trees are tracked: .agents/ .claude/ .cursor/ .grok/ .specify/
+# (kanban-md + speckit). Do not ignore them.
 
 # kanban-md runtime lock — board content (config.yml, tasks/, activity.jsonl) is tracked
 kanban/.lock
