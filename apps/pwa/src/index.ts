@@ -6,6 +6,7 @@ export type {
   SessionSummary,
 } from "./controller.js";
 export {
+  createHttpRemotePort,
   createInProcessPort,
   createRemoteController,
   deriveStatus,

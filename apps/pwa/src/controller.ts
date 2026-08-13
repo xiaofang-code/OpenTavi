@@ -156,7 +156,7 @@ export function createRemoteController(port: RemotePort) {
   };
 }
 
-/** In-process port. Bridge (#26) replaces this with a ciphertext adapter. */
+/** In-process port for unit tests. Production uses createHttpRemotePort. */
 export function createInProcessPort(
   bus: EventBus,
   sessions: SessionSummary[],
@@ -166,5 +166,80 @@ export function createInProcessPort(
     subscribe: (sessionId, fromSeq, cb) =>
       bus.subscribe(sessionId, fromSeq, cb),
     publish: (event) => bus.publish(event),
+  };
+}
+
+export function createHttpRemotePort(input: {
+  baseUrl: string;
+  key: { kid: string; key: Buffer };
+  fetch?: typeof fetch;
+}): RemotePort {
+  const fetchImpl = input.fetch ?? fetch;
+  let cached: SessionSummary[] = [];
+  const timers = new Set<ReturnType<typeof setInterval>>();
+
+  async function refreshList() {
+    const res = await fetchImpl(`${input.baseUrl}/list`);
+    const body = (await res.json()) as {
+      sessions?: Array<{ id: string; workspaceId?: string }>;
+    };
+    cached = (body.sessions ?? []).map((s) => ({
+      id: s.id,
+      title: s.workspaceId ?? s.id,
+      status: "running" as const,
+    }));
+  }
+
+  return {
+    listSessions: () => cached,
+    subscribe(sessionId, fromSeq, cb) {
+      let cursor = fromSeq;
+      const tick = async () => {
+        await refreshList();
+        const res = await fetchImpl(
+          `${input.baseUrl}/events?sessionId=${sessionId}&fromSeq=${cursor}`,
+        );
+        const body = (await res.json()) as { envelopes?: unknown[] };
+        const { open } = await import("@opentavi/bridge");
+        for (const raw of body.envelopes ?? []) {
+          const event = open(input.key, raw as Parameters<typeof open>[1]);
+          cursor = event.seq;
+          cb(event as BusEvent);
+        }
+      };
+      void tick();
+      const timer = setInterval(() => void tick(), 80);
+      timers.add(timer);
+      return () => {
+        clearInterval(timer);
+        timers.delete(timer);
+      };
+    },
+    publish(event) {
+      void (async () => {
+        const { seal } = await import("@opentavi/bridge");
+        const envelope = seal(input.key, {
+          seq: event.causeSeq ?? 0,
+          id: "pwa",
+          ts: new Date().toISOString(),
+          sessionId: event.sessionId,
+          type: event.type,
+          source: event.source,
+          payload: event.payload,
+          causeSeq: event.causeSeq,
+        });
+        await fetchImpl(`${input.baseUrl}/inject`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(envelope),
+        });
+      })();
+      return {
+        seq: 0,
+        id: "pending",
+        ts: new Date().toISOString(),
+        ...event,
+      };
+    },
   };
 }

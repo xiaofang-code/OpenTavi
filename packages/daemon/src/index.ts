@@ -8,6 +8,14 @@ import {
 import { createServer, type Server } from "node:http";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import {
+  type BridgeEnvelope,
+  generateSessionKey,
+  open,
+  type SessionKey,
+  seal,
+} from "@opentavi/bridge";
+import type { EventBus } from "@opentavi/event-bus";
 
 export interface DaemonState {
   pid: number;
@@ -31,6 +39,8 @@ export interface DaemonOptions {
   host?: string;
   port?: number;
   version?: string;
+  bus?: EventBus;
+  sessionKey?: SessionKey;
 }
 
 const VERSION = "0.0.0";
@@ -55,6 +65,8 @@ export function createDaemon(options: DaemonOptions = {}) {
   const lockPath = join(homeDir, "daemon.lock");
   const statePath = join(homeDir, "daemon.state.json");
   const sessions: DaemonSession[] = [];
+  const bus = options.bus;
+  const sessionKey = options.sessionKey ?? generateSessionKey();
   let server: Server | undefined;
   let port = options.port ?? 0;
 
@@ -96,13 +108,55 @@ export function createDaemon(options: DaemonOptions = {}) {
     url: string,
     body: unknown,
   ): Promise<{ status: number; json: unknown }> {
-    if (method === "GET" && url === "/status") {
+    const parsed = new URL(url, "http://127.0.0.1");
+    const path = parsed.pathname;
+    if (method === "GET" && path === "/status") {
       return { status: 200, json: writeState() };
     }
-    if (method === "GET" && url === "/list") {
+    if (method === "GET" && path === "/list") {
       return { status: 200, json: { sessions } };
     }
-    if (method === "POST" && url === "/spawn-session") {
+    if (method === "GET" && path === "/key") {
+      return {
+        status: 200,
+        json: {
+          kid: sessionKey.kid,
+          key: sessionKey.key.toString("base64url"),
+        },
+      };
+    }
+    if (method === "GET" && path === "/events") {
+      if (!bus) return { status: 501, json: { error: "no bus" } };
+      const sessionId = parsed.searchParams.get("sessionId") ?? "";
+      const fromSeq = Number(parsed.searchParams.get("fromSeq") ?? "0");
+      const envelopes: BridgeEnvelope[] = [];
+      for (let seq = fromSeq + 1; ; seq += 1) {
+        const event = bus.get(sessionId, seq);
+        if (!event) break;
+        envelopes.push(seal(sessionKey, event));
+      }
+      return { status: 200, json: { envelopes } };
+    }
+    if (method === "POST" && path === "/inject") {
+      if (!bus) return { status: 501, json: { error: "no bus" } };
+      try {
+        const event = open(sessionKey, body as BridgeEnvelope);
+        const published = bus.publish({
+          sessionId: event.sessionId,
+          type: event.type,
+          source: event.source as "user" | "agent" | "environment" | "system",
+          payload: event.payload,
+          causeSeq: event.causeSeq,
+        });
+        return { status: 200, json: { seq: published.seq } };
+      } catch (err) {
+        return {
+          status: 400,
+          json: { error: err instanceof Error ? err.message : "bad envelope" },
+        };
+      }
+    }
+    if (method === "POST" && path === "/spawn-session") {
       const input = (body ?? {}) as {
         workspaceId?: string;
         kind?: DaemonSession["kind"];
@@ -114,10 +168,16 @@ export function createDaemon(options: DaemonOptions = {}) {
         spawnedAt: new Date().toISOString(),
       };
       sessions.push(session);
+      bus?.publish({
+        sessionId: session.id,
+        type: "session.started",
+        source: "system",
+        payload: { reason: "create", workspaceId: session.workspaceId },
+      });
       writeState();
       return { status: 201, json: session };
     }
-    if (method === "POST" && url === "/stop-session") {
+    if (method === "POST" && path === "/stop-session") {
       const id = (body as { id?: string } | null)?.id;
       const idx = sessions.findIndex((s) => s.id === id);
       if (idx < 0) return { status: 404, json: { error: "not found" } };
@@ -125,7 +185,7 @@ export function createDaemon(options: DaemonOptions = {}) {
       writeState();
       return { status: 200, json: stopped };
     }
-    if (method === "POST" && url === "/stop") {
+    if (method === "POST" && path === "/stop") {
       queueMicrotask(() => void stop());
       return { status: 200, json: { stopping: true } };
     }
@@ -135,6 +195,15 @@ export function createDaemon(options: DaemonOptions = {}) {
   async function start(): Promise<DaemonState> {
     acquireLock();
     server = createServer((req, res) => {
+      if (req.method === "OPTIONS") {
+        res.writeHead(204, {
+          "access-control-allow-origin": "*",
+          "access-control-allow-headers": "content-type",
+          "access-control-allow-methods": "GET,POST,OPTIONS",
+        });
+        res.end();
+        return;
+      }
       const chunks: Buffer[] = [];
       req.on("data", (c) => chunks.push(c));
       req.on("end", () => {
@@ -154,7 +223,11 @@ export function createDaemon(options: DaemonOptions = {}) {
             req.url ?? "/",
             body,
           );
-          res.writeHead(result.status, { "content-type": "application/json" });
+          res.writeHead(result.status, {
+            "content-type": "application/json",
+            "access-control-allow-origin": "*",
+            "access-control-allow-headers": "content-type",
+          });
           res.end(JSON.stringify(result.json));
         })();
       });
