@@ -1,0 +1,140 @@
+import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { createWebHost } from "./host.ts";
+
+interface SseReader {
+  nextEvent(): Promise<Record<string, unknown>>;
+  close(): void;
+}
+
+async function openSse(url: string): Promise<SseReader> {
+  const ac = new AbortController();
+  const res = await fetch(url, {
+    headers: { accept: "text/event-stream" },
+    signal: ac.signal,
+  });
+  if (!res.ok || !res.body) {
+    throw new Error(`sse ${res.status}`);
+  }
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  return {
+    async nextEvent() {
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline) {
+        const idx = buf.indexOf("\n\n");
+        if (idx >= 0) {
+          const raw = buf.slice(0, idx);
+          buf = buf.slice(idx + 2);
+          const dataLine = raw
+            .split("\n")
+            .find((line) => line.startsWith("data: "));
+          if (!dataLine) continue;
+          return JSON.parse(dataLine.slice(6)) as Record<string, unknown>;
+        }
+        const { value, done } = await reader.read();
+        if (done) throw new Error("sse closed");
+        buf += dec.decode(value, { stream: true });
+      }
+      throw new Error("sse timeout");
+    },
+    close() {
+      ac.abort();
+    },
+  };
+}
+
+test("host lists real workspaces, prompts through the gate, and streams events", async () => {
+  const home = mkdtempSync(join(tmpdir(), "opentavi-webhost-"));
+  const host = await createWebHost({ homeDir: home });
+  const seen: string[] = [];
+  let sse: SseReader | undefined;
+  try {
+    const workspaces = await fetch(`${host.url}/api/workspaces`).then((r) =>
+      r.json(),
+    );
+    assert.ok(workspaces.workspaces.length >= 1);
+    const ws = workspaces.workspaces[0];
+
+    const session = await fetch(`${host.url}/api/sessions`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ workspaceId: ws.id, kind: "agent" }),
+    }).then((r) => r.json());
+    assert.equal(session.workspaceId, ws.id);
+
+    sse = await openSse(
+      `${host.url}/api/sessions/${session.id}/events?fromSeq=0`,
+    );
+
+    const prompt = fetch(`${host.url}/api/sessions/${session.id}/prompt`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: "hello" }),
+    });
+
+    let requestId: string | undefined;
+    while (!requestId) {
+      const event = await sse.nextEvent();
+      seen.push(String(event.type));
+      const payload = event.payload as { requestId?: string } | undefined;
+      if (event.type === "permission.requested" && payload?.requestId) {
+        requestId = payload.requestId;
+      }
+    }
+
+    await fetch(`${host.url}/api/sessions/${session.id}/permission`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ requestId, decision: "allow" }),
+    });
+    const prompted = await prompt;
+    assert.equal(prompted.status, 200);
+    while (!seen.includes("tool.completed")) {
+      const event = await sse.nextEvent();
+      seen.push(String(event.type));
+    }
+    assert.ok(seen.includes("message.user"));
+    assert.ok(seen.includes("permission.requested"));
+    assert.ok(seen.includes("permission.granted"));
+    assert.ok(seen.includes("tool.completed"));
+  } finally {
+    sse?.close();
+    await host.close();
+  }
+});
+
+test("workspaces and sessions persist across host restarts", async () => {
+  const home = mkdtempSync(join(tmpdir(), "opentavi-webhost-persist-"));
+  const host1 = await createWebHost({ homeDir: home });
+  const first = await fetch(`${host1.url}/api/workspaces`).then((r) =>
+    r.json(),
+  );
+  const ws = first.workspaces[0];
+  const session = await fetch(`${host1.url}/api/sessions`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ workspaceId: ws.id, kind: "agent" }),
+  }).then((r) => r.json());
+  await host1.close();
+
+  const host2 = await createWebHost({ homeDir: home });
+  try {
+    const listed = await fetch(
+      `${host2.url}/api/sessions?workspaceId=${encodeURIComponent(ws.id)}`,
+    ).then((r) => r.json());
+    assert.ok(
+      listed.sessions.some((row: { id: string }) => row.id === session.id),
+    );
+    const again = await fetch(`${host2.url}/api/workspaces`).then((r) =>
+      r.json(),
+    );
+    assert.equal(again.workspaces[0].id, ws.id);
+  } finally {
+    await host2.close();
+  }
+});

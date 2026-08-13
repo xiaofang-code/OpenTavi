@@ -5,11 +5,12 @@
     "rootDir": "src",
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["src/index.ts"],
+  "include": ["src/index.ts", "src/host.ts"],
   "references": [
     { "path": "../../packages/event-bus" },
     { "path": "../../packages/permission" },
     { "path": "../../packages/session" },
-    { "path": "../../packages/workspace" }
+    { "path": "../../packages/workspace" },
+    { "path": "../../packages/runtime" }
   ]
 }

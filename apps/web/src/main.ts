@@ -1,74 +1,99 @@
-import type { BusEvent, SessionId } from "@opentavi/event-bus";
-import { createEventBus } from "@opentavi/event-bus";
-import {
-  requestDemoPermission,
-  sendToPlaceholderRuntime,
-} from "./placeholder-runtime";
+type Workspace = { id: string; name: string; projectRootPath: string | null };
+type Session = { id: string; workspaceId: string; kind: string };
+type BusEvent = {
+  seq: number;
+  type: string;
+  payload: unknown;
+};
 
-const STUB_WORKSPACES = [
-  { id: "ws-demo", name: "demo", projectRootPath: "/workspace/demo" },
-  { id: "ws-notes", name: "notes", projectRootPath: "/workspace/notes" },
-];
-
-const bus = createEventBus();
-const sessions = new Map<string, SessionId>();
-let workspaceId = STUB_WORKSPACES[0].id;
-let unsubscribe: (() => void) | undefined;
 const events: BusEvent[] = [];
+let workspaces: Workspace[] = [];
+let workspaceId = "";
+let session: Session | undefined;
+let source: EventSource | undefined;
 
-function sessionFor(ws: string): SessionId {
-  let id = sessions.get(ws);
-  if (!id) {
-    id = `sess-${ws}`;
-    sessions.set(ws, id);
-    bus.publish({
-      sessionId: id,
-      type: "session.started",
-      source: "system",
-      payload: { reason: "create", workspaceId: ws },
-    });
+async function api(path: string, init?: RequestInit) {
+  const res = await fetch(path, {
+    ...init,
+    headers: { "content-type": "application/json", ...init?.headers },
+  });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error ?? res.statusText);
+  return body;
+}
+
+function requestIdOf(event: BusEvent): string | undefined {
+  const payload = event.payload;
+  if (payload && typeof payload === "object" && "requestId" in payload) {
+    return String((payload as { requestId: unknown }).requestId);
   }
-  return id;
+  return undefined;
+}
+
+async function selectWorkspace(id: string): Promise<void> {
+  workspaceId = id;
+  const listed = await api(
+    `/api/sessions?workspaceId=${encodeURIComponent(id)}`,
+  );
+  const existing = (listed.sessions as Session[])[0];
+  const created =
+    existing ??
+    (await api("/api/sessions", {
+      method: "POST",
+      body: JSON.stringify({ workspaceId, kind: "agent" }),
+    }));
+  session = created;
+  events.length = 0;
+  source?.close();
+  source = new EventSource(
+    `/api/sessions/${encodeURIComponent(created.id)}/events?fromSeq=0`,
+  );
+  source.onmessage = (msg) => {
+    events.push(JSON.parse(msg.data) as BusEvent);
+    render();
+  };
+  render();
 }
 
 function render(): void {
   const app = document.querySelector("#app");
   if (!app) return;
-  const sessionId = sessionFor(workspaceId);
   const pending = [...events]
     .reverse()
     .find((e) => e.type === "permission.requested");
+  const pendingId = pending ? requestIdOf(pending) : undefined;
   const resolved = pending
     ? events.some(
         (e) =>
           (e.type === "permission.granted" || e.type === "permission.denied") &&
-          e.causeSeq === pending.seq,
+          e.seq > pending.seq,
       )
     : true;
 
   app.innerHTML = `
     <aside>
       <h1>Workspaces</h1>
-      ${STUB_WORKSPACES.map(
-        (ws) => `
-        <button class="workspace${ws.id === workspaceId ? " active" : ""}" data-ws="${ws.id}">
+      ${workspaces
+        .map(
+          (ws) =>
+            `<button class="workspace${ws.id === workspaceId ? " active" : ""}" data-ws="${ws.id}">
           ${ws.name}
-          <div class="meta">${ws.projectRootPath}</div>
+          <div class="meta">${ws.projectRootPath ?? "(hosted)"}</div>
         </button>`,
-      ).join("")}
+        )
+        .join("")}
       <div class="perm">
         <h2>Permission</h2>
-        <button id="req-perm">请求占位批准</button>
-        <button id="grant" ${!pending || resolved ? "disabled" : ""}>批准</button>
-        <button id="deny" ${!pending || resolved ? "disabled" : ""}>拒绝</button>
-        <p class="meta">#17 状态机未接；按钮只往 EventBus 注入。</p>
+        <button id="grant" ${!pendingId || resolved ? "disabled" : ""}>批准</button>
+        <button id="deny" ${!pendingId || resolved ? "disabled" : ""}>拒绝</button>
+        <p class="meta">PermissionGate confirm_risky. bash 会挂起等你点。</p>
       </div>
     </aside>
     <main>
-      <h1>Session ${sessionId}</h1>
+      <h1>Session ${session?.id ?? "—"}</h1>
       <div class="messages" id="messages"></div>
       <div class="composer">
-        <textarea id="draft" placeholder="发一条消息到占位 Runtime"></textarea>
+        <textarea id="draft" placeholder="发一条消息（会走 RuntimeAdapter + 权限门）"></textarea>
         <button id="send">发送</button>
       </div>
     </main>
@@ -104,52 +129,42 @@ function render(): void {
   for (const btn of Array.from(
     app.querySelectorAll<HTMLButtonElement>("[data-ws]"),
   )) {
-    btn.addEventListener("click", () => {
-      workspaceId = btn.dataset.ws ?? workspaceId;
-      attach();
-    });
+    btn.addEventListener(
+      "click",
+      () => void selectWorkspace(btn.dataset.ws ?? ""),
+    );
   }
   app.querySelector("#send")?.addEventListener("click", () => {
     const draft = app.querySelector<HTMLTextAreaElement>("#draft");
     const text = draft?.value.trim() ?? "";
-    if (!text) return;
-    sendToPlaceholderRuntime(bus, sessionId, text);
+    if (!text || !session) return;
+    void api(`/api/sessions/${encodeURIComponent(session.id)}/prompt`, {
+      method: "POST",
+      body: JSON.stringify({ text }),
+    });
     if (draft) draft.value = "";
   });
-  app.querySelector("#req-perm")?.addEventListener("click", () => {
-    requestDemoPermission(bus, sessionId);
-  });
   app.querySelector("#grant")?.addEventListener("click", () => {
-    if (!pending || resolved) return;
-    bus.publish({
-      sessionId,
-      type: "permission.granted",
-      source: "user",
-      causeSeq: pending.seq,
-      payload: { decision: "allow" },
+    if (!session || !pendingId) return;
+    void api(`/api/sessions/${encodeURIComponent(session.id)}/permission`, {
+      method: "POST",
+      body: JSON.stringify({ requestId: pendingId, decision: "allow" }),
     });
   });
   app.querySelector("#deny")?.addEventListener("click", () => {
-    if (!pending || resolved) return;
-    bus.publish({
-      sessionId,
-      type: "permission.denied",
-      source: "user",
-      causeSeq: pending.seq,
-      payload: { decision: "deny" },
+    if (!session || !pendingId) return;
+    void api(`/api/sessions/${encodeURIComponent(session.id)}/permission`, {
+      method: "POST",
+      body: JSON.stringify({ requestId: pendingId, decision: "deny" }),
     });
   });
 }
 
-function attach(): void {
-  unsubscribe?.();
-  events.length = 0;
-  const sessionId = sessionFor(workspaceId);
-  unsubscribe = bus.subscribe(sessionId, 0, (event) => {
-    events.push(event);
-    render();
-  });
-  render();
+async function boot(): Promise<void> {
+  const data = await api("/api/workspaces");
+  workspaces = data.workspaces as Workspace[];
+  if (workspaces[0]) await selectWorkspace(workspaces[0].id);
+  else render();
 }
 
-attach();
+void boot();
