@@ -1,17 +1,16 @@
 ---
 id: 56
 title: C1 修复 main：daemon typecheck 错与 18 个 lint
-status: in-progress
+status: done
 priority: critical
 created: 2026-08-13T17:52:48.6336514+08:00
-updated: 2026-08-13T17:56:03.7300776+08:00
+updated: 2026-08-13T18:01:35.3140941+08:00
 started: 2026-08-13T17:56:03.7650234+08:00
+completed: 2026-08-13T18:01:35.3311051+08:00
 tags:
     - fix
     - ci
     - blocker
-claimed_by: grok-dev-3
-claimed_at: 2026-08-13T17:56:03.7300776+08:00
 class: standard
 ---
 
@@ -42,3 +41,6 @@ npm run verify 退出码 0（typecheck + test + lint 三条全绿）。
 测试当前 77 个、76 通过、0 失败、1 跳过，不要弄坏。
 
 本卡只修红，不要顺手重构。合流关卡为什么没挡住是 C2 的事。
+
+[[2026-08-13]] Thu 18:01
+Buffer.from(sessionKey.key).toString(base64url). biome --write on pwa main + host.test. npm run verify green: typecheck + 76 pass / 1 skip + lint 0. Merged task/56-fix-main-verify.
