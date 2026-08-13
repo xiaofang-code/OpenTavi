@@ -395,3 +395,18 @@
 {"timestamp":"2026-08-13T17:39:27.3715944+08:00","action":"move","task_id":49,"detail":"in-progress -\u003e review"}
 {"timestamp":"2026-08-13T17:39:27.3902715+08:00","action":"handoff","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
 {"timestamp":"2026-08-13T17:39:27.4068668+08:00","action":"release","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-13T17:39:59.1216486+08:00","action":"claim","task_id":53,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T17:39:59.152699+08:00","action":"move","task_id":53,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:43:10.0313126+08:00","action":"edit","task_id":52,"detail":"PWA main 改用 createHttpRemotePort 对接 Daemon"}
+{"timestamp":"2026-08-13T17:43:10.3419776+08:00","action":"edit","task_id":52,"detail":"PWA main 改用 createHttpRemotePort 对接 Daemon"}
+{"timestamp":"2026-08-13T17:43:10.3897233+08:00","action":"release","task_id":52,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T17:43:10.7395293+08:00","action":"move","task_id":52,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T17:43:29.5417181+08:00","action":"claim","task_id":49,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T17:43:29.5731256+08:00","action":"move","task_id":49,"detail":"review -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:44:17.1337098+08:00","action":"move","task_id":49,"detail":"in-progress -\u003e review"}
+{"timestamp":"2026-08-13T17:44:17.1501728+08:00","action":"handoff","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-13T17:44:17.1722428+08:00","action":"release","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-13T17:45:26.4405358+08:00","action":"edit","task_id":51,"detail":"Chat 多模型选择与密钥未配置时的可见失败"}
+{"timestamp":"2026-08-13T17:45:26.6194722+08:00","action":"edit","task_id":51,"detail":"Chat 多模型选择与密钥未配置时的可见失败"}
+{"timestamp":"2026-08-13T17:45:26.6390687+08:00","action":"release","task_id":51,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T17:45:26.8060364+08:00","action":"move","task_id":51,"detail":"in-progress -\u003e done"}
