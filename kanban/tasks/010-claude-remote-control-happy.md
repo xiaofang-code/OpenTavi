@@ -1,10 +1,12 @@
 ---
 id: 10
 title: 实测官方 Claude Remote Control 与 Happy，产出边界对比
-status: backlog
+status: done
 priority: medium
 created: 2026-08-13T15:12:06.3240432+08:00
-updated: 2026-08-13T15:12:06.3240432+08:00
+updated: 2026-08-13T15:31:38.0407987+08:00
+started: 2026-08-13T15:30:14.3106991+08:00
+completed: 2026-08-13T15:31:38.0451445+08:00
 tags:
     - spike
     - remote
@@ -28,3 +30,6 @@ class: standard
 - 官方 RC 自身也有未关 bug（如 #60385：MCP 写工具权限在 web UI 不出现）
 
 产出：docs/notes/remote-control-comparison.md —— 明确本项目能对标什么、不能接入什么、推送时机与安全边界怎么抄
+
+[[2026-08-13]] Thu 15:31
+Done by grok-dev-2. docs/notes/remote-control-comparison.md. Local: Claude Code 2.1.228 three RC entry points. No happy CLI, no phone 实测. Conclusion: cannot integrate official protocol; copy UX not channel; E2E+self-host relay.

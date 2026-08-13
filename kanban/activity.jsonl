@@ -75,3 +75,19 @@
 {"timestamp":"2026-08-13T15:30:05.3626517+08:00","action":"edit","task_id":9,"detail":"MCP 2026-07-28 规范精读并锁定目标版本"}
 {"timestamp":"2026-08-13T15:30:05.3816902+08:00","action":"release","task_id":9,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:30:05.5190692+08:00","action":"move","task_id":9,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:30:14.3127331+08:00","action":"claim","task_id":10,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:30:14.330517+08:00","action":"move","task_id":10,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:30:21.2023925+08:00","action":"claim","task_id":11,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:30:21.222081+08:00","action":"move","task_id":11,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:30:28.0446909+08:00","action":"edit","task_id":8,"detail":"ACP 规范精读并评估是否作为一等对接协议"}
+{"timestamp":"2026-08-13T15:30:28.1886491+08:00","action":"edit","task_id":8,"detail":"ACP 规范精读并评估是否作为一等对接协议"}
+{"timestamp":"2026-08-13T15:30:28.2029471+08:00","action":"release","task_id":8,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:30:28.3548002+08:00","action":"move","task_id":8,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:30:33.8116205+08:00","action":"claim","task_id":12,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:30:33.8263474+08:00","action":"move","task_id":12,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:30:46.5004084+08:00","action":"edit","task_id":12,"detail":"阶段0 汇总产出 architecture-notes 一页架构笔记"}
+{"timestamp":"2026-08-13T15:30:56.2179702+08:00","action":"edit","task_id":11,"detail":"按 2026-07-28 spec 跑通一个最小 MCP server"}
+{"timestamp":"2026-08-13T15:31:37.7633296+08:00","action":"edit","task_id":10,"detail":"实测官方 Claude Remote Control 与 Happy，产出边界对比"}
+{"timestamp":"2026-08-13T15:31:37.8965401+08:00","action":"edit","task_id":10,"detail":"实测官方 Claude Remote Control 与 Happy，产出边界对比"}
+{"timestamp":"2026-08-13T15:31:37.9178107+08:00","action":"release","task_id":10,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:31:38.0469641+08:00","action":"move","task_id":10,"detail":"in-progress -\u003e done"}
