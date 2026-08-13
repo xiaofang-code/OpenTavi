@@ -1,0 +1,9 @@
+{
+  "name": "OpenTavi Remote",
+  "short_name": "OpenTavi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "description": "Phone/web remote: session list, chat, permission approve."
+}

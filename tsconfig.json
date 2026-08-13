@@ -10,6 +10,7 @@
     { "path": "packages/acp-client" },
     { "path": "packages/chat" },
     { "path": "packages/daemon" },
-    { "path": "apps/web" }
+    { "path": "apps/web" },
+    { "path": "apps/pwa" }
   ]
 }
