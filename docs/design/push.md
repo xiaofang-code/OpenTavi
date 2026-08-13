@@ -1,5 +1,7 @@
 # 阶段 3 推送（完成 / 卡住 / 要决策）
 
+**实现真相源：** `packages/push`（`@opentavi/push`）。本文只保留设计说明。
+
 依据：ADR-001 C、`docs/architecture-notes.md` §4、`docs/notes/happy.md`、`docs/notes/remote-control-comparison.md`。  
 本卡只定 **何时叫醒遥控器、叫醒时带什么**。Daemon（#24）订阅总线后调用本模块；PWA（#27）拉收件箱或挂 Web Push。不在这里实现 Service Worker、VAPID 申请或中继 HTTP。
 
