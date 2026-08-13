@@ -28,6 +28,9 @@ export interface PiAgentEvent {
   args?: unknown;
   text?: string;
   error?: string;
+  isError?: boolean;
+  result?: unknown;
+  assistantMessageEvent?: { type?: string; delta?: string };
 }
 
 export type PiSessionFactory = (input: {
@@ -45,18 +48,22 @@ export interface RuntimeAdapterOptions {
   skillsDirs?: SkillsDirs;
 }
 
+/**
+ * Official `AgentEvent.type` values from @earendil-works/pi-agent-core 0.84.1.
+ * `text_delta` is NOT a top-level AgentEvent — it lives on
+ * `message_update.assistantMessageEvent`.
+ */
 const PI_TO_BUS: Record<string, EventType | undefined> = {
   agent_start: "session.started",
   agent_end: "session.ended",
+  turn_start: undefined,
+  turn_end: undefined,
   message_start: undefined,
   message_update: "message.delta",
   message_end: "message.agent",
-  text_delta: "message.delta",
   tool_execution_start: "tool.started",
   tool_execution_update: "tool.updated",
   tool_execution_end: "tool.completed",
-  tool_error: "tool.failed",
-  error: "error",
 };
 
 export function projectPiEvent(
@@ -67,15 +74,32 @@ export function projectPiEvent(
   source: "agent" | "environment" | "system";
   payload: unknown;
 } | null {
+  if (event.type === "tool_execution_end" && event.isError) {
+    return {
+      type: "tool.failed",
+      source: "environment",
+      payload: {
+        toolName: event.toolName,
+        args: event.args,
+        error: event.error ?? event.result,
+      },
+    };
+  }
+
   const type = PI_TO_BUS[event.type];
   if (!type) return null;
   const source =
     type.startsWith("tool.") || type === "error" ? "environment" : "agent";
+  const inner = event.assistantMessageEvent as
+    | { type?: string; delta?: string }
+    | undefined;
+  const text =
+    event.text ?? (inner?.type === "text_delta" ? inner.delta : undefined);
   return {
     type,
     source,
     payload: {
-      text: event.text,
+      text,
       toolName: event.toolName,
       args: event.args,
       error: event.error,
@@ -161,23 +185,28 @@ export function createRuntimeAdapter(
   };
 }
 
+export {
+  createPiSessionFactory,
+  PI_AGENT_EVENT_TYPES,
+  PiSdkLoadError,
+  PiSdkNotInstalledError,
+} from "./pi-session.js";
+
 /**
- * Dynamic import of official Pi SDK. Never spawn the `pi` CLI.
- * Callers that don't have the package installed should pass a test factory.
+ * Resolve the official Pi factory. Never spawn the `pi` CLI.
+ * Missing install vs load failure are distinct errors (no silent null).
  */
-export async function loadCreateAgentSession(): Promise<
-  ((opts: Record<string, unknown>) => Promise<PiSessionHandle>) | null
-> {
+export async function loadCreateAgentSession(): Promise<PiSessionFactory> {
+  const { createPiSessionFactory, PiSdkLoadError, PiSdkNotInstalledError } =
+    await import("./pi-session.js");
   try {
-    const mod = (await import(
-      /* @vite-ignore */ "@earendil-works/pi-coding-agent"
-    )) as {
-      createAgentSession?: (
-        opts: Record<string, unknown>,
-      ) => Promise<PiSessionHandle>;
-    };
-    return mod.createAgentSession ?? null;
-  } catch {
-    return null;
+    await import("@earendil-works/pi-coding-agent");
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === "ERR_MODULE_NOT_FOUND") {
+      throw new PiSdkNotInstalledError();
+    }
+    throw new PiSdkLoadError(err);
   }
+  return createPiSessionFactory();
 }

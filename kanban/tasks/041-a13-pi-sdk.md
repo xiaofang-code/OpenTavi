@@ -1,11 +1,12 @@
 ---
 id: 41
 title: A13 真实接入 Pi：安装 SDK 并核对事件名
-status: in-progress
+status: done
 priority: critical
 created: 2026-08-13T16:10:26.6283567+08:00
-updated: 2026-08-13T16:17:42.7540172+08:00
+updated: 2026-08-13T16:29:55.6782781+08:00
 started: 2026-08-13T16:17:42.7875844+08:00
+completed: 2026-08-13T16:29:55.6894443+08:00
 tags:
     - fix
     - runtime
@@ -14,8 +15,6 @@ tags:
     - blocker
 depends_on:
     - 29
-claimed_by: grok-dev-3
-claimed_at: 2026-08-13T16:17:42.7540172+08:00
 class: standard
 ---
 
@@ -42,3 +41,6 @@ ADR-001 的核心决策是「Runtime 收窄到 Pi」，但 Pi 从未安装过。
 验收：真实 Pi 跑通一轮 prompt → 工具调用 → 权限拦截 → 输出，总线事件齐全。
 
 阻塞 A10 阶段2 验收——Pi 不通则「多模型对话可用」「Agent 能读改文件执行命令」「能加载 Skill」三条验收标准全部不成立。
+
+[[2026-08-13]] Thu 16:29
+Done by grok-dev-3. Installed pi-ai/pi-agent-core/pi-coding-agent 0.84.1 as real deps. PI_TO_BUS matches AgentEvent (message_update + nested text_delta; tool_execution_end+isError). loadCreateAgentSession throws PiSdkNotInstalledError vs PiSdkLoadError. Integration tests: real createAgentSession + scripted stream, permission deny on bash. Deleted handwritten d.ts.
