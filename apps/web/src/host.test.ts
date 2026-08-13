@@ -270,7 +270,10 @@ test("missing chat provider is a 400 and /api/models lists what env has", async 
     if (models.models.length === 0) {
       assert.equal(res.status, 400);
       const body = await res.json();
-      assert.match(String(body.error), /OPENAI_API_KEY|ANTHROPIC_API_KEY|settings/);
+      assert.match(
+        String(body.error),
+        /OPENAI_API_KEY|ANTHROPIC_API_KEY|settings/,
+      );
     } else {
       assert.equal(res.status, 200);
     }

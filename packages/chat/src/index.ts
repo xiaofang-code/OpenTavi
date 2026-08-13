@@ -78,10 +78,10 @@ export {
 export {
   createFileCredentialStore,
   defaultHomeDir,
+  type OpenTaviSettings,
   readSettings,
   saveProviderApiKey,
   writeSettings,
-  type OpenTaviSettings,
 } from "./settings.js";
 
 export function createChatPath(options: CreateChatPathOptions): ChatPath {

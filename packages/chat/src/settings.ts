@@ -1,8 +1,4 @@
-import {
-  createCipheriv,
-  createDecipheriv,
-  randomBytes,
-} from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
@@ -47,7 +43,10 @@ export function writeSettings(
   mkdirSync(homeDir, { recursive: true });
   const path = join(homeDir, "settings.json");
   const tmp = `${path}.${process.pid}.tmp`;
-  writeFileSync(tmp, `${JSON.stringify({ ...settings, version: 1 }, null, 2)}\n`);
+  writeFileSync(
+    tmp,
+    `${JSON.stringify({ ...settings, version: 1 }, null, 2)}\n`,
+  );
   renameSync(tmp, path);
 }
 
