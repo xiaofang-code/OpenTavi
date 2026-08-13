@@ -10,6 +10,7 @@
     "build": "tsc -b",
     "typecheck": "tsc -b --pretty false",
     "test": "tsx --test packages/*/src/*.test.ts apps/*/src/*.test.ts",
+    "dev:web": "npm run dev -w @opentavi/web",
     "lint": "biome check ."
   },
   "engines": {

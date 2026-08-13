@@ -1,0 +1,89 @@
+:root {
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  background: #111;
+  color: #eee;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#app {
+  display: grid;
+  grid-template-columns: 220px 1fr 320px;
+  min-height: 100vh;
+}
+aside,
+main,
+section {
+  padding: 16px;
+}
+aside {
+  border-right: 1px solid #333;
+}
+section {
+  border-left: 1px solid #333;
+  overflow: auto;
+}
+h1,
+h2 {
+  font-size: 14px;
+  margin: 0 0 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9aa;
+}
+button,
+select,
+textarea {
+  font: inherit;
+  background: #1c1c1c;
+  color: inherit;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.workspace {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+}
+.workspace.active {
+  border-color: #6cf;
+}
+.composer {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.composer textarea {
+  flex: 1;
+  min-height: 64px;
+  resize: vertical;
+}
+.messages {
+  min-height: 240px;
+}
+.event {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #222;
+  white-space: pre-wrap;
+}
+.event .meta {
+  color: #888;
+}
+.perm {
+  margin-top: 16px;
+}
