@@ -56,9 +56,12 @@
 并行卡基于过期 `main` 时，单仓测试过不代表合流结果过。每个任务在 `merge-verified` 之前必须：
 
 1. 在任务 worktree：`git rebase main`（或 merge 最新 main）
-2. 再跑一次 `npm run verify`
-3. 只有退出码 0 才回 board home 执行 `npm run merge-verified -- <branch>`
-4. `merge-verified` 若发现分支落后 main，直接拒绝
+2. **`npm install`** —— 若 rebase 带进了新的 workspace 包，你的 `node_modules` 里没有它的链接，
+   typecheck 会报 `TS2307 Cannot find module '@opentavi/<新包>'`。这不是代码错，是依赖没重装。
+   （#62 rebase 上 #59 的 `@opentavi/memory` 时真实踩到。）
+3. 再跑一次 `npm run verify`
+4. 只有退出码 0 才回 board home 执行 `npm run merge-verified -- <branch>`
+5. `merge-verified` 若发现分支落后 main，直接拒绝
 
 修好单测不能代替这一步。
 
