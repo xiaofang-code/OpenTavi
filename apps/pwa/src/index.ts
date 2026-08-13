@@ -4,9 +4,9 @@ export type {
   PendingPermission,
   RemotePort,
   SessionSummary,
-} from "./controller.ts";
+} from "./controller.js";
 export {
   createInProcessPort,
   createRemoteController,
   deriveStatus,
-} from "./controller.ts";
+} from "./controller.js";

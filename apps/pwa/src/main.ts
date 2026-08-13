@@ -1,5 +1,5 @@
 import { createEventBus } from "@opentavi/event-bus";
-import { createInProcessPort, createRemoteController } from "./controller.ts";
+import { createInProcessPort, createRemoteController } from "./controller.js";
 
 const bus = createEventBus();
 const sessions = [
