@@ -479,3 +479,7 @@
 {"timestamp":"2026-08-13T18:24:40.0488291+08:00","action":"edit","task_id":61,"detail":"C8 投影其余 ACP session/update 并把工作区 MCP 交给外部 Agent"}
 {"timestamp":"2026-08-13T18:24:40.0657156+08:00","action":"release","task_id":61,"detail":"grok-dev-3"}
 {"timestamp":"2026-08-13T18:24:40.2390381+08:00","action":"move","task_id":61,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T18:30:14.6765315+08:00","action":"edit","task_id":60,"detail":"C7 本机设置落盘 pi-ai 密钥与模型目录"}
+{"timestamp":"2026-08-13T18:30:14.69159+08:00","action":"release","task_id":60,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T18:30:14.8607359+08:00","action":"move","task_id":60,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T18:30:15.0131914+08:00","action":"edit","task_id":60,"detail":"C7 本机设置落盘 pi-ai 密钥与模型目录"}
