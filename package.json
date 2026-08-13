@@ -12,6 +12,8 @@
     "test": "tsx --test packages/*/src/*.test.ts apps/*/src/*.test.ts scripts/*.test.mjs",
     "verify": "npm run typecheck && npm run test && npm run lint",
     "merge-verified": "node scripts/merge-verified.mjs",
+    "wt:prune": "node scripts/worktree-prune.mjs",
+    "status:board": "kanban-md context --sections in-progress,blocked --write-to docs/STATUS.md",
     "hooks:install": "node scripts/install-hooks.mjs",
     "prepare": "node scripts/install-hooks.mjs",
     "dev:web": "npm run dev -w @opentavi/web",

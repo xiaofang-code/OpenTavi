@@ -125,8 +125,8 @@ kanban-md show <ID>
 Create a worktree for the task branch from board home:
 
 ```bash
-git worktree add ../kanban-md-task-<ID> -b task/<ID>-<kebab-description>
-cd ../kanban-md-task-<ID>
+git worktree add ../.opentavi-wt/<ID>-<kebab-description> -b task/<ID>-<kebab-description>
+cd ../.opentavi-wt/<ID>-<kebab-description>
 ```
 
 Skip a worktree only for truly non-conflicting work (e.g., board-only changes or writing an untracked research report). If you touch tracked code/config, use a worktree.
@@ -207,11 +207,17 @@ git add kanban/config.yml kanban/tasks/
 git commit -m "chore(board): update task #<ID>"
 ```
 
-### 7) Optional cleanup
+### 7) Reclaim the worktree (mandatory — see AGENTS.md)
+
+`npm run merge-verified` already does this on success. Run it by hand only if you merged
+some other way, or if the directory was locked at merge time.
+
+Do NOT use bare `git worktree remove --force`: git only owns tracked files, so an untracked
+`node_modules/` survives and leaves an empty husk behind (27 accumulated by 2026-08-13).
 
 ```bash
-git worktree remove --force ../kanban-md-task-<ID>
-git branch -d task/<ID>-<kebab-description>
+npm run wt:prune                                 # sweep all reclaimable worktrees
+npm run wt:prune task/<ID>-<kebab-description>   # or just this one
 ```
 
 ## Blocked / Needs User Input (the “review and move on” rule)

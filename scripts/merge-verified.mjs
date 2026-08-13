@@ -5,6 +5,7 @@
  *   npm run merge-verified -- task/<id>-…
  */
 import { spawnSync } from "node:child_process";
+import { reclaim } from "./worktree-prune.mjs";
 
 function git(args, opts = {}) {
   const result = spawnSync("git", args, {
@@ -50,6 +51,28 @@ if (behindCount > 0) {
   );
 }
 
+// Knowledge-sedimentation check (AGENTS.md). Warns, never blocks: merge-verified runs
+// unattended in agent windows, so a prompt would hang and a hard reject would strand work.
+const changed = git(["diff", "--name-only", `main...${branch}`]);
+if (changed.status === 0) {
+  const files = changed.stdout.split("\n").filter(Boolean);
+  const touchedCode = files.some((f) => f.startsWith("packages/") || f.startsWith("apps/"));
+  const touchedDocs = files.some((f) => f.startsWith("docs/"));
+  if (touchedCode && !touchedDocs) {
+    console.warn(
+      [
+        "",
+        "  ⚠ 知识沉淀检查：本分支改了 packages/ 或 apps/，但没有动 docs/。",
+        "    合流不受阻，但请确认：",
+        "      · 卡里的设计推理是否已搬进 docs/（AGENTS.md「知识沉淀」第 2 条）",
+        "      · 是否动了 ADR-002 的契约而没走 ADR（第 3 条）",
+        "      · 若确实无文档产出，在任务卡写明「交付：无文档产出」+ 理由",
+        "",
+      ].join("\n"),
+    );
+  }
+}
+
 const merge = git(["merge", "--no-ff", "--no-commit", branch], { stdio: "inherit" });
 if (merge.status !== 0) {
   git(["merge", "--abort"], { stdio: "inherit" });
@@ -74,3 +97,11 @@ const commit = git(
 );
 if (commit.status !== 0) fail("verified merge commit failed", commit.status ?? 1);
 console.log(`merged ${branch} onto main after verify`);
+
+// Reclaim is mandatory (AGENTS.md). Never fatal — the merge already landed, and a
+// locked directory must not turn a green merge into a red exit code.
+const reclaimed = reclaim(branch);
+for (const note of reclaimed.notes) console.log(`  ${note}`);
+if (!reclaimed.ok) console.warn("  run `npm run wt:prune` once the directory is free");
+
+console.log("next: update docs/STATUS.md (阶段 / 健康度 / 下一步), then `npm run status:board`");

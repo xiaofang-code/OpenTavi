@@ -2,6 +2,15 @@
 
 本地优先的 Agent 工作台与 Runtime 底座：对话 / 工作区 / Skills / MCP，以及可插拔的 Agent 循环、权限与远程控制面。
 
+## 从哪读起
+
+| 你是 | 读这个 |
+|---|---|
+| 刚打开一个新窗口（Claude / Codex / Grok） | [`AGENTS.md`](./AGENTS.md) → [`docs/STATUS.md`](./docs/STATUS.md) → [`docs/README.md`](./docs/README.md) |
+| 想知道现在做到哪了 | [`docs/STATUS.md`](./docs/STATUS.md) |
+| 想理解为什么这么设计 | [`docs/README.md`](./docs/README.md)（知识库入口） |
+| 想动代码 | [`docs/adr/002-modules.md`](./docs/adr/002-modules.md) 契约 + [`docs/architecture.md`](./docs/architecture.md) 落地路径 |
+
 ## 开发
 
 需要 Node ≥ 22.19。模块边界见 [docs/adr/002-modules.md](docs/adr/002-modules.md)（不要按建设手册 §5 的旧骨架理解目录）。
@@ -30,9 +39,9 @@ npm run dev:web
 | `packages/chat` | 无副作用问答 |
 | `packages/daemon` | 本机常驻、会话登记、127.0.0.1 控制口 |
 
-阶段 3（daemon / pairing / bridge / PWA）未建包。`docs/architecture.md` 等位置预留给后续正文，现在不要空壳。
+阶段 3（daemon / pairing / bridge / PWA）未建包。
 
-看板永远在仓库根 `kanban/`。代码改动在任务 worktree，`kanban-md` 只在 board home 跑。
+看板永远在仓库根 `kanban/`。代码改动在任务 worktree，`kanban-md` 只在 board home 跑。任务 worktree 全部落在仓库外的 `../.opentavi-wt/<ID>-<slug>/`，合流后由 `merge-verified` 自动回收；手工清理用 `npm run wt:prune`。
 
 参考源码克隆在仓库外面 `../opentavi-refs/`（`npm run refs:clone`）。读什么、许可红线见 [docs/refs.md](docs/refs.md)。
 
