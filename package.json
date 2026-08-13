@@ -13,6 +13,7 @@
     "verify": "npm run typecheck && npm run test && npm run lint",
     "merge-verified": "node scripts/merge-verified.mjs",
     "hooks:install": "node scripts/install-hooks.mjs",
+    "prepare": "node scripts/install-hooks.mjs",
     "dev:web": "npm run dev -w @opentavi/web",
     "dev:pwa": "npm run dev -w @opentavi/pwa",
     "refs:clone": "node scripts/clone-refs.mjs",

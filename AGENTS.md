@@ -3,10 +3,11 @@
 ## 启动协议（任何新窗口必须先执行）
 1. 读取本文件和 CLAUDE.md
 2. 运行命令：`kanban-md list --compact`
-3. 只允许通过以下命令认领任务：
+3. 安装本地关卡：`npm run hooks:install`（`npm install` 的 `prepare` 也会装）
+4. 只允许通过以下命令认领任务：
    `kanban-md pick --claim <你的agent-id> --move in-progress`
-4. 认领后必须创建独立 git worktree，禁止直接在主目录修改代码
-5. 严格只完成当前认领的任务，禁止扩展范围
+5. 认领后必须创建独立 git worktree，禁止直接在主目录修改代码
+6. 严格只完成当前认领的任务，禁止扩展范围
 
 ## Dev Agent 连续工作规则（重要）
 当你完成当前任务后，必须自动执行以下循环：
@@ -42,7 +43,9 @@
   - 在 board home、当前分支是 `main`、工作区干净、任务分支**已包含最新 main**
   - 先 `merge --no-commit`，再跑 `verify`；红则 `merge --abort`，坏提交进不了 main
 - 禁止直接 `git merge` 到 `main`（会绕开关卡）
-- 有 remote 之后：`npm run hooks:install` 打开 `.githooks/pre-push`（同样跑 verify）。`ci.yml` 也改为 `npm run verify`。
+- 钩子源在 **`.githooks/`**（`pre-commit` = typecheck，`pre-push` = verify），不是 `.git/hooks`。`npm run hooks:install` 把 `core.hooksPath` 指到这里。`.git/hooks/*.sample` 在 hooksPath 生效后不会跑。
+- 多 worktree：共用 `git-common-dir` 和同一条 `core.hooksPath`。在任意 worktree 装一次，全部生效。
+- 有 remote 之后 `pre-push` 会再跑一遍 `verify`。`ci.yml` 也是 `npm run verify`。
 
 ### 多 worktree 如何避免「各自绿、合起来红」
 
