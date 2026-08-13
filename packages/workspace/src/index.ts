@@ -40,6 +40,7 @@ export interface WorkspaceService {
   relink(id: string, projectRootPath: string): Promise<void>;
   status(id: string): Promise<WorkspaceStatus>;
   skillsDir(id: string): string;
+  extensionsDir(id: string): string;
   mcpConfig(id: string): Promise<McpServerConfig[]>;
   agentsMd(id: string): Promise<string | null>;
 }
@@ -164,6 +165,9 @@ export function createWorkspaceService(
       projectRootPath: null,
     };
     await mkdir(path.join(dirFor(record.slug), "skills"), { recursive: true });
+    await mkdir(path.join(dirFor(record.slug), "extensions"), {
+      recursive: true,
+    });
     const next = { version: 1 as const, workspaces: [record] };
     await save(next);
     return next;
@@ -195,6 +199,9 @@ export function createWorkspaceService(
         projectRootPath: input.projectRootPath ?? null,
       };
       await mkdir(path.join(dirFor(record.slug), "skills"), {
+        recursive: true,
+      });
+      await mkdir(path.join(dirFor(record.slug), "extensions"), {
         recursive: true,
       });
       await save({
@@ -233,6 +240,14 @@ export function createWorkspaceService(
       }
       const record = requireRecord(cache, id);
       return path.join(dirFor(record.slug), "skills");
+    },
+
+    extensionsDir(id) {
+      if (!cache) {
+        throw new Error("extensionsDir requires a prior list/get/create");
+      }
+      const record = requireRecord(cache, id);
+      return path.join(dirFor(record.slug), "extensions");
     },
 
     async mcpConfig(id) {

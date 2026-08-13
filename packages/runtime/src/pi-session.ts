@@ -106,11 +106,16 @@ export function createPiSessionFactory(options?: {
       agentDir,
       settingsManager,
       additionalSkillPaths: input.additionalSkillPaths,
+      additionalExtensionPaths: input.additionalExtensionPaths,
+      // Skip ~/.pi and cwd/.pi; only workspace additionalExtensionPaths load.
       noExtensions: true,
     });
     await loader.reload();
 
     const customTools = toPiToolDefinitions(input.customTools ?? []);
+    const extensionToolNames = loader
+      .getExtensions()
+      .extensions.flatMap((ext) => [...ext.tools.keys()]);
     const { session } = await createAgentSession({
       cwd,
       agentDir,
@@ -121,6 +126,7 @@ export function createPiSessionFactory(options?: {
         "edit",
         "write",
         ...customTools.map((tool) => tool.name),
+        ...extensionToolNames,
       ],
       customTools,
       sessionManager: SessionManager.inMemory(cwd),

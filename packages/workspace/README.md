@@ -13,6 +13,8 @@ workspaces/{slug}/
   mcp.json
   skills/                               # 启用 = 在这个目录
   skills-inactive/
+  extensions/*.ts                       # 启用的 Pi Extension
+  extensions-inactive/
 ```
 
 `createWorkspaceService({ homeDir })` 实现 ADR-002 `WorkspaceService`。`status()` 只读，不写回索引。默认工作区 `slug=default` 在空索引时自动创建。

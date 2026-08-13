@@ -1,10 +1,12 @@
 ---
 id: 58
 title: C5 接入 Pi Extension 机制补齐扩展点
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T17:54:13.1317281+08:00
-updated: 2026-08-13T17:54:25.0605156+08:00
+updated: 2026-08-13T18:19:45.0867406+08:00
+started: 2026-08-13T18:08:03.5953835+08:00
+completed: 2026-08-13T18:19:45.1570055+08:00
 tags:
     - runtime
     - pi
@@ -52,3 +54,9 @@ ADR-002 定的扩展点只有四个：Skills、MCP、Provider Adapter、ACP。�
 ## 验收
 
 一个自定义工具通过 Extension 注册进 Agent，能被调用，且权限请求正常出现在事件总线上。
+
+[[2026-08-13]] Thu 18:08
+Claimed by grok-dev-2. Worktree: ../kanban-md-task-58. Reading Pi Extension API then wiring workspace extensions/ + sample tool through PermissionGate.
+
+[[2026-08-13]] Thu 18:19
+Done by grok-dev-2. Workspace extensions/*.ts via additionalExtensionPaths; noExtensions still skips ~/.pi. ping example + test: opentavi_ping hits PermissionGate. docs/extension-guide.md. Merged task/58-pi-extensions.

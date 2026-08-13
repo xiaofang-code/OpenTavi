@@ -3,6 +3,7 @@ import type { McpHost, PiCustomTool } from "@opentavi/mcp-host";
 import type { MemoryService } from "@opentavi/memory";
 import type { PermissionGate } from "@opentavi/permission";
 import type { SessionRecord } from "@opentavi/session";
+import type { ExtensionsDirs } from "./extensions.js";
 import type { SkillsDirs } from "./skills.js";
 
 export interface RuntimeAdapter {
@@ -11,6 +12,8 @@ export interface RuntimeAdapter {
   cancel(sessionId: SessionId): Promise<void>;
 }
 
+export type { ExtensionsDirs } from "./extensions.js";
+export { createExtensionsDirs } from "./extensions.js";
 export type { SkillsDirs } from "./skills.js";
 export { createSkillsDirs } from "./skills.js";
 
@@ -39,6 +42,7 @@ export type PiSessionFactory = (input: {
   session: SessionRecord;
   cwd?: string;
   additionalSkillPaths?: string[];
+  additionalExtensionPaths?: string[];
   customTools?: PiCustomTool[];
   beforeToolCall: (toolName: string, args: unknown) => Promise<boolean>;
   onEvent: (event: PiAgentEvent) => void;
@@ -49,6 +53,7 @@ export interface RuntimeAdapterOptions {
   gate: PermissionGate;
   createSession: PiSessionFactory;
   skillsDirs?: SkillsDirs;
+  extensionsDirs?: ExtensionsDirs;
   mcpHost?: Pick<McpHost, "listTools">;
   memory?: Pick<MemoryService, "skillPath">;
 }
@@ -141,12 +146,16 @@ export function createRuntimeAdapter(
           await options.memory.skillPath(session.workspaceId),
         );
       }
+      const additionalExtensionPaths = options.extensionsDirs
+        ? await options.extensionsDirs.listExtensionPaths(session.workspaceId)
+        : [];
       const customTools = options.mcpHost
         ? await options.mcpHost.listTools(session.workspaceId)
         : [];
       const handle = await options.createSession({
         session,
         additionalSkillPaths,
+        additionalExtensionPaths,
         customTools,
         beforeToolCall: (toolName, args) =>
           beforeToolCall(session.id, toolName, args),

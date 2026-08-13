@@ -17,6 +17,7 @@ import {
   type PermissionDecision,
 } from "@opentavi/permission";
 import {
+  createExtensionsDirs,
   createPiSessionFactory,
   createRuntimeAdapter,
   createSkillsDirs,
@@ -116,6 +117,7 @@ export async function createWebApp(options: {
       });
     },
     skillsDirs: createSkillsDirs(workspace),
+    extensionsDirs: createExtensionsDirs(workspace),
     mcpHost: createMcpHost({ workspace }),
     memory: createMemoryService({ workspace }),
   });

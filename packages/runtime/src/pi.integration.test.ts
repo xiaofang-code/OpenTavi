@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import type { AssistantMessage } from "@earendil-works/pi-ai";
 import { createAssistantMessageEventStream } from "@earendil-works/pi-ai";
 import { createEventBus } from "@opentavi/event-bus";
@@ -147,6 +148,67 @@ test("real createAgentSession emits tool and message events on the bus", async (
   assert.ok(seen.includes("tool.started"));
   assert.ok(seen.includes("tool.completed") || seen.includes("tool.failed"));
   assert.ok(seen.includes("message.agent") || seen.includes("message.delta"));
+});
+
+test("workspace extension tool is called and hits the permission gate", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "opentavi-pi-ext-"));
+  const ext = join(
+    dirname(fileURLToPath(import.meta.url)),
+    "../../../examples/extensions/ping.ts",
+  );
+
+  const bus = createEventBus();
+  const gate = createPermissionGate({ policy: "confirm_risky", bus });
+  const seen: string[] = [];
+  bus.subscribe("s1", 0, (e) => seen.push(e.type));
+
+  const factory = createPiSessionFactory({
+    model: stubModelForTests(),
+    agentDir: isolatedAgentDir(),
+    streamFn: scriptedStream([
+      assistant(
+        [
+          {
+            type: "toolCall",
+            id: "call-ping-1",
+            name: "opentavi_ping",
+            arguments: { note: "ext" },
+          },
+        ],
+        "toolUse",
+      ),
+      assistant([{ type: "text", text: "ponged" }], "stop"),
+    ]),
+  });
+
+  const adapter = createRuntimeAdapter({
+    bus,
+    gate,
+    createSession: (input) =>
+      factory({ ...input, cwd, additionalExtensionPaths: [ext] }),
+  });
+  await adapter.start({
+    id: "s1",
+    kind: "agent",
+    workspaceId: "w1",
+    createdAt: new Date().toISOString(),
+  });
+
+  const prompt = adapter.prompt("s1", "ping");
+  for (let i = 0; i < 80 && gate.getPending().length === 0; i += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  const pending = gate.getPending();
+  assert.ok(
+    pending.some((p) => p.toolName === "opentavi_ping"),
+    `expected opentavi_ping pending, seen=${seen.join(",")}`,
+  );
+  gate.resolve(pending[0]?.id ?? "", "allow");
+  await prompt;
+  assert.ok(seen.includes("permission.requested"));
+  assert.ok(
+    seen.includes("permission.granted") || seen.includes("tool.completed"),
+  );
 });
 
 test("real beforeToolCall blocks bash when the gate denies", async () => {
