@@ -178,3 +178,22 @@
 {"timestamp":"2026-08-13T15:49:56.9671042+08:00","action":"edit","task_id":19,"detail":"阶段2：工作区服务（根/Skills/MCP/AGENTS.md）"}
 {"timestamp":"2026-08-13T15:49:56.9840503+08:00","action":"release","task_id":19,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:49:57.1428944+08:00","action":"move","task_id":19,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:50:04.5027977+08:00","action":"claim","task_id":22,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:50:04.5155991+08:00","action":"move","task_id":22,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:51:02.5636905+08:00","action":"edit","task_id":22,"detail":"阶段2：MCP 2026-07-28 client 映射 Pi customTools"}
+{"timestamp":"2026-08-13T15:52:45.998292+08:00","action":"edit","task_id":21,"detail":"阶段2：嵌入 Pi createAgentSession"}
+{"timestamp":"2026-08-13T15:52:46.2014108+08:00","action":"edit","task_id":21,"detail":"阶段2：嵌入 Pi createAgentSession"}
+{"timestamp":"2026-08-13T15:52:46.2189016+08:00","action":"release","task_id":21,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:52:46.3861691+08:00","action":"move","task_id":21,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:52:48.7516208+08:00","action":"claim","task_id":24,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:52:48.7696003+08:00","action":"move","task_id":24,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:53:12.4817406+08:00","action":"edit","task_id":20,"detail":"阶段2：会话 JSONL 持久化与恢复"}
+{"timestamp":"2026-08-13T15:53:12.6135612+08:00","action":"edit","task_id":20,"detail":"阶段2：会话 JSONL 持久化与恢复"}
+{"timestamp":"2026-08-13T15:53:12.6305919+08:00","action":"release","task_id":20,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:53:12.7842379+08:00","action":"move","task_id":20,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:53:13.7662399+08:00","action":"claim","task_id":26,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:53:13.7803247+08:00","action":"move","task_id":26,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:53:29.6168761+08:00","action":"edit","task_id":22,"detail":"阶段2：MCP 2026-07-28 client 映射 Pi customTools"}
+{"timestamp":"2026-08-13T15:53:29.7585852+08:00","action":"edit","task_id":22,"detail":"阶段2：MCP 2026-07-28 client 映射 Pi customTools"}
+{"timestamp":"2026-08-13T15:53:29.7737637+08:00","action":"release","task_id":22,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:53:29.9162117+08:00","action":"move","task_id":22,"detail":"in-progress -\u003e done"}
