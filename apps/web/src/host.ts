@@ -7,6 +7,7 @@ import {
   type ChatStream,
   createChatPath,
   createEnvPiChatStream,
+  listEnvPiModels,
 } from "@opentavi/chat";
 import { createEventBus, type EventBus } from "@opentavi/event-bus";
 import { createMcpHost } from "@opentavi/mcp-host";
@@ -110,12 +111,6 @@ export async function createWebApp(options: {
     mcpHost: createMcpHost({ workspace }),
   });
 
-  const chat = createChatPath({
-    bus,
-    session: sessions,
-    configDir: options.homeDir,
-    stream: options.chatStream ?? (await createEnvPiChatStream()),
-  });
   const started = new Set<string>();
 
   async function handle(
@@ -125,6 +120,10 @@ export async function createWebApp(options: {
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
     if (!url.pathname.startsWith("/api/")) return false;
     try {
+      if (req.method === "GET" && url.pathname === "/api/models") {
+        json(res, 200, { models: await listEnvPiModels() });
+        return true;
+      }
       if (req.method === "GET" && url.pathname === "/api/workspaces") {
         json(res, 200, { workspaces: await workspace.list() });
         return true;
@@ -172,7 +171,27 @@ export async function createWebApp(options: {
       const chatMatch = url.pathname.match(/^\/api\/sessions\/([^/]+)\/chat$/);
       if (req.method === "POST" && chatMatch) {
         const id = decodeURIComponent(chatMatch[1] ?? "");
-        const body = (await readBody(req)) as { text?: string };
+        const body = (await readBody(req)) as {
+          text?: string;
+          modelId?: string;
+        };
+        let stream = options.chatStream;
+        if (!stream) {
+          try {
+            stream = await createEnvPiChatStream(body.modelId);
+          } catch (err) {
+            json(res, 400, {
+              error: err instanceof Error ? err.message : String(err),
+            });
+            return true;
+          }
+        }
+        const chat = createChatPath({
+          bus,
+          session: sessions,
+          configDir: options.homeDir,
+          stream,
+        });
         await chat.chat(id, body.text ?? "");
         json(res, 200, { ok: true });
         return true;

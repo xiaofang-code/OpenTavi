@@ -66,9 +66,12 @@ export function persistChatEvent(configDir: string, event: BusEvent): void {
   );
 }
 
+export type { ChatModelInfo } from "./pi-stream.js";
 export {
   createEnvPiChatStream,
   createPiChatStream,
+  listEnvPiModels,
+  NO_CHAT_PROVIDER,
   toPiMessages,
 } from "./pi-stream.js";
 
