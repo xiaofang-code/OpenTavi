@@ -42,6 +42,50 @@ test("projectAcpUpdate maps message and tool updates", () => {
     status: "completed",
   });
   assert.equal(done?.type, "tool.completed");
+
+  const plan = projectAcpUpdate({
+    sessionUpdate: "plan",
+    entries: [{ content: "read file", status: "pending" }],
+  });
+  assert.ok(plan);
+  assert.equal(plan.type, "message.agent");
+  assert.equal((plan.payload as { kind?: string }).kind, "plan");
+
+  const cmds = projectAcpUpdate({
+    sessionUpdate: "available_commands_update",
+    availableCommands: [{ name: "compact" }],
+  });
+  assert.ok(cmds);
+  assert.equal((cmds.payload as { kind?: string }).kind, "commands");
+
+  const mode = projectAcpUpdate({
+    sessionUpdate: "current_mode_update",
+    currentModeId: "ask",
+  });
+  assert.ok(mode);
+  assert.equal((mode.payload as { mode?: string }).mode, "ask");
+});
+
+test("toMcpServers maps workspace stdio and http configs", async () => {
+  const { mcpFromWorkspace, toMcpServers } = await import("./index.ts");
+  const listed = await mcpFromWorkspace(
+    {
+      async mcpConfig() {
+        return [
+          { name: "local", command: "node", args: ["s.js"] },
+          { name: "remote", url: "http://127.0.0.1:9/mcp" },
+        ];
+      },
+    },
+    "ws-1",
+  );
+  const mapped = toMcpServers(listed);
+  assert.equal(mapped.length, 2);
+  assert.equal("command" in mapped[0] ? mapped[0].command : "", "node");
+  assert.equal(
+    "url" in mapped[1] ? mapped[1].url : "",
+    "http://127.0.0.1:9/mcp",
+  );
 });
 
 test("pickPermissionOption maps gate decisions", () => {

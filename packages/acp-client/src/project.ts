@@ -56,6 +56,37 @@ export function projectAcpUpdate(update: unknown): ProjectedUpdate | null {
       },
     };
   }
+  if (kind === "agent_thought_chunk") {
+    return {
+      type: "message.delta",
+      source: "agent",
+      payload: { kind: "thought", text: chunkText(rec) },
+    };
+  }
+  if (kind === "plan") {
+    return {
+      type: "message.agent",
+      source: "agent",
+      payload: { kind: "plan", entries: rec.entries ?? rec.plan },
+    };
+  }
+  if (kind === "available_commands_update") {
+    return {
+      type: "message.agent",
+      source: "agent",
+      payload: {
+        kind: "commands",
+        commands: rec.availableCommands ?? rec.commands,
+      },
+    };
+  }
+  if (kind === "current_mode_update") {
+    return {
+      type: "message.agent",
+      source: "agent",
+      payload: { kind: "mode", mode: rec.currentModeId ?? rec.mode },
+    };
+  }
   return null;
 }
 

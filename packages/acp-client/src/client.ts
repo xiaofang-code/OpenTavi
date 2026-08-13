@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { Readable, Writable } from "node:stream";
 import {
   client,
+  type McpServer,
   methods,
   ndJsonStream,
   PROTOCOL_VERSION,
@@ -26,20 +27,35 @@ interface LiveSession {
   close: () => void;
 }
 
-function toMcpServers(mcp: McpServerConfig[]) {
-  return mcp.flatMap((server) => {
+export async function mcpFromWorkspace(
+  workspace: { mcpConfig(id: string): Promise<McpServerConfig[]> },
+  workspaceId: string,
+): Promise<McpServerConfig[]> {
+  return workspace.mcpConfig(workspaceId);
+}
+
+export function toMcpServers(mcp: McpServerConfig[]): McpServer[] {
+  const out: McpServer[] = [];
+  for (const server of mcp) {
     if (server.command) {
-      return [
-        {
-          name: server.name,
-          command: server.command,
-          args: server.args ?? [],
-          env: [],
-        },
-      ];
+      out.push({
+        name: server.name,
+        command: server.command,
+        args: server.args ?? [],
+        env: [],
+      });
+      continue;
     }
-    return [];
-  });
+    if (server.url) {
+      out.push({
+        type: "http",
+        name: server.name,
+        url: server.url,
+        headers: [],
+      });
+    }
+  }
+  return out;
 }
 
 export function createAcpClient(options: CreateAcpClientOptions): AcpClient {
