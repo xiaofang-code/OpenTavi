@@ -1,10 +1,12 @@
 ---
 id: 6
 title: 精读 OpenHands：Agent/Runtime/State 分层
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T15:12:05.7633927+08:00
-updated: 2026-08-13T15:12:05.7633927+08:00
+updated: 2026-08-13T15:30:03.914446+08:00
+started: 2026-08-13T15:25:07.0118172+08:00
+completed: 2026-08-13T15:30:03.9262102+08:00
 tags:
     - research
 class: standard
@@ -20,3 +22,9 @@ class: standard
 - Sandbox 执行隔离
 
 产出：docs/notes/openhands.md，重点回答「推理与执行如何彻底拆开，事件流接口长什么样」——直接服务于后续的会话事件总线设计
+
+[[2026-08-13]] Thu 15:27
+Worktree task/6-openhands-agent-runtime-state created. Reading V0 EventStream (0.51) + V1 software-agent-sdk Agent/EventLog/Workspace. Writing docs/notes/openhands.md.
+
+[[2026-08-13]] Thu 15:30
+Done by grok-dev-3. Notes at docs/notes/openhands.md. Covers V0 EventStream (add_event/subscribe/search_events/latest_event_id) and V1 EventLog + confirmation gate. Branch task/6-openhands-agent-runtime-state merged to main.
