@@ -410,3 +410,7 @@
 {"timestamp":"2026-08-13T17:45:26.6194722+08:00","action":"edit","task_id":51,"detail":"Chat 多模型选择与密钥未配置时的可见失败"}
 {"timestamp":"2026-08-13T17:45:26.6390687+08:00","action":"release","task_id":51,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T17:45:26.8060364+08:00","action":"move","task_id":51,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T17:45:58.4539827+08:00","action":"edit","task_id":53,"detail":"工作区 relink 到本仓库根（D1）"}
+{"timestamp":"2026-08-13T17:45:58.6133056+08:00","action":"edit","task_id":53,"detail":"工作区 relink 到本仓库根（D1）"}
+{"timestamp":"2026-08-13T17:45:58.6343803+08:00","action":"release","task_id":53,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T17:45:58.863452+08:00","action":"move","task_id":53,"detail":"in-progress -\u003e done"}
