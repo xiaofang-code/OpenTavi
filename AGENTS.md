@@ -55,5 +55,19 @@
 
 修好单测不能代替这一步。
 
+## 提交时机（强制）
+
+任何窗口（PM / 开发）在结束当前动作前，工作区必须干净：**要么提交，要么在任务卡里写明为什么留着、谁来收。**
+
+| 谁 | 何时 commit | 提交什么 |
+|---|---|---|
+| 开发 | worktree 内实现绿了之后、`merge-verified` 之前 | 本卡代码 / 测试 / 文档 |
+| 开发 | 合流成功、状态改为 done 之后 | **仅**本卡的 `kanban/tasks/<id>.md` + `kanban/activity.jsonl` |
+| PM | 写完 ADR / 架构笔记 / 开卡之后立刻 | `docs/` 与看板文件。禁止把文档只留在工作区 |
+
+- 文档（`docs/**`、`AGENTS.md`、`CLAUDE.md`）与代码一样进 git。新 clone 必须能读到。
+- 不要提交别人的 in-progress 任务卡正文（除非只是 `activity.jsonl` 里自己的认领记录）。
+- 与 #36 对齐：`.agents/.claude/.cursor/.grok/.specify` 是团队资产，要提交；`.trinity/`、`node_modules/`、`dist/`、`.env`、`kanban/.lock` 不提交。
+
 ## 工作流总结
-claim → 创建 worktree → 实现 → worktree 测试 → rebase 到最新 main → 再跑 `npm run verify` → board home 用 `merge-verified` 合流 → 绿了才 done → 自动认领下一个
+claim → 创建 worktree → 实现 → worktree 内 commit → 测试 → rebase 到最新 main → 再跑 `npm run verify` → board home 用 `merge-verified` 合流 → 提交本卡看板改动 → 绿了才 done → 自动认领下一个
