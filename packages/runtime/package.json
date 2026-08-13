@@ -1,0 +1,17 @@
+{
+  "name": "@opentavi/runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@opentavi/event-bus": "*",
+    "@opentavi/permission": "*",
+    "@opentavi/session": "*",
+    "@opentavi/workspace": "*"
+  }
+}
