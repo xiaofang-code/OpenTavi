@@ -3,6 +3,11 @@ import {
   type IncomingMessage,
   type ServerResponse,
 } from "node:http";
+import {
+  type ChatStream,
+  createChatPath,
+  createEnvPiChatStream,
+} from "@opentavi/chat";
 import { createEventBus, type EventBus } from "@opentavi/event-bus";
 import {
   createPermissionGate,
@@ -83,6 +88,7 @@ async function readBody(req: IncomingMessage): Promise<unknown> {
 export async function createWebApp(options: {
   homeDir: string;
   createSession?: PiSessionFactory;
+  chatStream?: ChatStream;
 }): Promise<WebApp> {
   const bus: EventBus = createEventBus();
   const workspace: WorkspaceService = createWorkspaceService({
@@ -101,6 +107,12 @@ export async function createWebApp(options: {
     skillsDirs: createSkillsDirs(workspace),
   });
 
+  const chat = createChatPath({
+    bus,
+    session: sessions,
+    configDir: options.homeDir,
+    stream: options.chatStream ?? (await createEnvPiChatStream()),
+  });
   const started = new Set<string>();
 
   async function handle(
@@ -142,11 +154,23 @@ export async function createWebApp(options: {
         const id = decodeURIComponent(promptMatch[1] ?? "");
         const body = (await readBody(req)) as { text?: string };
         const record = await sessions.get(id);
+        if (record.kind === "chat") {
+          json(res, 400, { error: "use /chat for chat sessions" });
+          return true;
+        }
         if (!started.has(id)) {
           await runtime.start(record);
           started.add(id);
         }
         await runtime.prompt(id, body.text ?? "");
+        json(res, 200, { ok: true });
+        return true;
+      }
+      const chatMatch = url.pathname.match(/^\/api\/sessions\/([^/]+)\/chat$/);
+      if (req.method === "POST" && chatMatch) {
+        const id = decodeURIComponent(chatMatch[1] ?? "");
+        const body = (await readBody(req)) as { text?: string };
+        await chat.chat(id, body.text ?? "");
         json(res, 200, { ok: true });
         return true;
       }
@@ -203,6 +227,7 @@ export async function createWebHost(options: {
   port?: number;
   homeDir: string;
   createSession?: PiSessionFactory;
+  chatStream?: ChatStream;
 }): Promise<WebHost> {
   const app = await createWebApp(options);
   const http = createServer((req, res) => {

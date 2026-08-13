@@ -15,6 +15,7 @@
     "vite": "^7.1.0"
   },
   "dependencies": {
+    "@opentavi/chat": "*",
     "@opentavi/event-bus": "*",
     "@opentavi/permission": "*",
     "@opentavi/runtime": "*",

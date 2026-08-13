@@ -138,3 +138,60 @@ test("workspaces and sessions persist across host restarts", async () => {
     await host2.close();
   }
 });
+
+test("chat path streams via injected pi-ai adapter and refuses agent sessions", async () => {
+  const home = mkdtempSync(join(tmpdir(), "opentavi-webhost-chat-"));
+  const host = await createWebHost({
+    homeDir: home,
+    chatStream: async function* () {
+      yield { type: "text_delta", text: "from " };
+      yield { type: "text_delta", text: "pi-ai" };
+      yield { type: "done", text: "from pi-ai" };
+    },
+  });
+  let sse: Awaited<ReturnType<typeof openSse>> | undefined;
+  try {
+    const workspaces = await fetch(`${host.url}/api/workspaces`).then((r) =>
+      r.json(),
+    );
+    const ws = workspaces.workspaces[0];
+    const chatSession = await fetch(`${host.url}/api/sessions`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ workspaceId: ws.id, kind: "chat" }),
+    }).then((r) => r.json());
+    sse = await openSse(
+      `${host.url}/api/sessions/${chatSession.id}/events?fromSeq=0`,
+    );
+    const seen: string[] = [];
+    const chat = fetch(`${host.url}/api/sessions/${chatSession.id}/chat`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: "hi" }),
+    });
+    while (!seen.includes("message.agent")) {
+      const event = await sse.nextEvent();
+      seen.push(String(event.type));
+    }
+    assert.equal((await chat).status, 200);
+    assert.ok(seen.includes("message.user"));
+    assert.ok(seen.includes("message.delta"));
+
+    const agent = await fetch(`${host.url}/api/sessions`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ workspaceId: ws.id, kind: "agent" }),
+    }).then((r) => r.json());
+    const refused = await fetch(`${host.url}/api/sessions/${agent.id}/chat`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: "nope" }),
+    });
+    assert.equal(refused.status, 500);
+    const body = await refused.json();
+    assert.match(String(body.error), /kind agent/);
+  } finally {
+    sse?.close();
+    await host.close();
+  }
+});

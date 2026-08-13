@@ -82,3 +82,41 @@ test("refuses agent sessions and does not call a permission gate", async () => {
   assert.equal(streamed, false);
   assert.equal("request" in chat, false);
 });
+
+test("createPiChatStream uses pi-ai.stream via the faux provider", async () => {
+  const { createModels, fauxAssistantMessage, fauxProvider, fauxText } =
+    await import("@earendil-works/pi-ai");
+  const { createPiChatStream } = await import("./index.ts");
+  const faux = fauxProvider({ tokensPerSecond: 10_000 });
+  const models = createModels();
+  models.setProvider(faux.provider);
+  const model = faux.getModel();
+  assert.ok(model);
+  faux.setResponses([fauxAssistantMessage([fauxText("from pi-ai")])]);
+
+  const configDir = tempRoot();
+  const bus = createEventBus();
+  const session = createJsonlSessionService({ configDir, bus });
+  const record = await session.create({ kind: "chat", workspaceId: "ws" });
+  const live: string[] = [];
+  bus.subscribe(record.id, 0, (event) => live.push(event.type));
+
+  const chat = createChatPath({
+    bus,
+    session,
+    configDir,
+    stream: createPiChatStream({ models, model }),
+  });
+  await chat.chat(record.id, "hello");
+  assert.ok(live.includes("message.delta"));
+  assert.ok(live.includes("message.agent"));
+  let text = "";
+  for (let seq = 1; ; seq += 1) {
+    const event = bus.get(record.id, seq);
+    if (!event) break;
+    if (event.type === "message.agent") {
+      text = String((event.payload as { text?: string }).text ?? "");
+    }
+  }
+  assert.equal(text, "from pi-ai");
+});

@@ -58,7 +58,8 @@ button:disabled {
   text-align: left;
   margin-bottom: 8px;
 }
-.workspace.active {
+.workspace.active,
+button.active {
   border-color: #6cf;
 }
 .composer {

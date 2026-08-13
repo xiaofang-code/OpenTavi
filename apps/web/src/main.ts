@@ -9,6 +9,7 @@ type BusEvent = {
 const events: BusEvent[] = [];
 let workspaces: Workspace[] = [];
 let workspaceId = "";
+let kind: "agent" | "chat" = "agent";
 let session: Session | undefined;
 let source: EventSource | undefined;
 
@@ -30,17 +31,23 @@ function requestIdOf(event: BusEvent): string | undefined {
   return undefined;
 }
 
-async function selectWorkspace(id: string): Promise<void> {
+async function selectWorkspace(
+  id: string,
+  nextKind: "agent" | "chat" = kind,
+): Promise<void> {
   workspaceId = id;
+  kind = nextKind;
   const listed = await api(
     `/api/sessions?workspaceId=${encodeURIComponent(id)}`,
   );
-  const existing = (listed.sessions as Session[])[0];
+  const existing = (listed.sessions as Session[]).find(
+    (row) => row.kind === kind,
+  );
   const created =
     existing ??
     (await api("/api/sessions", {
       method: "POST",
-      body: JSON.stringify({ workspaceId, kind: "agent" }),
+      body: JSON.stringify({ workspaceId, kind }),
     }));
   session = created;
   events.length = 0;
@@ -83,17 +90,23 @@ function render(): void {
         )
         .join("")}
       <div class="perm">
+        <h2>Mode</h2>
+        <button id="mode-agent" class="${kind === "agent" ? "active" : ""}">Agent</button>
+        <button id="mode-chat" class="${kind === "chat" ? "active" : ""}">Chat</button>
+        <p class="meta">${kind === "chat" ? "ChatPath → pi-ai.stream。不经权限门。" : "RuntimeAdapter + PermissionGate。"}</p>
+      </div>
+      <div class="perm">
         <h2>Permission</h2>
-        <button id="grant" ${!pendingId || resolved ? "disabled" : ""}>批准</button>
-        <button id="deny" ${!pendingId || resolved ? "disabled" : ""}>拒绝</button>
+        <button id="grant" ${kind !== "agent" || !pendingId || resolved ? "disabled" : ""}>批准</button>
+        <button id="deny" ${kind !== "agent" || !pendingId || resolved ? "disabled" : ""}>拒绝</button>
         <p class="meta">PermissionGate confirm_risky. bash 会挂起等你点。</p>
       </div>
     </aside>
     <main>
-      <h1>Session ${session?.id ?? "—"}</h1>
+      <h1>${kind} ${session?.id ?? "—"}</h1>
       <div class="messages" id="messages"></div>
       <div class="composer">
-        <textarea id="draft" placeholder="发一条消息（会走 RuntimeAdapter + 权限门）"></textarea>
+        <textarea id="draft" placeholder="${kind === "chat" ? "Chat（pi-ai，无工具）" : "Agent（RuntimeAdapter + 权限门）"}"></textarea>
         <button id="send">发送</button>
       </div>
     </main>
@@ -131,14 +144,21 @@ function render(): void {
   )) {
     btn.addEventListener(
       "click",
-      () => void selectWorkspace(btn.dataset.ws ?? ""),
+      () => void selectWorkspace(btn.dataset.ws ?? "", kind),
     );
   }
+  app.querySelector("#mode-agent")?.addEventListener("click", () => {
+    if (workspaceId) void selectWorkspace(workspaceId, "agent");
+  });
+  app.querySelector("#mode-chat")?.addEventListener("click", () => {
+    if (workspaceId) void selectWorkspace(workspaceId, "chat");
+  });
   app.querySelector("#send")?.addEventListener("click", () => {
     const draft = app.querySelector<HTMLTextAreaElement>("#draft");
     const text = draft?.value.trim() ?? "";
     if (!text || !session) return;
-    void api(`/api/sessions/${encodeURIComponent(session.id)}/prompt`, {
+    const path = kind === "chat" ? "chat" : "prompt";
+    void api(`/api/sessions/${encodeURIComponent(session.id)}/${path}`, {
       method: "POST",
       body: JSON.stringify({ text }),
     });

@@ -11,6 +11,7 @@
     { "path": "../../packages/permission" },
     { "path": "../../packages/session" },
     { "path": "../../packages/workspace" },
-    { "path": "../../packages/runtime" }
+    { "path": "../../packages/runtime" },
+    { "path": "../../packages/chat" }
   ]
 }

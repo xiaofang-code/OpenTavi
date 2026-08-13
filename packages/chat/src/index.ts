@@ -66,6 +66,12 @@ export function persistChatEvent(configDir: string, event: BusEvent): void {
   );
 }
 
+export {
+  createEnvPiChatStream,
+  createPiChatStream,
+  toPiMessages,
+} from "./pi-stream.js";
+
 export function createChatPath(options: CreateChatPathOptions): ChatPath {
   return {
     async chat(sessionId, text) {
