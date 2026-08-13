@@ -9,6 +9,7 @@ import {
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
 import { openaiProvider } from "@earendil-works/pi-ai/providers/openai";
 import type { ChatMessage, ChatStream } from "./index.js";
+import { createFileCredentialStore, readSettings } from "./settings.js";
 
 const EMPTY_USAGE = {
   input: 0,
@@ -77,7 +78,7 @@ export function createPiChatStream(options: {
 }
 
 export const NO_CHAT_PROVIDER =
-  "no pi-ai provider configured (set OPENAI_API_KEY or ANTHROPIC_API_KEY)";
+  "no pi-ai provider configured (save a key in settings or set OPENAI_API_KEY / ANTHROPIC_API_KEY)";
 
 export interface ChatModelInfo {
   id: string;
@@ -85,15 +86,19 @@ export interface ChatModelInfo {
   provider: string;
 }
 
-function envModels(): Models {
-  const models = createModels();
+export function createConfiguredModels(homeDir?: string): Models {
+  const models = createModels({
+    credentials: homeDir ? createFileCredentialStore(homeDir) : undefined,
+  });
   models.setProvider(openaiProvider());
   models.setProvider(anthropicProvider());
   return models;
 }
 
-export async function listEnvPiModels(): Promise<ChatModelInfo[]> {
-  const available = await envModels().getAvailable();
+export async function listEnvPiModels(
+  homeDir?: string,
+): Promise<ChatModelInfo[]> {
+  const available = await createConfiguredModels(homeDir).getAvailable();
   return available.map((model) => ({
     id: model.id,
     name: model.name,
@@ -101,20 +106,23 @@ export async function listEnvPiModels(): Promise<ChatModelInfo[]> {
   }));
 }
 
-/** OpenAI + Anthropic via env keys (ADR-002: do not invent a provider layer). */
+/** OpenAI + Anthropic via pi-ai CredentialStore, then env (no new provider layer). */
 export async function createEnvPiChatStream(
   modelId?: string,
+  homeDir?: string,
 ): Promise<ChatStream> {
-  const models = envModels();
+  const models = createConfiguredModels(homeDir);
   const available = await models.getAvailable();
   if (available.length === 0) {
     throw new Error(NO_CHAT_PROVIDER);
   }
-  const model = modelId
-    ? available.find((row) => row.id === modelId)
+  const settings = homeDir ? readSettings(homeDir) : { version: 1 as const };
+  const wanted = modelId || settings.defaultModel;
+  const model = wanted
+    ? available.find((row) => row.id === wanted)
     : available[0];
   if (!model) {
-    throw new Error(`unknown chat model: ${modelId}`);
+    throw new Error(`unknown chat model: ${wanted}`);
   }
   return createPiChatStream({ models, model });
 }

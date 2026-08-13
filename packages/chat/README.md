@@ -4,6 +4,7 @@
 
 - `message.delta` 只 live，不写 JSONL（ADR-002 §8）。
 - `kind: "chat"` 会话才接受；agent 会话请走 RuntimeAdapter。
-- SDK 由调用方注入（#41 装 `pi-ai`），本包不安装、不 spawn CLI。
+- 密钥走 `createFileCredentialStore`（`~/.opentavi/credentials.json` AES-GCM），不是自研 provider 层。
+- SDK 由调用方注入（#41 装 `pi-ai`），本包不 spawn CLI。
 
 **依赖方向：** → event-bus、session。

@@ -68,12 +68,21 @@ export function persistChatEvent(configDir: string, event: BusEvent): void {
 
 export type { ChatModelInfo } from "./pi-stream.js";
 export {
+  createConfiguredModels,
   createEnvPiChatStream,
   createPiChatStream,
   listEnvPiModels,
   NO_CHAT_PROVIDER,
   toPiMessages,
 } from "./pi-stream.js";
+export {
+  createFileCredentialStore,
+  defaultHomeDir,
+  readSettings,
+  saveProviderApiKey,
+  writeSettings,
+  type OpenTaviSettings,
+} from "./settings.js";
 
 export function createChatPath(options: CreateChatPathOptions): ChatPath {
   return {
