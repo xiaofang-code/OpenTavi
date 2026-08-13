@@ -12,6 +12,7 @@ npm run build
 npm run typecheck
 npm test
 npm run lint
+npm run dev:web
 ```
 
 | 路径 | 职责 |
