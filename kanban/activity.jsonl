@@ -197,3 +197,21 @@
 {"timestamp":"2026-08-13T15:53:29.7585852+08:00","action":"edit","task_id":22,"detail":"阶段2：MCP 2026-07-28 client 映射 Pi customTools"}
 {"timestamp":"2026-08-13T15:53:29.7737637+08:00","action":"release","task_id":22,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:53:29.9162117+08:00","action":"move","task_id":22,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:53:39.1225+08:00","action":"claim","task_id":27,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:53:39.134669+08:00","action":"move","task_id":27,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:53:59.8840098+08:00","action":"edit","task_id":26,"detail":"阶段3：Bridge 密文收发"}
+{"timestamp":"2026-08-13T15:54:22.4741676+08:00","action":"edit","task_id":27,"detail":"阶段3：PWA 控制面（列表/聊天/批准）"}
+{"timestamp":"2026-08-13T15:55:17.0772502+08:00","action":"edit","task_id":26,"detail":"阶段3：Bridge 密文收发"}
+{"timestamp":"2026-08-13T15:55:17.2616844+08:00","action":"edit","task_id":26,"detail":"阶段3：Bridge 密文收发"}
+{"timestamp":"2026-08-13T15:55:17.2838795+08:00","action":"release","task_id":26,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:55:17.4482472+08:00","action":"move","task_id":26,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:55:18.2170655+08:00","action":"claim","task_id":23,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:55:18.237833+08:00","action":"move","task_id":23,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:55:20.9790785+08:00","action":"edit","task_id":24,"detail":"阶段3：本机 Daemon 与会话注册"}
+{"timestamp":"2026-08-13T15:55:21.1389906+08:00","action":"edit","task_id":24,"detail":"阶段3：本机 Daemon 与会话注册"}
+{"timestamp":"2026-08-13T15:55:21.1669179+08:00","action":"release","task_id":24,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:55:21.3363445+08:00","action":"move","task_id":24,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:56:56.9298195+08:00","action":"edit","task_id":27,"detail":"阶段3：PWA 控制面（列表/聊天/批准）"}
+{"timestamp":"2026-08-13T15:56:57.1247313+08:00","action":"edit","task_id":27,"detail":"阶段3：PWA 控制面（列表/聊天/批准）"}
+{"timestamp":"2026-08-13T15:56:57.156728+08:00","action":"release","task_id":27,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:56:57.3372999+08:00","action":"move","task_id":27,"detail":"in-progress -\u003e done"}
