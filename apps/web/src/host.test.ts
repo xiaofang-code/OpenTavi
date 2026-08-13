@@ -164,14 +164,11 @@ test("relink sets project root and host passes it as cwd", async () => {
     );
     const ws = listed.workspaces[0];
     assert.equal(ws.projectRootPath, null);
-    const relinked = await fetch(
-      `${host.url}/api/workspaces/${ws.id}/relink`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ projectRootPath: root }),
-      },
-    ).then((r) => r.json());
+    const relinked = await fetch(`${host.url}/api/workspaces/${ws.id}/relink`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ projectRootPath: root }),
+    }).then((r) => r.json());
     assert.equal(relinked.workspace.projectRootPath, root);
     assert.equal(relinked.status, "available");
 

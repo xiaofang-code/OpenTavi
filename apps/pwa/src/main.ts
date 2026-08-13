@@ -1,7 +1,4 @@
-import {
-  createHttpRemotePort,
-  createRemoteController,
-} from "./controller.js";
+import { createHttpRemotePort, createRemoteController } from "./controller.js";
 
 const DEFAULT_DAEMON = "http://127.0.0.1:8787";
 
