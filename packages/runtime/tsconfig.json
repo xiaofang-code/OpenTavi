@@ -5,6 +5,7 @@
   "exclude": ["src/**/*.test.ts"],
   "references": [
     { "path": "../event-bus" },
+    { "path": "../memory" },
     { "path": "../mcp-host" },
     { "path": "../permission" },
     { "path": "../session" },

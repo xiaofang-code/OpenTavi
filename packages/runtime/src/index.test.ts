@@ -192,6 +192,37 @@ test("adapter passes MCP customTools into the Pi factory", async () => {
   assert.deepEqual(received, ["mcp:demo/echo"]);
 });
 
+test("adapter adds memory skill path", async () => {
+  const bus = createEventBus();
+  const gate = createPermissionGate({ policy: "always", bus });
+  let received: string[] | undefined;
+  const adapter = createRuntimeAdapter({
+    bus,
+    gate,
+    memory: {
+      async skillPath() {
+        return "/tmp/memory";
+      },
+    },
+    createSession: async (input) => {
+      received = input.additionalSkillPaths;
+      return {
+        async prompt() {},
+        subscribe() {
+          return () => undefined;
+        },
+      };
+    },
+  });
+  await adapter.start({
+    id: "s1",
+    kind: "agent",
+    workspaceId: "w1",
+    createdAt: new Date().toISOString(),
+  });
+  assert.deepEqual(received, ["/tmp/memory"]);
+});
+
 test("toPiToolDefinitions keeps mcp tool names for the permission gate", async () => {
   const { toPiToolDefinitions } = await import("./pi-session.ts");
   const defs = toPiToolDefinitions([

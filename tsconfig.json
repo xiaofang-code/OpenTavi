@@ -4,6 +4,7 @@
     { "path": "packages/event-bus" },
     { "path": "packages/permission" },
     { "path": "packages/workspace" },
+    { "path": "packages/memory" },
     { "path": "packages/session" },
     { "path": "packages/runtime" },
     { "path": "packages/mcp-host" },

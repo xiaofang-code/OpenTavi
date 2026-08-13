@@ -11,6 +11,7 @@ import {
 } from "@opentavi/chat";
 import { createEventBus, type EventBus } from "@opentavi/event-bus";
 import { createMcpHost } from "@opentavi/mcp-host";
+import { createMemoryService } from "@opentavi/memory";
 import {
   createPermissionGate,
   type PermissionDecision,
@@ -116,6 +117,7 @@ export async function createWebApp(options: {
     },
     skillsDirs: createSkillsDirs(workspace),
     mcpHost: createMcpHost({ workspace }),
+    memory: createMemoryService({ workspace }),
   });
 
   const started = new Set<string>();

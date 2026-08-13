@@ -1,5 +1,6 @@
 import type { EventBus, EventType, SessionId } from "@opentavi/event-bus";
 import type { McpHost, PiCustomTool } from "@opentavi/mcp-host";
+import type { MemoryService } from "@opentavi/memory";
 import type { PermissionGate } from "@opentavi/permission";
 import type { SessionRecord } from "@opentavi/session";
 import type { SkillsDirs } from "./skills.js";
@@ -49,6 +50,7 @@ export interface RuntimeAdapterOptions {
   createSession: PiSessionFactory;
   skillsDirs?: SkillsDirs;
   mcpHost?: Pick<McpHost, "listTools">;
+  memory?: Pick<MemoryService, "skillPath">;
 }
 
 /**
@@ -134,6 +136,11 @@ export function createRuntimeAdapter(
       const additionalSkillPaths = options.skillsDirs
         ? await options.skillsDirs.listSkillPaths(session.workspaceId)
         : [];
+      if (options.memory) {
+        additionalSkillPaths.push(
+          await options.memory.skillPath(session.workspaceId),
+        );
+      }
       const customTools = options.mcpHost
         ? await options.mcpHost.listTools(session.workspaceId)
         : [];

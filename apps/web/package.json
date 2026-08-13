@@ -18,6 +18,7 @@
     "@opentavi/chat": "*",
     "@opentavi/event-bus": "*",
     "@opentavi/mcp-host": "*",
+    "@opentavi/memory": "*",
     "@opentavi/permission": "*",
     "@opentavi/runtime": "*",
     "@opentavi/session": "*",
