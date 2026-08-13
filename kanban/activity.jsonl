@@ -388,3 +388,10 @@
 {"timestamp":"2026-08-13T17:38:13.5003275+08:00","action":"edit","task_id":50,"detail":"Vite 默认用 createPiSessionFactory 跑真四工具"}
 {"timestamp":"2026-08-13T17:38:13.5167737+08:00","action":"release","task_id":50,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T17:38:13.7150095+08:00","action":"move","task_id":50,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T17:38:14.4778872+08:00","action":"claim","task_id":51,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T17:38:14.5007973+08:00","action":"move","task_id":51,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:39:11.3147444+08:00","action":"edit","task_id":51,"detail":"Chat 多模型选择与密钥未配置时的可见失败"}
+{"timestamp":"2026-08-13T17:39:27.1408163+08:00","action":"create","task_id":53,"detail":"工作区 relink 到本仓库根（D1）"}
+{"timestamp":"2026-08-13T17:39:27.3715944+08:00","action":"move","task_id":49,"detail":"in-progress -\u003e review"}
+{"timestamp":"2026-08-13T17:39:27.3902715+08:00","action":"handoff","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-13T17:39:27.4068668+08:00","action":"release","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}

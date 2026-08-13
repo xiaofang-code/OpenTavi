@@ -1,10 +1,11 @@
 ---
 id: 49
 title: B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天
-status: backlog
+status: review
 priority: high
 created: 2026-08-13T17:19:15.5611493+08:00
-updated: 2026-08-13T17:19:15.5611493+08:00
+updated: 2026-08-13T17:39:27.3545026+08:00
+started: 2026-08-13T17:36:30.6179589+08:00
 tags:
     - dogfood
     - acceptance
@@ -42,3 +43,6 @@ class: standard
 - 若结论是不达标，明确写出还差什么，不要含糊
 
 注意：ADR-003 决定保留全部 8 条「第一期明确不做」清单。dogfooding 期间发现的缺失若落在那 8 条里，记录但不要顺手做——那是下一个 ADR 的事。
+
+[[2026-08-13]] Thu 17:39
+Day 0 / window-0 only: cannot start 5-day count. Chat no keys, workspace root null, Agent still demo factory. Log: docs/notes/dogfood-log.md. Waiting on #50 #51 #53 and calendar days 1-5.
