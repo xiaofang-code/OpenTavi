@@ -9,6 +9,7 @@
     "test": "tsx --test src/*.test.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/client": "^2.0.0",
     "@opentavi/workspace": "*"
   }
 }
