@@ -10,9 +10,32 @@ export interface PermissionRequest {
   reason?: string;
 }
 
+export interface PermissionRememberRule {
+  toolName?: string;
+  pathPrefix?: string;
+}
+
+export interface PermissionRestoreRecord {
+  req: PermissionRequest;
+  expiresAt: number;
+}
+
+export interface PermissionPending {
+  id: string;
+  sessionId: SessionId;
+  toolName: string;
+  risk: string;
+  kind: string;
+  state: string;
+  expiresAt: number;
+}
+
 export interface PermissionGate {
   request(req: PermissionRequest): Promise<PermissionDecision>;
   resolve(id: string, decision: PermissionDecision): void;
+  remember(rule: PermissionRememberRule): void;
+  restore(records: PermissionRestoreRecord[]): void;
+  getPending(): PermissionPending[];
 }
 
 export const PERMISSION_POLICIES = [

@@ -1,8 +1,11 @@
 import type { EventBus, SessionId } from "@opentavi/event-bus";
 import type {
   PermissionDecision,
+  PermissionPending,
   PermissionPolicy,
+  PermissionRememberRule,
   PermissionRequest,
+  PermissionRestoreRecord,
 } from "./index.ts";
 
 export const DEFAULT_TIMEOUT_MS = 5 * 60 * 1000;
@@ -92,7 +95,31 @@ export function createPermissionGate(options: PermissionGateOptions = {}) {
   const bus = options.bus;
   const pending = new Map<string, PendingRecord>();
   const finished = new Map<string, PendingRecord>();
-  const sessionAllow = new Map<SessionId, Array<{ toolName: string }>>();
+  const sessionAllow = new Map<SessionId, PermissionRememberRule[]>();
+  const permanent: PermissionRememberRule[] = [];
+
+  function pathFromArgs(args: unknown): string | null {
+    if (!args || typeof args !== "object") return null;
+    const row = args as Record<string, unknown>;
+    for (const key of ["path", "file", "filepath", "target"]) {
+      if (typeof row[key] === "string") return row[key];
+    }
+    return null;
+  }
+
+  function matchesMemory(
+    list: PermissionRememberRule[],
+    req: PermissionRequest,
+  ): boolean {
+    const path = pathFromArgs(req.args);
+    return list.some((rule) => {
+      if (rule.toolName && rule.toolName !== req.toolName) return false;
+      if (rule.pathPrefix && !path?.startsWith(rule.pathPrefix)) {
+        return false;
+      }
+      return true;
+    });
+  }
 
   function publish(
     type:
@@ -145,15 +172,19 @@ export function createPermissionGate(options: PermissionGateOptions = {}) {
   ): PermissionDecision | null {
     if (policy === "always") return "allow";
     if (policy === "never") return "deny";
+    if (matchesMemory(permanent, req)) return "allow";
     const rules = sessionAllow.get(req.sessionId) ?? [];
-    if (rules.some((rule) => rule.toolName === req.toolName)) {
+    if (matchesMemory(rules, req)) {
       return "allow_session";
     }
     if (risk === "low") return "allow";
     return null;
   }
 
-  function openRequest(req: PermissionRequest): Promise<PermissionDecision> {
+  function openRequest(
+    req: PermissionRequest,
+    restored?: Pick<PermissionRestoreRecord, "expiresAt">,
+  ): Promise<PermissionDecision> {
     const { risk, kind } = classifyTool(req.toolName);
     const auto = autoDecision(req, risk);
     let resolvePromise: (d: PermissionDecision) => void = () => undefined;
@@ -162,7 +193,7 @@ export function createPermissionGate(options: PermissionGateOptions = {}) {
       risk,
       kind,
       state: "requested",
-      expiresAt: now() + timeoutMs,
+      expiresAt: restored?.expiresAt ?? now() + timeoutMs,
       seq: undefined,
       timer: null,
       promise: new Promise((resolve) => {
@@ -181,6 +212,19 @@ export function createPermissionGate(options: PermissionGateOptions = {}) {
       );
       finished.set(req.id, record);
       queueMicrotask(() => record.resolvePromise(auto));
+      return record.promise;
+    }
+
+    if (now() >= record.expiresAt) {
+      record.state = "timed_out";
+      record.decision = "deny";
+      publish("permission.timed_out", req.sessionId, {
+        requestId: req.id,
+        decision: "deny",
+        risk,
+      });
+      finished.set(req.id, record);
+      queueMicrotask(() => record.resolvePromise("deny"));
       return record.promise;
     }
 
@@ -229,6 +273,28 @@ export function createPermissionGate(options: PermissionGateOptions = {}) {
         decision,
         decision === "deny" ? "permission.denied" : "permission.granted",
       );
+    },
+
+    remember(rule: PermissionRememberRule): void {
+      permanent.push(rule);
+    },
+
+    restore(records: PermissionRestoreRecord[]): void {
+      for (const saved of records) {
+        openRequest(saved.req, saved);
+      }
+    },
+
+    getPending(): PermissionPending[] {
+      return [...pending.values()].map((record) => ({
+        id: record.req.id,
+        sessionId: record.req.sessionId,
+        toolName: record.req.toolName,
+        risk: record.risk,
+        kind: record.kind,
+        state: record.state,
+        expiresAt: record.expiresAt,
+      }));
     },
   };
 }

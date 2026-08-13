@@ -83,6 +83,21 @@ test("redact hides apiKey but keeps envelope", () => {
   assert.equal(redactPayload(env), env);
 });
 
+test("caller-supplied seq is rejected", () => {
+  const bus = createEventBus();
+  assert.throws(
+    () =>
+      bus.publish({
+        sessionId: "s1",
+        type: "error",
+        source: "system",
+        seq: 7,
+        payload: {},
+      } as Parameters<typeof bus.publish>[0]),
+    /seq is assigned/,
+  );
+});
+
 test("hydrate restores seq so the next publish continues", () => {
   const bus = createEventBus();
   bus.hydrate("s1", [

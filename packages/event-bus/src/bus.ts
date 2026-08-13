@@ -114,6 +114,9 @@ export function createEventBus(): EventBus {
       if (!SOURCES.has(input.source)) {
         throw new Error(`unknown event source: ${input.source}`);
       }
+      if ("seq" in input && input.seq != null) {
+        throw new Error("seq is assigned by the bus");
+      }
 
       const event: BusEvent = {
         seq: isDurable(input.type)

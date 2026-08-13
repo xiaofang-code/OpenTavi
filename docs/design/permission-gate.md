@@ -1,9 +1,9 @@
 # 权限门（工具批准状态机）
 
+**实现真相源：** `packages/permission`（`@opentavi/permission`）。本文只保留设计说明。
+
 依据：ADR-002 §9、`docs/notes/happy.md`、`docs/notes/remote-control-comparison.md`、官方 RC `dialogExpiry`。  
 挂点：Pi `beforeToolCall`、ACP `session/request_permission`。**MCP elicitation（MRTR）不是本模块。**
-
-本卡不抢 `packages/`（#15 已 stub `@opentavi/permission`）。实现：`docs/design/permission-gate.mjs`。合并 #15 后迁入该包。
 
 ## 合同（ADR-002，不改语义）
 

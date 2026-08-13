@@ -1,16 +1,9 @@
 # 会话事件总线（进程内）
 
+**实现真相源：** `packages/event-bus`（`@opentavi/event-bus`）。本文只保留设计说明。
+
 依据：ADR-002 §8、`docs/notes/openhands.md` §6、`docs/architecture-notes.md` §4。  
-本期只定 **契约 + 内存实现**。不绑 WS / IPC / Bridge。Daemon（#24）以后直接订阅同一接口。
-
-## 落点
-
-#15 会建 `@opentavi/event-bus`。本卡不抢 `packages/`（#15 已在 stub 类型）。实现先放：
-
-- `docs/design/event-bus.mjs`
-- `docs/design/event-bus.test.mjs`
-
-#15 合并后把 `createEventBus` 原样迁入 `packages/event-bus`。类型名以 ADR-002 为准，不另起一套。
+不绑 WS / IPC / Bridge。Daemon 直接订阅同一接口。
 
 ## 合同（与 ADR-002 一致）
 
