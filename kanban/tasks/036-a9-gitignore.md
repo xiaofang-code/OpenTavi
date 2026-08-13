@@ -1,10 +1,12 @@
 ---
 id: 36
 title: A9 仓库卫生 gitignore 与待提交变更
-status: backlog
+status: done
 priority: medium
 created: 2026-08-13T16:07:37.6256662+08:00
-updated: 2026-08-13T16:07:37.6256662+08:00
+updated: 2026-08-13T16:33:18.3446508+08:00
+started: 2026-08-13T16:32:18.9399308+08:00
+completed: 2026-08-13T16:33:18.3554265+08:00
 tags:
     - debt
     - infra
@@ -23,3 +25,6 @@ git status 当前有未处理项：
 - 提交 AGENTS.md / CLAUDE.md 的改动（连续开发规则已更新但没进版本库）
 
 验收：git status 干净；新 clone 的人拿到的 agent 配置与当前开发机一致
+
+[[2026-08-13]] Thu 16:33
+Done by grok-dev-2. Tracked .agents/.claude/.cursor/.grok/.specify as team skills. .trinity stays ignored. AGENTS.md already on main. Left docs/architecture.md untracked (not this card). Merged task/36-repo-hygiene.
