@@ -331,3 +331,9 @@
 {"timestamp":"2026-08-13T16:50:44.5826827+08:00","action":"release","task_id":43,"detail":"grok-dev-3"}
 {"timestamp":"2026-08-13T16:50:44.7362023+08:00","action":"move","task_id":43,"detail":"in-progress -\u003e done"}
 {"timestamp":"2026-08-13T16:50:51.7516307+08:00","action":"edit","task_id":43,"detail":"A14 把 Web 接到 Workspace/Session/RuntimeAdapter/PermissionGate"}
+{"timestamp":"2026-08-13T16:51:18.1602423+08:00","action":"claim","task_id":40,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T16:51:18.1764906+08:00","action":"move","task_id":40,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T16:54:23.5691723+08:00","action":"edit","task_id":40,"detail":"A12 ADR-003 v0.1 完成定义与 dogfooding 计划"}
+{"timestamp":"2026-08-13T16:54:23.7192266+08:00","action":"edit","task_id":40,"detail":"A12 ADR-003 v0.1 完成定义与 dogfooding 计划"}
+{"timestamp":"2026-08-13T16:54:23.7349892+08:00","action":"release","task_id":40,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T16:54:23.8986303+08:00","action":"move","task_id":40,"detail":"in-progress -\u003e done"}

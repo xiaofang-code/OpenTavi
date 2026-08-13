@@ -1,10 +1,12 @@
 ---
 id: 40
 title: A12 ADR-003 v0.1 完成定义与 dogfooding 计划
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T16:08:36.0674335+08:00
-updated: 2026-08-13T16:08:36.0674335+08:00
+updated: 2026-08-13T16:54:23.8851903+08:00
+started: 2026-08-13T16:51:18.1578895+08:00
+completed: 2026-08-13T16:54:23.8986303+08:00
 tags:
     - decision
     - adr
@@ -25,3 +27,6 @@ class: standard
 输入材料：A10/A11 的实测结果、A4 ACP 跑通的真实体验、docs/notes/remote-control-comparison.md 的边界对比。
 
 产出：docs/adr/003-v0.1-done.md
+
+[[2026-08-13]] Thu 16:54
+Wrote docs/adr/003-v0.1-done.md. v0.1 = 5-day dogfood on this repo, not demo-green. Keep all 8 won't-do items. Merged task/40-adr-003-v0.1.
