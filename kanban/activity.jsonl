@@ -147,3 +147,17 @@
 {"timestamp":"2026-08-13T15:44:14.3679596+08:00","action":"edit","task_id":16,"detail":"会话事件总线接口定义 session event bus"}
 {"timestamp":"2026-08-13T15:44:14.3841751+08:00","action":"release","task_id":16,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:44:14.5154297+08:00","action":"move","task_id":16,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:44:22.8513883+08:00","action":"claim","task_id":17,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:44:22.866043+08:00","action":"move","task_id":17,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:44:50.9596961+08:00","action":"edit","task_id":17,"detail":"权限门 permission gate 与工具批准状态机设计"}
+{"timestamp":"2026-08-13T15:44:54.422592+08:00","action":"edit","task_id":15,"detail":"搭建仓库骨架（monorepo / packages 划分）"}
+{"timestamp":"2026-08-13T15:44:54.5550667+08:00","action":"edit","task_id":15,"detail":"搭建仓库骨架（monorepo / packages 划分）"}
+{"timestamp":"2026-08-13T15:44:54.5702341+08:00","action":"release","task_id":15,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:44:54.7130273+08:00","action":"move","task_id":15,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:44:55.9851475+08:00","action":"claim","task_id":18,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:44:55.9990497+08:00","action":"move","task_id":18,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:45:49.9960807+08:00","action":"edit","task_id":18,"detail":"阶段2：工作台最小 Web 壳"}
+{"timestamp":"2026-08-13T15:46:27.666749+08:00","action":"edit","task_id":17,"detail":"权限门 permission gate 与工具批准状态机设计"}
+{"timestamp":"2026-08-13T15:46:27.796397+08:00","action":"edit","task_id":17,"detail":"权限门 permission gate 与工具批准状态机设计"}
+{"timestamp":"2026-08-13T15:46:27.8181181+08:00","action":"release","task_id":17,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:46:27.9707521+08:00","action":"move","task_id":17,"detail":"in-progress -\u003e done"}

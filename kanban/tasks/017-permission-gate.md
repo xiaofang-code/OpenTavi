@@ -1,10 +1,12 @@
 ---
 id: 17
 title: 权限门 permission gate 与工具批准状态机设计
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T15:13:23.6311042+08:00
-updated: 2026-08-13T15:13:37.8391021+08:00
+updated: 2026-08-13T15:46:27.9630223+08:00
+started: 2026-08-13T15:44:22.8497125+08:00
+completed: 2026-08-13T15:46:27.9696105+08:00
 tags:
     - design
     - security
@@ -28,3 +30,9 @@ class: standard
 - 不要走 --dangerously-skip-permissions 这条捷径，会让整个模块失去意义
 
 产出：packages/agent-runtime 的权限接口定义 + docs/design/permission-gate.md
+
+[[2026-08-13]] Thu 15:44
+Claimed by grok-dev-2. Worktree: ../kanban-md-task-17. Designing PermissionGate state machine (ADR-002) in docs/design to avoid #15 package collision.
+
+[[2026-08-13]] Thu 15:46
+Done by grok-dev-2. PermissionGate: always/never/confirm_risky; MCP write never skipped; timeout=deny 5m; restore hanging; allow_session. Spec+impl: docs/design/permission-gate.md|.mjs|.test.mjs. Merged task/17-permission-gate.
