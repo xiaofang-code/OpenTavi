@@ -376,3 +376,15 @@
 {"timestamp":"2026-08-13T17:33:58.4947093+08:00","action":"edit","task_id":48,"detail":"B3 重跑 A10 A11 验收：复验 42-45 的接线成果"}
 {"timestamp":"2026-08-13T17:33:58.5130703+08:00","action":"release","task_id":48,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T17:33:58.6633164+08:00","action":"move","task_id":48,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T17:34:07.5179396+08:00","action":"claim","task_id":50,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T17:34:07.5359532+08:00","action":"move","task_id":50,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:34:23.7783656+08:00","action":"edit","task_id":50,"detail":"Vite 默认用 createPiSessionFactory 跑真四工具"}
+{"timestamp":"2026-08-13T17:36:25.8420603+08:00","action":"claim","task_id":52,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T17:36:25.8598974+08:00","action":"move","task_id":52,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:36:30.6207778+08:00","action":"claim","task_id":49,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T17:36:30.6406272+08:00","action":"move","task_id":49,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:36:43.3895001+08:00","action":"edit","task_id":52,"detail":"PWA main 改用 createHttpRemotePort 对接 Daemon"}
+{"timestamp":"2026-08-13T17:38:13.3193859+08:00","action":"edit","task_id":50,"detail":"Vite 默认用 createPiSessionFactory 跑真四工具"}
+{"timestamp":"2026-08-13T17:38:13.5003275+08:00","action":"edit","task_id":50,"detail":"Vite 默认用 createPiSessionFactory 跑真四工具"}
+{"timestamp":"2026-08-13T17:38:13.5167737+08:00","action":"release","task_id":50,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T17:38:13.7150095+08:00","action":"move","task_id":50,"detail":"in-progress -\u003e done"}
