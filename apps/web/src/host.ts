@@ -102,10 +102,17 @@ export async function createWebApp(options: {
     bus,
   });
   const gate = createPermissionGate({ policy: "confirm_risky", bus });
+  const factory = options.createSession ?? createPiSessionFactory();
   const runtime = createRuntimeAdapter({
     bus,
     gate,
-    createSession: options.createSession ?? createPiSessionFactory(),
+    createSession: async (input) => {
+      const record = await workspace.get(input.session.workspaceId);
+      return factory({
+        ...input,
+        cwd: record.projectRootPath ?? undefined,
+      });
+    },
     skillsDirs: createSkillsDirs(workspace),
     mcpHost: createMcpHost({ workspace }),
   });
@@ -127,6 +134,24 @@ export async function createWebApp(options: {
     try {
       if (req.method === "GET" && url.pathname === "/api/workspaces") {
         json(res, 200, { workspaces: await workspace.list() });
+        return true;
+      }
+      const relinkMatch = url.pathname.match(
+        /^\/api\/workspaces\/([^/]+)\/relink$/,
+      );
+      if (req.method === "POST" && relinkMatch) {
+        const id = decodeURIComponent(relinkMatch[1] ?? "");
+        const body = (await readBody(req)) as { projectRootPath?: string };
+        if (!body.projectRootPath) {
+          json(res, 400, { error: "projectRootPath required" });
+          return true;
+        }
+        await workspace.relink(id, body.projectRootPath);
+        const record = await workspace.get(id);
+        json(res, 200, {
+          workspace: record,
+          status: await workspace.status(id),
+        });
         return true;
       }
       if (req.method === "GET" && url.pathname === "/api/sessions") {

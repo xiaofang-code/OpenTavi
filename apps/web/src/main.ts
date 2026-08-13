@@ -90,6 +90,12 @@ function render(): void {
         )
         .join("")}
       <div class="perm">
+        <h2>Project root</h2>
+        <input id="root-path" value="${workspaces.find((w) => w.id === workspaceId)?.projectRootPath ?? ""}" placeholder="本仓库绝对路径" />
+        <button id="relink" ${workspaceId ? "" : "disabled"}>绑定根目录</button>
+        <p class="meta">relink 之后 Agent cwd 用这个目录。</p>
+      </div>
+      <div class="perm">
         <h2>Mode</h2>
         <button id="mode-agent" class="${kind === "agent" ? "active" : ""}">Agent</button>
         <button id="mode-chat" class="${kind === "chat" ? "active" : ""}">Chat</button>
@@ -147,6 +153,19 @@ function render(): void {
       () => void selectWorkspace(btn.dataset.ws ?? "", kind),
     );
   }
+  app.querySelector("#relink")?.addEventListener("click", () => {
+    const input = app.querySelector<HTMLInputElement>("#root-path");
+    const projectRootPath = input?.value.trim() ?? "";
+    if (!projectRootPath || !workspaceId) return;
+    void api(`/api/workspaces/${encodeURIComponent(workspaceId)}/relink`, {
+      method: "POST",
+      body: JSON.stringify({ projectRootPath }),
+    }).then(async () => {
+      const data = await api("/api/workspaces");
+      workspaces = data.workspaces as Workspace[];
+      render();
+    });
+  });
   app.querySelector("#mode-agent")?.addEventListener("click", () => {
     if (workspaceId) void selectWorkspace(workspaceId, "agent");
   });

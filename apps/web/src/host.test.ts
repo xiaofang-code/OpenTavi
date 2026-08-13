@@ -142,6 +142,55 @@ test("workspaces and sessions persist across host restarts", async () => {
   }
 });
 
+test("relink sets project root and host passes it as cwd", async () => {
+  const home = mkdtempSync(join(tmpdir(), "opentavi-webhost-relink-"));
+  const root = mkdtempSync(join(tmpdir(), "opentavi-project-"));
+  let seenCwd: string | undefined;
+  const host = await createWebHost({
+    homeDir: home,
+    createSession: async (input) => {
+      seenCwd = input.cwd;
+      return {
+        async prompt() {},
+        subscribe() {
+          return () => undefined;
+        },
+      };
+    },
+  });
+  try {
+    const listed = await fetch(`${host.url}/api/workspaces`).then((r) =>
+      r.json(),
+    );
+    const ws = listed.workspaces[0];
+    assert.equal(ws.projectRootPath, null);
+    const relinked = await fetch(
+      `${host.url}/api/workspaces/${ws.id}/relink`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ projectRootPath: root }),
+      },
+    ).then((r) => r.json());
+    assert.equal(relinked.workspace.projectRootPath, root);
+    assert.equal(relinked.status, "available");
+
+    const session = await fetch(`${host.url}/api/sessions`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ workspaceId: ws.id, kind: "agent" }),
+    }).then((r) => r.json());
+    await fetch(`${host.url}/api/sessions/${session.id}/prompt`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: "hi" }),
+    });
+    assert.equal(seenCwd, root);
+  } finally {
+    await host.close();
+  }
+});
+
 test("chat path streams via injected pi-ai adapter and refuses agent sessions", async () => {
   const home = mkdtempSync(join(tmpdir(), "opentavi-webhost-chat-"));
   const host = await createWebHost({
