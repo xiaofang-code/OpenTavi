@@ -1,17 +1,16 @@
 ---
 id: 54
 title: C2 装上 git hooks：查清合流关卡为何形同虚设
-status: in-progress
+status: done
 priority: critical
 created: 2026-08-13T17:52:25.7758306+08:00
-updated: 2026-08-13T17:56:02.7954017+08:00
+updated: 2026-08-13T18:06:20.9288751+08:00
 started: 2026-08-13T17:55:43.1055454+08:00
+completed: 2026-08-13T18:06:20.9498575+08:00
 tags:
     - ci
     - process
     - blocker
-claimed_by: grok-dev-1
-claimed_at: 2026-08-13T17:56:02.7964721+08:00
 class: standard
 ---
 
@@ -54,3 +53,11 @@ class: standard
 
 [[2026-08-13]] Thu 17:56
 Claimed by grok-dev-1. Worktree: ../kanban-md-task-54.
+
+[[2026-08-13]] Thu 18:06
+Done by grok-dev-1.
+Why it looked uninstalled: #31 set core.hooksPath=.githooks; .git/hooks stays sample-only (correct). Only pre-push existed and never fired (no remote). Agents still git merge, so merge-verified was optional.
+Now: pre-commit runs typecheck; prepare+AGENTS.md step 3 install hooks; installer copies into primary .githooks so worktree npm install cannot point hooksPath at a disposable tree.
+Verified: hook_exit=2 with TS2322 hookProbe string vs number (also saw existing daemon TS2554 — C1).
+Worktrees share git-common-dir + one hooksPath.
+This merge used git merge because main typecheck is already red (daemon); next card C1.
