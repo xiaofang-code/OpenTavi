@@ -12,6 +12,9 @@ Desktop.ini
 .env.*
 !.env.example
 
+# Node
+node_modules/
+
 # Local agent/tool state
 .trinity/
 
