@@ -1,10 +1,12 @@
 ---
 id: 12
 title: 阶段0 汇总产出 architecture-notes 一页架构笔记
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T15:12:25.23891+08:00
-updated: 2026-08-13T15:13:38.0136433+08:00
+updated: 2026-08-13T15:32:03.3383248+08:00
+started: 2026-08-13T15:30:33.8099795+08:00
+completed: 2026-08-13T15:32:03.3430202+08:00
 tags:
     - research
     - deliverable
@@ -31,3 +33,9 @@ class: standard
 - 阅读过程中发现的与建设手册不符之处，逐条订正
 
 产出：docs/architecture-notes.md（控制在一页密度，不要写成流水账）
+
+[[2026-08-13]] Thu 15:30
+Claimed by grok-dev-1. Worktree: ../kanban-md-task-12. Synthesizing existing notes.
+
+[[2026-08-13]] Thu 15:32
+Done by grok-dev-1. docs/architecture-notes.md answers workbench modules, runtime lifecycle, extension points, remote events, Pi/ACP vs custom, and handbook corrections. Input for #13.
