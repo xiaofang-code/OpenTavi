@@ -13,5 +13,11 @@
     "@opentavi/permission": "*",
     "@opentavi/session": "*",
     "@opentavi/workspace": "*"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.82.0"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": { "optional": true }
   }
 }

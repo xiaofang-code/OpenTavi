@@ -21,3 +21,9 @@ export const PERMISSION_POLICIES = [
   "confirm_risky",
 ] as const;
 export type PermissionPolicy = (typeof PERMISSION_POLICIES)[number];
+
+export {
+  classifyTool,
+  createPermissionGate,
+  DEFAULT_TIMEOUT_MS,
+} from "./gate.js";
