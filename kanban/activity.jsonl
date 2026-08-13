@@ -452,3 +452,21 @@
 {"timestamp":"2026-08-13T18:07:41.6259208+08:00","action":"edit","task_id":57,"detail":"C4 参考项目精华对照分析 reference harvest"}
 {"timestamp":"2026-08-13T18:07:41.6499707+08:00","action":"release","task_id":57,"detail":"grok-dev-3"}
 {"timestamp":"2026-08-13T18:07:41.8909384+08:00","action":"move","task_id":57,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T18:08:03.5994479+08:00","action":"claim","task_id":58,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T18:08:03.6190801+08:00","action":"move","task_id":58,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T18:08:13.4536364+08:00","action":"claim","task_id":59,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T18:08:13.4874947+08:00","action":"move","task_id":59,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T18:08:26.5206941+08:00","action":"edit","task_id":58,"detail":"C5 接入 Pi Extension 机制补齐扩展点"}
+{"timestamp":"2026-08-13T18:08:45.3128809+08:00","action":"create","task_id":62,"detail":"D2 知识库与上下文恢复：docs 入口 + STATUS + worktree 约定"}
+{"timestamp":"2026-08-13T18:08:58.5939732+08:00","action":"edit","task_id":62,"detail":"D2 知识库与上下文恢复：docs 入口 + STATUS + worktree 约定"}
+{"timestamp":"2026-08-13T18:08:58.6112305+08:00","action":"claim","task_id":62,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-13T18:09:12.2561842+08:00","action":"move","task_id":62,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T18:09:48.5676486+08:00","action":"claim","task_id":60,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T18:09:48.595938+08:00","action":"move","task_id":60,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T18:10:15.1342355+08:00","action":"edit","task_id":60,"detail":"C7 本机设置落盘 pi-ai 密钥与模型目录"}
+{"timestamp":"2026-08-13T18:15:04.8772589+08:00","action":"edit","task_id":59,"detail":"C6 补建 Memory 模块 ADR-002 遗漏"}
+{"timestamp":"2026-08-13T18:15:05.06181+08:00","action":"edit","task_id":59,"detail":"C6 补建 Memory 模块 ADR-002 遗漏"}
+{"timestamp":"2026-08-13T18:15:05.0848714+08:00","action":"release","task_id":59,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T18:15:05.3818817+08:00","action":"move","task_id":59,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T18:15:35.4330141+08:00","action":"claim","task_id":61,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T18:15:35.461897+08:00","action":"move","task_id":61,"detail":"backlog -\u003e in-progress"}

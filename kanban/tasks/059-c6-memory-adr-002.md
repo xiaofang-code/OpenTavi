@@ -1,10 +1,12 @@
 ---
 id: 59
 title: C6 补建 Memory 模块 ADR-002 遗漏
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T17:54:13.3023302+08:00
-updated: 2026-08-13T17:54:25.2164622+08:00
+updated: 2026-08-13T18:15:05.3603566+08:00
+started: 2026-08-13T18:08:13.4511149+08:00
+completed: 2026-08-13T18:15:05.3802086+08:00
 tags:
     - memory
     - gap
@@ -52,3 +54,6 @@ ADR-002 是模块契约的唯一真相源，往里加模块必须走 ADR。选�
 ## 验收
 
 Agent 能读到记忆并影响输出；记忆可跨会话保留；关掉重开后仍在。
+
+[[2026-08-13]] Thu 18:15
+ADR-004: per-workspace MEMORY.md + Skill. packages/memory persist/append/scrub. RuntimeAdapter adds skillPath. Host wired. Merged task/59-memory-module.
