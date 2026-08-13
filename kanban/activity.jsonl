@@ -91,3 +91,52 @@
 {"timestamp":"2026-08-13T15:31:37.8965401+08:00","action":"edit","task_id":10,"detail":"实测官方 Claude Remote Control 与 Happy，产出边界对比"}
 {"timestamp":"2026-08-13T15:31:37.9178107+08:00","action":"release","task_id":10,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:31:38.0469641+08:00","action":"move","task_id":10,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:32:03.0367847+08:00","action":"edit","task_id":12,"detail":"阶段0 汇总产出 architecture-notes 一页架构笔记"}
+{"timestamp":"2026-08-13T15:32:03.16815+08:00","action":"edit","task_id":12,"detail":"阶段0 汇总产出 architecture-notes 一页架构笔记"}
+{"timestamp":"2026-08-13T15:32:03.1817881+08:00","action":"release","task_id":12,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:32:03.3451021+08:00","action":"move","task_id":12,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:32:03.9419541+08:00","action":"claim","task_id":13,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:32:03.9569758+08:00","action":"move","task_id":13,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:32:28.8469651+08:00","action":"edit","task_id":13,"detail":"ADR-001 建设范围决策：三层全建 vs 收窄控制面"}
+{"timestamp":"2026-08-13T15:34:57.351381+08:00","action":"create","task_id":18,"detail":"阶段2：工作台最小 Web 壳"}
+{"timestamp":"2026-08-13T15:34:57.5037616+08:00","action":"create","task_id":19,"detail":"阶段2：工作区服务（根/Skills/MCP/AGENTS.md）"}
+{"timestamp":"2026-08-13T15:34:57.6508188+08:00","action":"create","task_id":20,"detail":"阶段2：会话 JSONL 持久化与恢复"}
+{"timestamp":"2026-08-13T15:34:57.8175625+08:00","action":"create","task_id":21,"detail":"阶段2：嵌入 Pi createAgentSession"}
+{"timestamp":"2026-08-13T15:34:57.971052+08:00","action":"create","task_id":22,"detail":"阶段2：MCP 2026-07-28 client 映射 Pi customTools"}
+{"timestamp":"2026-08-13T15:34:58.1177189+08:00","action":"create","task_id":23,"detail":"阶段2：Skills 目录加载接到 Pi ResourceLoader"}
+{"timestamp":"2026-08-13T15:34:58.2738053+08:00","action":"create","task_id":24,"detail":"阶段3：本机 Daemon 与会话注册"}
+{"timestamp":"2026-08-13T15:34:58.4388626+08:00","action":"create","task_id":25,"detail":"阶段3：设备配对（QR/token）"}
+{"timestamp":"2026-08-13T15:34:58.7530503+08:00","action":"create","task_id":26,"detail":"阶段3：Bridge 密文收发"}
+{"timestamp":"2026-08-13T15:34:58.927113+08:00","action":"create","task_id":27,"detail":"阶段3：PWA 控制面（列表/聊天/批准）"}
+{"timestamp":"2026-08-13T15:34:59.0942268+08:00","action":"create","task_id":28,"detail":"阶段3：推送（完成/卡住/要决策）"}
+{"timestamp":"2026-08-13T15:35:21.7696278+08:00","action":"edit","task_id":13,"detail":"ADR-001 建设范围决策：三层全建 vs 收窄控制面"}
+{"timestamp":"2026-08-13T15:35:21.9168709+08:00","action":"edit","task_id":13,"detail":"ADR-001 建设范围决策：三层全建 vs 收窄控制面"}
+{"timestamp":"2026-08-13T15:35:21.9359119+08:00","action":"release","task_id":13,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:35:22.0793486+08:00","action":"move","task_id":13,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:35:23.6924111+08:00","action":"edit","task_id":11,"detail":"按 2026-07-28 spec 跑通一个最小 MCP server"}
+{"timestamp":"2026-08-13T15:35:23.826911+08:00","action":"edit","task_id":11,"detail":"按 2026-07-28 spec 跑通一个最小 MCP server"}
+{"timestamp":"2026-08-13T15:35:23.8423163+08:00","action":"release","task_id":11,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:35:23.9812264+08:00","action":"move","task_id":11,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:35:24.5004512+08:00","action":"claim","task_id":14,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:35:24.5177825+08:00","action":"move","task_id":14,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:35:29.4299187+08:00","action":"claim","task_id":25,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:35:29.4444932+08:00","action":"move","task_id":25,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:36:18.9816051+08:00","action":"claim","task_id":28,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:36:18.9974349+08:00","action":"move","task_id":28,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:36:45.7753923+08:00","action":"edit","task_id":14,"detail":"ADR-002 模块清单与接口契约"}
+{"timestamp":"2026-08-13T15:37:45.1587637+08:00","action":"edit","task_id":25,"detail":"阶段3：设备配对（QR/token）"}
+{"timestamp":"2026-08-13T15:37:45.3020384+08:00","action":"edit","task_id":25,"detail":"阶段3：设备配对（QR/token）"}
+{"timestamp":"2026-08-13T15:37:45.3164953+08:00","action":"release","task_id":25,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:37:45.4524858+08:00","action":"move","task_id":25,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:37:47.2391494+08:00","action":"edit","task_id":28,"detail":"阶段3：推送（完成/卡住/要决策）"}
+{"timestamp":"2026-08-13T15:38:05.0858648+08:00","action":"edit","task_id":14,"detail":"ADR-002 模块清单与接口契约"}
+{"timestamp":"2026-08-13T15:38:05.2208386+08:00","action":"edit","task_id":14,"detail":"ADR-002 模块清单与接口契约"}
+{"timestamp":"2026-08-13T15:38:05.2383258+08:00","action":"release","task_id":14,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:38:05.3837301+08:00","action":"move","task_id":14,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:38:06.1173179+08:00","action":"claim","task_id":15,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:38:06.1321889+08:00","action":"move","task_id":15,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:38:45.8140915+08:00","action":"edit","task_id":15,"detail":"搭建仓库骨架（monorepo / packages 划分）"}
+{"timestamp":"2026-08-13T15:40:11.4944439+08:00","action":"edit","task_id":28,"detail":"阶段3：推送（完成/卡住/要决策）"}
+{"timestamp":"2026-08-13T15:40:11.6385503+08:00","action":"edit","task_id":28,"detail":"阶段3：推送（完成/卡住/要决策）"}
+{"timestamp":"2026-08-13T15:40:11.6517882+08:00","action":"release","task_id":28,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:40:11.7981932+08:00","action":"move","task_id":28,"detail":"in-progress -\u003e done"}
