@@ -34,6 +34,8 @@ npm run dev:web
 
 看板永远在仓库根 `kanban/`。代码改动在任务 worktree，`kanban-md` 只在 board home 跑。
 
+参考源码克隆在仓库外面 `../opentavi-refs/`（`npm run refs:clone`）。读什么、许可红线见 [docs/refs.md](docs/refs.md)。
+
 ## 许可证
 
 OpenTavi 以 [GNU Affero General Public License v3.0（AGPL-3.0）](./LICENSE) 授权，完整条款见仓库根目录 `LICENSE`。

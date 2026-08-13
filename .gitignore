@@ -25,3 +25,6 @@ dist/
 
 # kanban-md runtime lock — board content (config.yml, tasks/, activity.jsonl) is tracked
 kanban/.lock
+
+# Reference clones belong in ../opentavi-refs (see docs/refs.md). Never commit them.
+/opentavi-refs/
