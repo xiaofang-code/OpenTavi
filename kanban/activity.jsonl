@@ -161,3 +161,20 @@
 {"timestamp":"2026-08-13T15:46:27.796397+08:00","action":"edit","task_id":17,"detail":"权限门 permission gate 与工具批准状态机设计"}
 {"timestamp":"2026-08-13T15:46:27.8181181+08:00","action":"release","task_id":17,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:46:27.9707521+08:00","action":"move","task_id":17,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:46:39.8069657+08:00","action":"claim","task_id":19,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:46:39.8233681+08:00","action":"move","task_id":19,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:47:26.3050611+08:00","action":"edit","task_id":19,"detail":"阶段2：工作区服务（根/Skills/MCP/AGENTS.md）"}
+{"timestamp":"2026-08-13T15:48:03.8042977+08:00","action":"claim","task_id":20,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T15:48:03.8193773+08:00","action":"move","task_id":20,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:48:14.425541+08:00","action":"edit","task_id":20,"detail":"阶段2：会话 JSONL 持久化与恢复"}
+{"timestamp":"2026-08-13T15:49:07.0759748+08:00","action":"edit","task_id":18,"detail":"阶段2：工作台最小 Web 壳"}
+{"timestamp":"2026-08-13T15:49:07.2097424+08:00","action":"edit","task_id":18,"detail":"阶段2：工作台最小 Web 壳"}
+{"timestamp":"2026-08-13T15:49:07.2257245+08:00","action":"release","task_id":18,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:49:07.3692621+08:00","action":"move","task_id":18,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:49:09.3272813+08:00","action":"claim","task_id":21,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T15:49:09.3411177+08:00","action":"move","task_id":21,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:49:51.4521767+08:00","action":"edit","task_id":21,"detail":"阶段2：嵌入 Pi createAgentSession"}
+{"timestamp":"2026-08-13T15:49:56.8210761+08:00","action":"edit","task_id":19,"detail":"阶段2：工作区服务（根/Skills/MCP/AGENTS.md）"}
+{"timestamp":"2026-08-13T15:49:56.9671042+08:00","action":"edit","task_id":19,"detail":"阶段2：工作区服务（根/Skills/MCP/AGENTS.md）"}
+{"timestamp":"2026-08-13T15:49:56.9840503+08:00","action":"release","task_id":19,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:49:57.1428944+08:00","action":"move","task_id":19,"detail":"in-progress -\u003e done"}
