@@ -41,7 +41,10 @@ test("adapter prompts through Pi handle and projects events to the bus", async (
       prompted = text;
     },
     subscribe(listener) {
-      listener({ type: "text_delta", text: "hi" });
+      listener({
+        type: "message_update",
+        assistantMessageEvent: { type: "text_delta", delta: "hi" },
+      });
       listener({ type: "message_end", text: "hi" });
       return () => undefined;
     },
