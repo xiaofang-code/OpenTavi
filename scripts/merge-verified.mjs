@@ -5,6 +5,7 @@
  *   npm run merge-verified -- task/<id>-…
  */
 import { spawnSync } from "node:child_process";
+import { DOCS_WARNING, classifyDirty, needsDocsWarning } from "./merge-gate.mjs";
 import { reclaim } from "./worktree-prune.mjs";
 
 function git(args, opts = {}) {
@@ -34,21 +35,8 @@ if (current.stdout.trim() !== "main") {
 const dirty = git(["status", "--porcelain"]);
 if (dirty.status !== 0) fail(dirty.stderr || "git status failed");
 
-// The clean-tree rule exists so that stray work never rides into the merge commit.
-// Two refinements, both required to make the gate usable with concurrent agents:
-//
-//  1. STAGED changes are the actual hazard. `merge --no-commit` stages its result and
-//     the follow-up `git commit` commits the whole index, so anything already staged
-//     gets swept in. Always fatal.
-//  2. `kanban/**` is exempt when merely unstaged/untracked. kanban-md writes board
-//     state into board home continuously and does not commit it, so with several
-//     agents running the board is never clean — and a gate that can never pass is a
-//     gate that gets bypassed. Unstaged files are not in the index, so they cannot
-//     enter the merge commit; and if the merge itself would clobber one, git refuses
-//     on its own. (Hit live during #62: two other agents' cards were dirty.)
-const entries = dirty.stdout.split("\n").filter(Boolean);
-const pathOf = (line) => line.slice(3);
-const staged = entries.filter((l) => l[0] !== " " && l[0] !== "?");
+// Decision logic lives in merge-gate.mjs (pure, directly unit-tested).
+const { staged, codeDirty, boardDirty } = classifyDirty(dirty.stdout);
 if (staged.length) {
   fail(
     `staged changes would be swept into the merge commit; commit or reset them first:\n${staged
@@ -56,7 +44,6 @@ if (staged.length) {
       .join("\n")}`,
   );
 }
-const codeDirty = entries.filter((l) => !pathOf(l).startsWith("kanban/"));
 if (codeDirty.length) {
   fail(
     `working tree dirty outside kanban/; commit or stash before merge-verified:\n${codeDirty
@@ -64,9 +51,10 @@ if (codeDirty.length) {
       .join("\n")}`,
   );
 }
-const boardDirty = entries.length - codeDirty.length;
-if (boardDirty > 0) {
-  console.log(`  note: ignoring ${boardDirty} unstaged kanban/ file(s) — other agents' live board state`);
+if (boardDirty.length) {
+  console.log(
+    `  note: ignoring ${boardDirty.length} unstaged kanban/ file(s) — other agents' live board state`,
+  );
 }
 
 const hasBranch = git(["rev-parse", "--verify", branch]);
@@ -86,23 +74,8 @@ if (behindCount > 0) {
 // Knowledge-sedimentation check (AGENTS.md). Warns, never blocks: merge-verified runs
 // unattended in agent windows, so a prompt would hang and a hard reject would strand work.
 const changed = git(["diff", "--name-only", `main...${branch}`]);
-if (changed.status === 0) {
-  const files = changed.stdout.split("\n").filter(Boolean);
-  const touchedCode = files.some((f) => f.startsWith("packages/") || f.startsWith("apps/"));
-  const touchedDocs = files.some((f) => f.startsWith("docs/"));
-  if (touchedCode && !touchedDocs) {
-    console.warn(
-      [
-        "",
-        "  ⚠ 知识沉淀检查：本分支改了 packages/ 或 apps/，但没有动 docs/。",
-        "    合流不受阻，但请确认：",
-        "      · 卡里的设计推理是否已搬进 docs/（AGENTS.md「知识沉淀」第 2 条）",
-        "      · 是否动了 ADR-002 的契约而没走 ADR（第 3 条）",
-        "      · 若确实无文档产出，在任务卡写明「交付：无文档产出」+ 理由",
-        "",
-      ].join("\n"),
-    );
-  }
+if (changed.status === 0 && needsDocsWarning(changed.stdout.split("\n").filter(Boolean))) {
+  console.warn(DOCS_WARNING);
 }
 
 const merge = git(["merge", "--no-ff", "--no-commit", branch], { stdio: "inherit" });

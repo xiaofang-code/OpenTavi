@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -132,24 +132,11 @@ test("merge-verified still refuses dirty code outside kanban/", async () => {
   assert.match(`${attempt.stdout}\n${attempt.stderr}`, /dirty outside kanban\//);
 });
 
-test("merge-verified warns when code changed but docs did not", async () => {
-  const root = await mergeable();
-  await mkdir(path.join(root, "packages", "thing"), { recursive: true });
-  git(root, ["checkout", "task/good"]);
-  await writeFile(path.join(root, "packages/thing/x.ts"), "export const x = 1;\n");
-  git(root, ["add", "."]);
-  git(root, ["commit", "-m", "code only"]);
-  git(root, ["checkout", "main"]);
-
-  const attempt = spawnSync(process.execPath, [mergeVerified, "task/good"], {
-    cwd: root,
-    encoding: "utf8",
-  });
-  const out = `${attempt.stdout}\n${attempt.stderr}`;
-  assert.equal(attempt.status, 0, out);
-  assert.match(out, /知识沉淀检查/);
-  await rm(root, { recursive: true, force: true }).catch(() => {});
-});
+// The docs-warning behaviour is covered by merge-gate.test.mjs against the pure
+// predicate. It was originally an integration test here, but asserting on the
+// stdout of a merge-verified spawned inside a merge-verified's own verify run
+// proved non-reproducibly flaky (#62) — and a flaky test in the merge gate blocks
+// every agent. Decision logic gets unit tests; this file asserts git outcomes only.
 
 test("merge-verified refuses a branch that has not rebased onto main", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "ot-gate-"));
