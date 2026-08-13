@@ -20,7 +20,8 @@
 | 2 还债 | #34 双实现收敛 / #37 remote package / #35 spike / #36 卫生 | done |
 | 3 验收 | #38 阶段2 / #39 阶段3 | done |
 | 4 定义完成 | #40 ADR-003 | done |
-| **C 缺口** | #54 hooks · #55 提交纪律 · #56 修 main · #57 精华对照 · #58 Pi Extension · #59 Memory · #60/#61 · #62 | 进行中 |
+| **C 缺口** | #54 hooks · #55 提交纪律 · #56 修 main · #57 精华对照 · #58 Pi Extension · #59 Memory · #60 密钥落盘 · #61 ACP 投影 | done |
+| **D 工作流** | #62 知识库 + STATUS + worktree 回收 + 合流关卡并发修复 | done |
 
 批次划分与依赖图见 [`architecture.md` §5](./architecture.md)。C 系列是 dogfooding 的产物，不在原图里。
 
@@ -30,21 +31,23 @@
 
 | 项 | 状态 | 备注 |
 |---|---|---|
-| `npm run verify` on main | **绿** | 2026-08-13 实测于 `3a9582a`，exit 0 |
+| `npm run verify` on main | **绿** | 2026-08-13 实测于 `fc26c7e`，104 tests / 103 pass / 0 fail，lint 干净 |
 | git remote | **无** | `.github/workflows/ci.yml` 从未在托管端执行过 |
-| 合流关卡 | 本地 `npm run merge-verified` | #54 已装 `.githooks/pre-commit`，红 typecheck 挡提交 |
+| 合流关卡 | 本地 `npm run merge-verified` | #54 装了 `.githooks/pre-commit`；#62 修好了并发下永远过不了的干净判定 |
+| worktree 回收 | 自动（#62） | 合流即回收；手工 `npm run wt:prune` |
 | Pi 真实接入 | 已接（#41） | `PI_TO_BUS` 事件名映射曾是最大风险点 |
-| pi-ai 密钥 | 未落盘（#60 处理中） | Chat 会立刻报 `no pi-ai provider configured` |
+| pi-ai 密钥 | 已落盘（#60） | |
+| **`scripts/**` 从未被 lint** | **红** | biome `includes` 只有 `apps/**/*.ts` 与 `packages/**/*.ts`。探测有 13 error + 1 warning。见 #63 |
 
 ## 阻塞
 
-- **#49 B4 dogfooding** —— 卡面上的阻塞理由（「main typecheck 红」）**已过期**：#56 修完后 `verify` 在 `3a9582a` 上是绿的。剩下的真阻塞只有两条：pi-ai 密钥未落盘（#60），以及五天需要真实日历天数、压不动。Day 0 记录在 [`notes/dogfood-log.md`](./notes/dogfood-log.md)。
+- **#49 B4 dogfooding** —— 卡面上的阻塞理由（「main typecheck 红」「密钥未落盘」）**都已过期**：#56 修完 main，#60 落了密钥。剩下的真阻塞只有一条：五天需要真实日历天数，压不动。Day 0 记录在 [`notes/dogfood-log.md`](./notes/dogfood-log.md)。**下一个窗口应当重开 #49。**
 
 ## 下一步
 
-1. C 系列跑完（#58 Pi Extension、#59 Memory ADR、#60 密钥落盘、#61、#62 本卡）
-2. #59 要先补 ADR 再写代码——Memory 是 ADR-002 的规划遗漏，不是有意排除
-3. C 绿了重开 #49，五天 dogfooding 计数才算真正开始
+1. **重开 #49 dogfooding** —— C 系列已全绿，五天计数的前置条件（main 绿 + 密钥落盘）都满足了
+2. #63 把 `scripts/**` 纳入 lint
+3. 之后回到 ADR-003 的 D1–D12 用户路径
 
 ## 已知结构性风险
 
@@ -53,6 +56,8 @@
 - **测试可以绕过真实依赖** —— 「形状 done、功能没 done」在 #41 上已经发生过一次（fake factory 让测试全绿而总线一个事件都没有）。每个外部集成点必须有一个不用 fake 的端到端测试。
 - **多 worktree 各自绿、合起来红** —— 只能靠合流前 rebase + 复验，单测修好不能代替。
 - **无 git remote** —— CI 永远不跑，健康度全靠本地关卡。
+- **别在 board home 留未收尾的 git 操作** —— #62 期间我在 board home 手工跑了 `git merge --no-commit` 去查问题、没及时 abort，另一个 agent 的 `chore(board)` 提交把整个暂存的 merge 卷了进去，**绕过了 verify 关卡**（事后查证 main 恰好是绿的）。board home 是共享工作区，任何时刻的 index 都可能被别人提交。要查东西请在 worktree 里查。
+- **别把易挂的测试放进合流关卡** —— 合流关卡会跑全套测试，关卡里的 flaky 测试等于随机封锁所有 agent。判定逻辑抽成纯函数单测（见 `scripts/merge-gate.mjs`），集成测试只断言 git 结果，不断言 stdout。
 
 ---
 
@@ -61,13 +66,10 @@
 <!-- BEGIN kanban-md context -->
 ## Board: OpenTavi
 
-**61 tasks** | 4 active | 1 blocked | 0 overdue
+**61 tasks** | 1 active | 1 blocked | 0 overdue
 
 ### In Progress
 
-- **#58** C5 接入 Pi Extension 机制补齐扩展点 (high)
-- **#60** C7 本机设置落盘 pi-ai 密钥与模型目录 (high)
-- **#61** C8 投影其余 ACP session/update 并把工作区 MCP 交给外部 Agent (high)
 - **#62** D2 知识库与上下文恢复：docs 入口 + STATUS + worktree 约定 (high)
 
 ### Blocked
