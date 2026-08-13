@@ -15,6 +15,8 @@ npm run lint
 npm run dev:web
 ```
 
+源码行尾是 **LF**（`.gitattributes` `* text=auto eol=lf` + Biome `formatter.lineEnding=lf`）。`.gitattributes` 覆盖 `core.autocrlf`，Windows checkout 不会再被转成 CRLF 把 `npm run lint` 打红。
+
 | 路径 | 职责 |
 |------|------|
 | `apps/web` | 工作台 UI（#18 上 Vite） |

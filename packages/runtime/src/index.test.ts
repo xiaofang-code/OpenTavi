@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
-import { createEventBus } from "@opentavi/event-bus";
-import { createPermissionGate } from "@opentavi/permission";
 import { mkdtempSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { test } from "node:test";
+import { createEventBus } from "@opentavi/event-bus";
+import { createPermissionGate } from "@opentavi/permission";
 import { createWorkspaceService } from "@opentavi/workspace";
 import {
   createRuntimeAdapter,
@@ -102,10 +102,16 @@ test("listSkillPaths returns skills/ dirs and ignores skills-inactive", async ()
   const created = await ws.create({ name: "Demo" });
   const skills = ws.skillsDir(created.id);
   await mkdir(join(skills, "feedback"), { recursive: true });
-  await writeFile(join(skills, "feedback", "SKILL.md"), "---\nname: feedback\n---\n");
-  await mkdir(join(home, "workspaces", created.slug, "skills-inactive", "old"), {
-    recursive: true,
-  });
+  await writeFile(
+    join(skills, "feedback", "SKILL.md"),
+    "---\nname: feedback\n---\n",
+  );
+  await mkdir(
+    join(home, "workspaces", created.slug, "skills-inactive", "old"),
+    {
+      recursive: true,
+    },
+  );
 
   const dirs = createSkillsDirs(ws);
   const paths = await dirs.listSkillPaths(created.id);

@@ -1,3 +1,6 @@
+# LF everywhere. Beats core.autocrlf so Windows checkouts stay lint-clean.
+* text=auto eol=lf
+
 # kanban-md YAML parser requires LF. Windows autocrlf would otherwise
 # make worktree copies of kanban/tasks/*.md unreadable.
 kanban/** text eol=lf
