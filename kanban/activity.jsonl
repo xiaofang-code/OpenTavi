@@ -140,3 +140,10 @@
 {"timestamp":"2026-08-13T15:40:11.6385503+08:00","action":"edit","task_id":28,"detail":"阶段3：推送（完成/卡住/要决策）"}
 {"timestamp":"2026-08-13T15:40:11.6517882+08:00","action":"release","task_id":28,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T15:40:11.7981932+08:00","action":"move","task_id":28,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T15:40:46.7348548+08:00","action":"claim","task_id":16,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:40:46.7534291+08:00","action":"move","task_id":16,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T15:42:08.1559294+08:00","action":"edit","task_id":16,"detail":"会话事件总线接口定义 session event bus"}
+{"timestamp":"2026-08-13T15:44:14.2252449+08:00","action":"edit","task_id":16,"detail":"会话事件总线接口定义 session event bus"}
+{"timestamp":"2026-08-13T15:44:14.3679596+08:00","action":"edit","task_id":16,"detail":"会话事件总线接口定义 session event bus"}
+{"timestamp":"2026-08-13T15:44:14.3841751+08:00","action":"release","task_id":16,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T15:44:14.5154297+08:00","action":"move","task_id":16,"detail":"in-progress -\u003e done"}

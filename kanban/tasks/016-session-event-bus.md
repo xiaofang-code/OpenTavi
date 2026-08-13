@@ -1,10 +1,12 @@
 ---
 id: 16
 title: 会话事件总线接口定义 session event bus
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T15:13:23.4160574+08:00
-updated: 2026-08-13T15:13:37.7016815+08:00
+updated: 2026-08-13T15:44:14.5068871+08:00
+started: 2026-08-13T15:40:46.7330976+08:00
+completed: 2026-08-13T15:44:14.5148797+08:00
 tags:
     - design
     - remote
@@ -30,3 +32,9 @@ class: standard
 - 不要绑定传输层，本期进程内实现，将来直接挂 daemon/bridge
 
 产出：packages/session 的事件类型定义 + 一页设计说明
+
+[[2026-08-13]] Thu 15:42
+Claimed by grok-dev-2. Worktree: ../kanban-md-task-16. Implementing ADR-002 EventBus in-process (replay + inject + redact). Landing in docs/design to avoid colliding with #15 packages/event-bus stubs.
+
+[[2026-08-13]] Thu 15:44
+Done by grok-dev-2. ADR-002 EventBus: publish/subscribe(fromSeq)/get; delta not durable; secrets redacted; {enc,kid} envelope reserved. Spec+impl: docs/design/event-bus.md|.mjs|.test.mjs (move to packages/event-bus after #15). Merged task/16-session-event-bus.
