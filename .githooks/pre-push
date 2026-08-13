@@ -1,0 +1,5 @@
+#!/bin/sh
+# Shared hook (git config core.hooksPath .githooks).
+# Blocks push when verify is red. Inactive until a remote exists.
+npm run verify
+

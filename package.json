@@ -9,7 +9,10 @@
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b --pretty false",
-    "test": "tsx --test packages/*/src/*.test.ts apps/*/src/*.test.ts",
+    "test": "tsx --test packages/*/src/*.test.ts apps/*/src/*.test.ts scripts/*.test.mjs",
+    "verify": "npm run typecheck && npm run test && npm run lint",
+    "merge-verified": "node scripts/merge-verified.mjs",
+    "hooks:install": "node scripts/install-hooks.mjs",
     "dev:web": "npm run dev -w @opentavi/web",
     "dev:pwa": "npm run dev -w @opentavi/pwa",
     "lint": "biome check ."

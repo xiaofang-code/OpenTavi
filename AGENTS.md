@@ -17,3 +17,28 @@
 ## Agent ID 命名规范
 - PM 窗口：claude-pm / grok-pm
 - 开发窗口：claude-dev-1、claude-dev-2、codex-dev-1、grok-dev-1 等
+
+## 合流关卡（强制）
+
+`git remote` 目前为空，`.github/workflows/ci.yml` 从未在托管端执行过。本仓库用**本地关卡**，不把健康度寄托在尚未接入的 remote 上。
+
+- 一条命令判定健康度：`npm run verify`（`typecheck && test && lint`）
+- 合流必须走：`npm run merge-verified -- <task-branch>`
+  - 在 board home、当前分支是 `main`、工作区干净、任务分支**已包含最新 main**
+  - 先 `merge --no-commit`，再跑 `verify`；红则 `merge --abort`，坏提交进不了 main
+- 禁止直接 `git merge` 到 `main`（会绕开关卡）
+- 有 remote 之后：`npm run hooks:install` 打开 `.githooks/pre-push`（同样跑 verify）。`ci.yml` 也改为 `npm run verify`。
+
+### 多 worktree 如何避免「各自绿、合起来红」
+
+并行卡基于过期 `main` 时，单仓测试过不代表合流结果过。每个任务在 `merge-verified` 之前必须：
+
+1. 在任务 worktree：`git rebase main`（或 merge 最新 main）
+2. 再跑一次 `npm run verify`
+3. 只有退出码 0 才回 board home 执行 `npm run merge-verified -- <branch>`
+4. `merge-verified` 若发现分支落后 main，直接拒绝
+
+修好单测不能代替这一步。
+
+## 工作流总结
+claim → 创建 worktree → 实现 → worktree 测试 → rebase 到最新 main → 再跑 `npm run verify` → board home 用 `merge-verified` 合流 → 绿了才 done → 自动认领下一个
