@@ -60,7 +60,7 @@ const PI_TO_BUS: Record<string, EventType | undefined> = {
 };
 
 export function projectPiEvent(
-  sessionId: SessionId,
+  _sessionId: SessionId,
   event: PiAgentEvent,
 ): {
   type: EventType;
