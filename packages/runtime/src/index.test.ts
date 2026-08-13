@@ -2,8 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createEventBus } from "@opentavi/event-bus";
 import { createPermissionGate } from "@opentavi/permission";
+import { mkdtempSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createWorkspaceService } from "@opentavi/workspace";
 import {
   createRuntimeAdapter,
+  createSkillsDirs,
   type PiSessionHandle,
   projectPiEvent,
   type RuntimeAdapter,
@@ -88,4 +94,53 @@ test("beforeToolCall blocks when the gate denies", async () => {
     createdAt: new Date().toISOString(),
   });
   assert.equal(allowed, false);
+});
+
+test("listSkillPaths returns skills/ dirs and ignores skills-inactive", async () => {
+  const home = mkdtempSync(join(tmpdir(), "opentavi-skills-"));
+  const ws = createWorkspaceService({ homeDir: home });
+  const created = await ws.create({ name: "Demo" });
+  const skills = ws.skillsDir(created.id);
+  await mkdir(join(skills, "feedback"), { recursive: true });
+  await writeFile(join(skills, "feedback", "SKILL.md"), "---\nname: feedback\n---\n");
+  await mkdir(join(home, "workspaces", created.slug, "skills-inactive", "old"), {
+    recursive: true,
+  });
+
+  const dirs = createSkillsDirs(ws);
+  const paths = await dirs.listSkillPaths(created.id);
+  assert.equal(paths.length, 1);
+  assert.ok(paths[0]?.endsWith(join("skills", "feedback")));
+  assert.ok(paths.every((p) => !p.includes("skills-inactive")));
+});
+
+test("adapter passes additionalSkillPaths into the Pi factory", async () => {
+  const bus = createEventBus();
+  const gate = createPermissionGate({ policy: "always", bus });
+  let received: string[] | undefined;
+  const adapter = createRuntimeAdapter({
+    bus,
+    gate,
+    skillsDirs: {
+      async listSkillPaths() {
+        return ["/tmp/skills/foo"];
+      },
+    },
+    createSession: async (input) => {
+      received = input.additionalSkillPaths;
+      return {
+        async prompt() {},
+        subscribe() {
+          return () => undefined;
+        },
+      };
+    },
+  });
+  await adapter.start({
+    id: "s1",
+    kind: "agent",
+    workspaceId: "w1",
+    createdAt: new Date().toISOString(),
+  });
+  assert.deepEqual(received, ["/tmp/skills/foo"]);
 });

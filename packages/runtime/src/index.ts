@@ -1,6 +1,7 @@
 import type { EventBus, EventType, SessionId } from "@opentavi/event-bus";
 import type { PermissionGate } from "@opentavi/permission";
 import type { SessionRecord } from "@opentavi/session";
+import type { SkillsDirs } from "./skills.js";
 
 export interface RuntimeAdapter {
   start(session: SessionRecord): Promise<void>;
@@ -8,10 +9,8 @@ export interface RuntimeAdapter {
   cancel(sessionId: SessionId): Promise<void>;
 }
 
-/** Workspace `skills/` paths handed to Pi ResourceLoader. */
-export interface SkillsDirs {
-  listSkillPaths(workspaceId: string): Promise<string[]>;
-}
+export type { SkillsDirs } from "./skills.js";
+export { createSkillsDirs } from "./skills.js";
 
 /**
  * Minimal surface of a Pi `createAgentSession()` handle.
@@ -34,6 +33,7 @@ export interface PiAgentEvent {
 export type PiSessionFactory = (input: {
   session: SessionRecord;
   cwd?: string;
+  additionalSkillPaths?: string[];
   beforeToolCall: (toolName: string, args: unknown) => Promise<boolean>;
   onEvent: (event: PiAgentEvent) => void;
 }) => Promise<PiSessionHandle>;
@@ -42,6 +42,7 @@ export interface RuntimeAdapterOptions {
   bus: EventBus;
   gate: PermissionGate;
   createSession: PiSessionFactory;
+  skillsDirs?: SkillsDirs;
 }
 
 const PI_TO_BUS: Record<string, EventType | undefined> = {
@@ -103,8 +104,12 @@ export function createRuntimeAdapter(
 
   return {
     async start(session) {
+      const additionalSkillPaths = options.skillsDirs
+        ? await options.skillsDirs.listSkillPaths(session.workspaceId)
+        : [];
       const handle = await options.createSession({
         session,
+        additionalSkillPaths,
         beforeToolCall: (toolName, args) =>
           beforeToolCall(session.id, toolName, args),
         onEvent: (event) => {
