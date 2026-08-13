@@ -414,3 +414,25 @@
 {"timestamp":"2026-08-13T17:45:58.6133056+08:00","action":"edit","task_id":53,"detail":"工作区 relink 到本仓库根（D1）"}
 {"timestamp":"2026-08-13T17:45:58.6343803+08:00","action":"release","task_id":53,"detail":"grok-dev-3"}
 {"timestamp":"2026-08-13T17:45:58.863452+08:00","action":"move","task_id":53,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T17:51:35.6887762+08:00","action":"edit","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-13T17:51:35.7070909+08:00","action":"block","task_id":49,"detail":"阻塞两项：(1) main 当前 typecheck 红（daemon/src/index.ts:124），dogfooding 不能在红的 main 上起步；(2) 需要真实日历天数 1-5，无法压缩。Day 0 记录已在 docs/notes/dogfood-log.md。等 C1/C2 绿了再重开。"}
+{"timestamp":"2026-08-13T17:52:25.7940657+08:00","action":"create","task_id":54,"detail":"C2 装上 git hooks：查清合流关卡为何形同虚设"}
+{"timestamp":"2026-08-13T17:52:25.9663272+08:00","action":"create","task_id":55,"detail":"C3 提交纪律：落地未提交产物并明确提交时机"}
+{"timestamp":"2026-08-13T17:52:48.6511855+08:00","action":"create","task_id":56,"detail":"C1 修复 main：daemon typecheck 错与 18 个 lint"}
+{"timestamp":"2026-08-13T17:53:33.1282071+08:00","action":"create","task_id":57,"detail":"C4 参考项目精华对照分析 reference harvest"}
+{"timestamp":"2026-08-13T17:54:13.1494773+08:00","action":"create","task_id":58,"detail":"C5 接入 Pi Extension 机制补齐扩展点"}
+{"timestamp":"2026-08-13T17:54:13.3187718+08:00","action":"create","task_id":59,"detail":"C6 补建 Memory 模块 ADR-002 遗漏"}
+{"timestamp":"2026-08-13T17:54:24.9068045+08:00","action":"edit","task_id":57,"detail":"C4 参考项目精华对照分析 reference harvest"}
+{"timestamp":"2026-08-13T17:54:25.063742+08:00","action":"edit","task_id":58,"detail":"C5 接入 Pi Extension 机制补齐扩展点"}
+{"timestamp":"2026-08-13T17:54:25.2191985+08:00","action":"edit","task_id":59,"detail":"C6 补建 Memory 模块 ADR-002 遗漏"}
+{"timestamp":"2026-08-13T17:55:43.1078916+08:00","action":"claim","task_id":54,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T17:55:43.1256735+08:00","action":"move","task_id":54,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:56:02.7987256+08:00","action":"edit","task_id":54,"detail":"C2 装上 git hooks：查清合流关卡为何形同虚设"}
+{"timestamp":"2026-08-13T17:56:03.7671404+08:00","action":"claim","task_id":56,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T17:56:03.7856982+08:00","action":"move","task_id":56,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T17:56:27.3853303+08:00","action":"claim","task_id":55,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T17:56:27.4038122+08:00","action":"move","task_id":55,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T18:00:06.3819778+08:00","action":"edit","task_id":55,"detail":"C3 提交纪律：落地未提交产物并明确提交时机"}
+{"timestamp":"2026-08-13T18:00:06.8449739+08:00","action":"edit","task_id":55,"detail":"C3 提交纪律：落地未提交产物并明确提交时机"}
+{"timestamp":"2026-08-13T18:00:06.8753721+08:00","action":"release","task_id":55,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-13T18:00:07.4273125+08:00","action":"move","task_id":55,"detail":"in-progress -\u003e done"}
