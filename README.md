@@ -2,6 +2,34 @@
 
 本地优先的 Agent 工作台与 Runtime 底座：对话 / 工作区 / Skills / MCP，以及可插拔的 Agent 循环、权限与远程控制面。
 
+## 开发
+
+需要 Node ≥ 22.19。模块边界见 [docs/adr/002-modules.md](docs/adr/002-modules.md)（不要按建设手册 §5 的旧骨架理解目录）。
+
+```bash
+npm install
+npm run build
+npm run typecheck
+npm test
+npm run lint
+```
+
+| 路径 | 职责 |
+|------|------|
+| `apps/web` | 工作台 UI（#18 上 Vite） |
+| `packages/event-bus` | 会话事件总线 |
+| `packages/permission` | 权限门 |
+| `packages/workspace` | 工作区 |
+| `packages/session` | 会话 JSONL |
+| `packages/runtime` | Pi 适配 + Skills 目录 |
+| `packages/mcp-host` | MCP 2026-07-28 client |
+| `packages/acp-client` | ACP v1 Client |
+| `packages/chat` | 无副作用问答 |
+
+阶段 3（daemon / pairing / bridge / PWA）未建包。`docs/architecture.md` 等位置预留给后续正文，现在不要空壳。
+
+看板永远在仓库根 `kanban/`。代码改动在任务 worktree，`kanban-md` 只在 board home 跑。
+
 ## 许可证
 
 OpenTavi 以 [GNU Affero General Public License v3.0（AGPL-3.0）](./LICENSE) 授权，完整条款见仓库根目录 `LICENSE`。
