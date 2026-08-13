@@ -6,5 +6,8 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
   "include": ["src/index.ts", "src/controller.ts"],
-  "references": [{ "path": "../../packages/event-bus" }]
+  "references": [
+    { "path": "../../packages/event-bus" },
+    { "path": "../../packages/bridge" }
+  ]
 }

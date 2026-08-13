@@ -15,6 +15,7 @@
     "vite": "^7.1.0"
   },
   "dependencies": {
+    "@opentavi/bridge": "*",
     "@opentavi/event-bus": "*"
   }
 }
