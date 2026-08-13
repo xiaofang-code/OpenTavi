@@ -10,6 +10,9 @@
     { "path": "packages/acp-client" },
     { "path": "packages/chat" },
     { "path": "packages/daemon" },
+    { "path": "packages/pairing" },
+    { "path": "packages/bridge" },
+    { "path": "packages/push" },
     { "path": "apps/web" },
     { "path": "apps/pwa" }
   ]

@@ -1,5 +1,7 @@
 # 设备配对（QR / 一次性 token）
 
+**实现真相源：** `packages/pairing`（`@opentavi/pairing`）。本文只保留设计说明。
+
 依据：ADR-001 C、Happy 配对模型、`docs/notes/happy.md`。  
 本卡只定 **身份与绑定**。Daemon（#24）、Bridge（#26）、PWA（#27）消费本协议，不在这里实现网络或 UI。
 

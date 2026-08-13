@@ -1,5 +1,7 @@
 # Bridge：密文收发
 
+**实现真相源：** `packages/bridge`（`@opentavi/bridge`）。本文只保留设计说明。
+
 依据：ADR-001 C、ADR-002 远程模块、`docs/design/pairing.md`、`docs/design/push.md`。  
 本卡定 **本机 EventBus ↔ 遥控器** 的信封。中继只转发密文。第一期可用 TLS 当传输；完整 E2E（X25519 + 每会话 dataKey）后置，接口不变。
 
