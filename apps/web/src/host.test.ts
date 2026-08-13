@@ -270,10 +270,40 @@ test("missing chat provider is a 400 and /api/models lists what env has", async 
     if (models.models.length === 0) {
       assert.equal(res.status, 400);
       const body = await res.json();
-      assert.match(String(body.error), /OPENAI_API_KEY|ANTHROPIC_API_KEY/);
+      assert.match(
+        String(body.error),
+        /OPENAI_API_KEY|ANTHROPIC_API_KEY|settings/,
+      );
     } else {
       assert.equal(res.status, 200);
     }
+  } finally {
+    await host.close();
+  }
+});
+
+test("PUT /api/credentials stores a key without echoing it", async () => {
+  const home = mkdtempSync(join(tmpdir(), "opentavi-webhost-creds-"));
+  const host = await createWebHost({
+    homeDir: home,
+    createSession: createDemoPiFactory(),
+  });
+  try {
+    const saved = await fetch(`${host.url}/api/credentials`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ providerId: "openai", apiKey: "sk-file-only" }),
+    });
+    assert.equal(saved.status, 200);
+    const settings = await fetch(`${host.url}/api/settings`).then((r) =>
+      r.json(),
+    );
+    assert.ok(
+      (settings.providers as Array<{ providerId: string }>).some(
+        (row) => row.providerId === "openai",
+      ),
+    );
+    assert.doesNotMatch(JSON.stringify(settings), /sk-file-only/);
   } finally {
     await host.close();
   }

@@ -7,7 +7,11 @@ import {
   type ChatStream,
   createChatPath,
   createEnvPiChatStream,
+  createFileCredentialStore,
   listEnvPiModels,
+  readSettings,
+  saveProviderApiKey,
+  writeSettings,
 } from "@opentavi/chat";
 import { createEventBus, type EventBus } from "@opentavi/event-bus";
 import { createMcpHost } from "@opentavi/mcp-host";
@@ -132,7 +136,42 @@ export async function createWebApp(options: {
     if (!url.pathname.startsWith("/api/")) return false;
     try {
       if (req.method === "GET" && url.pathname === "/api/models") {
-        json(res, 200, { models: await listEnvPiModels() });
+        json(res, 200, { models: await listEnvPiModels(options.homeDir) });
+        return true;
+      }
+      if (req.method === "GET" && url.pathname === "/api/settings") {
+        const settings = readSettings(options.homeDir);
+        const store = createFileCredentialStore(options.homeDir);
+        json(res, 200, {
+          defaultModel: settings.defaultModel ?? null,
+          providers: await store.list(),
+        });
+        return true;
+      }
+      if (req.method === "PUT" && url.pathname === "/api/settings") {
+        const body = (await readBody(req)) as { defaultModel?: string };
+        writeSettings(
+          { version: 1, defaultModel: body.defaultModel },
+          options.homeDir,
+        );
+        json(res, 200, readSettings(options.homeDir));
+        return true;
+      }
+      if (req.method === "PUT" && url.pathname === "/api/credentials") {
+        const body = (await readBody(req)) as {
+          providerId?: string;
+          apiKey?: string;
+        };
+        if (!body.providerId || !body.apiKey) {
+          json(res, 400, { error: "providerId and apiKey required" });
+          return true;
+        }
+        await saveProviderApiKey(
+          createFileCredentialStore(options.homeDir),
+          body.providerId,
+          body.apiKey,
+        );
+        json(res, 200, { ok: true, providerId: body.providerId });
         return true;
       }
       if (req.method === "GET" && url.pathname === "/api/workspaces") {
@@ -207,7 +246,7 @@ export async function createWebApp(options: {
         let stream = options.chatStream;
         if (!stream) {
           try {
-            stream = await createEnvPiChatStream(body.modelId);
+            stream = await createEnvPiChatStream(body.modelId, options.homeDir);
           } catch (err) {
             json(res, 400, {
               error: err instanceof Error ? err.message : String(err),

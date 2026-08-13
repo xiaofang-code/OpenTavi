@@ -18,7 +18,7 @@ let source: EventSource | undefined;
 
 function chatHint(): string {
   if (models.length === 0) {
-    return "Chat 不可用：设置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY。";
+    return "Chat 不可用：在 Settings 里保存 OpenAI/Anthropic 密钥，或设置环境变量。";
   }
   return "ChatPath → pi-ai.stream。不经权限门。";
 }
@@ -122,6 +122,14 @@ function render(): void {
         }
       </div>
       <div class="perm">
+        <h2>Settings</h2>
+        <input id="openai-key" type="password" autocomplete="off" placeholder="OpenAI API key" />
+        <button id="save-openai">保存 OpenAI</button>
+        <input id="anthropic-key" type="password" autocomplete="off" placeholder="Anthropic API key" />
+        <button id="save-anthropic">保存 Anthropic</button>
+        <p class="meta">密钥进 ~/.opentavi/credentials.json（加密），不进进程环境。</p>
+      </div>
+      <div class="perm">
         <h2>Permission</h2>
         <button id="grant" ${kind !== "agent" || !pendingId || resolved ? "disabled" : ""}>批准</button>
         <button id="deny" ${kind !== "agent" || !pendingId || resolved ? "disabled" : ""}>拒绝</button>
@@ -185,6 +193,26 @@ function render(): void {
       workspaces = data.workspaces as Workspace[];
       render();
     });
+  });
+  async function saveKey(providerId: string, inputId: string): Promise<void> {
+    const input = app.querySelector<HTMLInputElement>(inputId);
+    const apiKey = input?.value.trim() ?? "";
+    if (!apiKey) return;
+    await api("/api/credentials", {
+      method: "PUT",
+      body: JSON.stringify({ providerId, apiKey }),
+    });
+    if (input) input.value = "";
+    const catalog = await api("/api/models");
+    models = catalog.models as ChatModel[];
+    if (!modelId) modelId = models[0]?.id ?? "";
+    render();
+  }
+  app.querySelector("#save-openai")?.addEventListener("click", () => {
+    void saveKey("openai", "#openai-key");
+  });
+  app.querySelector("#save-anthropic")?.addEventListener("click", () => {
+    void saveKey("anthropic", "#anthropic-key");
   });
   app.querySelector("#mode-agent")?.addEventListener("click", () => {
     if (workspaceId) void selectWorkspace(workspaceId, "agent");
