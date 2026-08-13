@@ -440,3 +440,15 @@
 {"timestamp":"2026-08-13T18:01:35.1284474+08:00","action":"edit","task_id":56,"detail":"C1 修复 main：daemon typecheck 错与 18 个 lint"}
 {"timestamp":"2026-08-13T18:01:35.1489743+08:00","action":"release","task_id":56,"detail":"grok-dev-3"}
 {"timestamp":"2026-08-13T18:01:35.3322276+08:00","action":"move","task_id":56,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T18:02:02.2960834+08:00","action":"claim","task_id":57,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T18:02:02.3164715+08:00","action":"move","task_id":57,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-13T18:06:20.4612687+08:00","action":"edit","task_id":54,"detail":"C2 装上 git hooks：查清合流关卡为何形同虚设"}
+{"timestamp":"2026-08-13T18:06:20.6901526+08:00","action":"edit","task_id":54,"detail":"C2 装上 git hooks：查清合流关卡为何形同虚设"}
+{"timestamp":"2026-08-13T18:06:20.7087134+08:00","action":"release","task_id":54,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T18:06:20.9517586+08:00","action":"move","task_id":54,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T18:07:40.7500311+08:00","action":"create","task_id":60,"detail":"C7 本机设置落盘 pi-ai 密钥与模型目录"}
+{"timestamp":"2026-08-13T18:07:41.0477805+08:00","action":"create","task_id":61,"detail":"C8 投影其余 ACP session/update 并把工作区 MCP 交给外部 Agent"}
+{"timestamp":"2026-08-13T18:07:41.4038551+08:00","action":"edit","task_id":57,"detail":"C4 参考项目精华对照分析 reference harvest"}
+{"timestamp":"2026-08-13T18:07:41.6259208+08:00","action":"edit","task_id":57,"detail":"C4 参考项目精华对照分析 reference harvest"}
+{"timestamp":"2026-08-13T18:07:41.6499707+08:00","action":"release","task_id":57,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T18:07:41.8909384+08:00","action":"move","task_id":57,"detail":"in-progress -\u003e done"}

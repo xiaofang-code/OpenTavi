@@ -1,10 +1,12 @@
 ---
 id: 57
 title: C4 参考项目精华对照分析 reference harvest
-status: backlog
+status: done
 priority: high
 created: 2026-08-13T17:53:33.1122071+08:00
-updated: 2026-08-13T17:54:24.9046269+08:00
+updated: 2026-08-13T18:07:41.8642673+08:00
+started: 2026-08-13T18:02:02.293839+08:00
+completed: 2026-08-13T18:07:41.8867733+08:00
 tags:
     - research
     - decision
@@ -55,3 +57,6 @@ docs/notes/reference-harvest.md，含：
 4. 结论：接下来最该做的 3 件事
 
 不要在本卡里动实现代码，只出分析。发现的实施项开新卡。
+
+[[2026-08-13]] Thu 18:07
+Wrote docs/notes/reference-harvest.md. Top 3: #58 extensions, #59 memory files+skill, C7 credential store. Opened C7/C8. Merged task/57-reference-harvest.
