@@ -15,6 +15,7 @@ import {
   type PermissionDecision,
 } from "@opentavi/permission";
 import {
+  createPiSessionFactory,
   createRuntimeAdapter,
   createSkillsDirs,
   type PiAgentEvent,
@@ -104,7 +105,7 @@ export async function createWebApp(options: {
   const runtime = createRuntimeAdapter({
     bus,
     gate,
-    createSession: options.createSession ?? createDemoPiFactory(),
+    createSession: options.createSession ?? createPiSessionFactory(),
     skillsDirs: createSkillsDirs(workspace),
     mcpHost: createMcpHost({ workspace }),
   });

@@ -3,7 +3,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { createWebHost } from "./host.ts";
+import { createDemoPiFactory, createWebHost } from "./host.ts";
 
 interface SseReader {
   nextEvent(): Promise<Record<string, unknown>>;
@@ -50,7 +50,10 @@ async function openSse(url: string): Promise<SseReader> {
 
 test("host lists real workspaces, prompts through the gate, and streams events", async () => {
   const home = mkdtempSync(join(tmpdir(), "opentavi-webhost-"));
-  const host = await createWebHost({ homeDir: home });
+  const host = await createWebHost({
+    homeDir: home,
+    createSession: createDemoPiFactory(),
+  });
   const seen: string[] = [];
   let sse: SseReader | undefined;
   try {
