@@ -121,7 +121,7 @@ export function createDaemon(options: DaemonOptions = {}) {
         status: 200,
         json: {
           kid: sessionKey.kid,
-          key: sessionKey.key.toString("base64url"),
+          key: Buffer.from(sessionKey.key).toString("base64url"),
         },
       };
     }
