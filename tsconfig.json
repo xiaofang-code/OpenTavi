@@ -9,6 +9,7 @@
     { "path": "packages/mcp-host" },
     { "path": "packages/acp-client" },
     { "path": "packages/chat" },
-    { "path": "apps/web" }
+    { "path": "apps/web" },
+    { "path": "apps/pwa" }
   ]
 }

@@ -11,6 +11,7 @@
     "typecheck": "tsc -b --pretty false",
     "test": "tsx --test packages/*/src/*.test.ts apps/*/src/*.test.ts",
     "dev:web": "npm run dev -w @opentavi/web",
+    "dev:pwa": "npm run dev -w @opentavi/pwa",
     "lint": "biome check ."
   },
   "engines": {
