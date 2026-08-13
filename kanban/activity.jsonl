@@ -295,3 +295,7 @@
 {"timestamp":"2026-08-13T16:28:04.0145486+08:00","action":"edit","task_id":39,"detail":"A11 阶段3 验收：远程接管实测"}
 {"timestamp":"2026-08-13T16:28:04.0299705+08:00","action":"release","task_id":39,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T16:28:04.1806912+08:00","action":"move","task_id":39,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T16:28:09.2133181+08:00","action":"edit","task_id":35,"detail":"A8 spike 可复现：minimal-mcp-server 依赖锁定"}
+{"timestamp":"2026-08-13T16:28:09.37047+08:00","action":"edit","task_id":35,"detail":"A8 spike 可复现：minimal-mcp-server 依赖锁定"}
+{"timestamp":"2026-08-13T16:28:09.385723+08:00","action":"release","task_id":35,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-13T16:28:09.5450454+08:00","action":"move","task_id":35,"detail":"in-progress -\u003e done"}
