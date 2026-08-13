@@ -26,6 +26,7 @@ npm run dev:web
 | `packages/mcp-host` | MCP 2026-07-28 client |
 | `packages/acp-client` | ACP v1 Client |
 | `packages/chat` | 无副作用问答 |
+| `packages/daemon` | 本机常驻、会话登记、127.0.0.1 控制口 |
 
 阶段 3（daemon / pairing / bridge / PWA）未建包。`docs/architecture.md` 等位置预留给后续正文，现在不要空壳。
 
