@@ -171,9 +171,9 @@ export function createInProcessPort(
 
 export function createHttpRemotePort(input: {
   baseUrl: string;
-  key: { kid: string; key: Buffer };
+  key: { kid: string; key: Uint8Array };
   fetch?: typeof fetch;
-}): RemotePort {
+}): RemotePort & { ready: Promise<void> } {
   const fetchImpl = input.fetch ?? fetch;
   let cached: SessionSummary[] = [];
   const timers = new Set<ReturnType<typeof setInterval>>();
@@ -190,7 +190,10 @@ export function createHttpRemotePort(input: {
     }));
   }
 
+  const ready = refreshList().catch(() => undefined);
+
   return {
+    ready,
     listSessions: () => cached,
     subscribe(sessionId, fromSeq, cb) {
       let cursor = fromSeq;

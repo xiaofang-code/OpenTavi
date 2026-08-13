@@ -1,42 +1,69 @@
-import { createEventBus } from "@opentavi/event-bus";
-import { createInProcessPort, createRemoteController } from "./controller.js";
+import {
+  createHttpRemotePort,
+  createRemoteController,
+} from "./controller.js";
 
-const bus = createEventBus();
-const sessions = [
-  { id: "s-demo", title: "demo", status: "running" as const },
-  { id: "s-notes", title: "notes", status: "running" as const },
-];
-for (const session of sessions) {
-  bus.publish({
-    sessionId: session.id,
-    type: "session.started",
-    source: "system",
-    payload: { reason: "create" },
-  });
+const DEFAULT_DAEMON = "http://127.0.0.1:8787";
+
+function daemonBaseUrl(): string {
+  const fromQuery = new URLSearchParams(location.search).get("daemon");
+  return (fromQuery || DEFAULT_DAEMON).replace(/\/$/, "");
 }
 
-const ui = createRemoteController(createInProcessPort(bus, sessions));
-let current = sessions[0].id;
-ui.open(current);
+function decodeBase64Url(value: string): Uint8Array {
+  const pad = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = pad + "=".repeat((4 - (pad.length % 4)) % 4);
+  const binary = atob(padded);
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) out[i] = binary.charCodeAt(i);
+  return out;
+}
 
-function render(): void {
-  const app = document.querySelector("#app");
-  if (!app) return;
-  const pending = ui.pendingPermission();
-  const risk = pending?.risk === "high" ? " danger" : "";
-  app.innerHTML = `
+const appRoot = document.querySelector("#app");
+if (appRoot) {
+  appRoot.innerHTML = `<header><h1>OpenTavi Remote</h1><p class="meta">connecting…</p></header>`;
+}
+
+const baseUrl = daemonBaseUrl();
+
+const boot = (async () => {
+  const keyRes = await fetch(`${baseUrl}/key`);
+  if (!keyRes.ok) {
+    throw new Error(`daemon ${baseUrl} /key → ${keyRes.status}`);
+  }
+  const material = (await keyRes.json()) as { kid: string; key: string };
+  const port = createHttpRemotePort({
+    baseUrl,
+    key: { kid: material.kid, key: decodeBase64Url(material.key) },
+  });
+  await port.ready;
+
+  const ui = createRemoteController(port);
+  let current = port.listSessions()[0]?.id ?? "";
+  if (current) ui.open(current);
+
+  function render(): void {
+    const app = document.querySelector("#app");
+    if (!app) return;
+    const pending = ui.pendingPermission();
+    const risk = pending?.risk === "high" ? " danger" : "";
+    const sessions = ui.list();
+    app.innerHTML = `
     <header>
       <h1>OpenTavi Remote</h1>
-      <p class="meta">PWA · EventBus only · Bridge later</p>
+      <p class="meta">PWA · ${baseUrl}</p>
     </header>
     <aside>
-      ${ui
-        .list()
-        .map(
-          (s) =>
-            `<button data-sid="${s.id}" class="${s.id === current ? "on" : ""}">${s.title}<span class="meta">${s.status}</span></button>`,
-        )
-        .join("")}
+      ${
+        sessions.length
+          ? sessions
+              .map(
+                (s) =>
+                  `<button data-sid="${s.id}" class="${s.id === current ? "on" : ""}">${s.title}<span class="meta">${s.status}</span></button>`,
+              )
+              .join("")
+          : `<p class="meta">No daemon sessions. Start the daemon on :8787.</p>`
+      }
     </aside>
     <main>
       <div id="log"></div>
@@ -55,40 +82,47 @@ function render(): void {
       </form>
     </main>
   `;
-  const log = app.querySelector("#log");
-  if (log) {
-    log.innerHTML = ui
-      .messages()
-      .map((m) => `<p><span class="meta">${m.role}</span> ${m.text}</p>`)
-      .join("");
-  }
-  for (const btn of app.querySelectorAll<HTMLButtonElement>("[data-sid]")) {
-    btn.addEventListener("click", () => {
-      current = btn.dataset.sid ?? current;
-      ui.open(current);
+    const log = app.querySelector("#log");
+    if (log) {
+      log.innerHTML = ui
+        .messages()
+        .map((m) => `<p><span class="meta">${m.role}</span> ${m.text}</p>`)
+        .join("");
+    }
+    for (const btn of app.querySelectorAll<HTMLButtonElement>("[data-sid]")) {
+      btn.addEventListener("click", () => {
+        current = btn.dataset.sid ?? current;
+        ui.open(current);
+        render();
+      });
+    }
+    app.querySelector("#allow")?.addEventListener("click", () => {
+      ui.resolve("allow");
+      render();
+    });
+    app.querySelector("#deny")?.addEventListener("click", () => {
+      ui.resolve("deny");
+      render();
+    });
+    app.querySelector("#composer")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const draft = app.querySelector<HTMLInputElement>("#draft");
+      ui.send(draft?.value ?? "");
+      if (draft) draft.value = "";
       render();
     });
   }
-  app.querySelector("#allow")?.addEventListener("click", () => {
-    ui.resolve("allow");
-    render();
-  });
-  app.querySelector("#deny")?.addEventListener("click", () => {
-    ui.resolve("deny");
-    render();
-  });
-  app.querySelector("#composer")?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const draft = app.querySelector<HTMLInputElement>("#draft");
-    ui.send(draft?.value ?? "");
-    if (draft) draft.value = "";
-    render();
-  });
-}
 
-bus.subscribe("s-demo", 0, () => render());
-bus.subscribe("s-notes", 0, () => render());
-render();
+  render();
+  setInterval(render, 250);
+})().catch((err: unknown) => {
+  const app = document.querySelector("#app");
+  if (app) {
+    app.innerHTML = `<header><h1>OpenTavi Remote</h1><p class="meta">Cannot reach daemon at ${baseUrl}. ${err instanceof Error ? err.message : String(err)}</p></header>`;
+  }
+});
+
+void boot;
 
 if ("serviceWorker" in navigator) {
   void navigator.serviceWorker.register("/sw.js");

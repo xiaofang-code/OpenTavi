@@ -8,7 +8,7 @@ const INJECTABLE = new Set(["message.user", "permission.resolved"]);
 
 export interface SessionKey {
   kid: string;
-  key: Buffer;
+  key: Uint8Array;
 }
 
 export interface BridgeEnvelope {
