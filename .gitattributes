@@ -1,0 +1,3 @@
+# kanban-md YAML parser requires LF. Windows autocrlf would otherwise
+# make worktree copies of kanban/tasks/*.md unreadable.
+kanban/** text eol=lf
