@@ -474,3 +474,8 @@
 {"timestamp":"2026-08-13T18:19:44.0853432+08:00","action":"edit","task_id":58,"detail":"C5 接入 Pi Extension 机制补齐扩展点"}
 {"timestamp":"2026-08-13T18:19:44.1220029+08:00","action":"release","task_id":58,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-13T18:19:45.1799297+08:00","action":"move","task_id":58,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-13T18:22:52.2175059+08:00","action":"edit","task_id":60,"detail":"C7 本机设置落盘 pi-ai 密钥与模型目录"}
+{"timestamp":"2026-08-13T18:24:39.8549896+08:00","action":"edit","task_id":61,"detail":"C8 投影其余 ACP session/update 并把工作区 MCP 交给外部 Agent"}
+{"timestamp":"2026-08-13T18:24:40.0488291+08:00","action":"edit","task_id":61,"detail":"C8 投影其余 ACP session/update 并把工作区 MCP 交给外部 Agent"}
+{"timestamp":"2026-08-13T18:24:40.0657156+08:00","action":"release","task_id":61,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-13T18:24:40.2390381+08:00","action":"move","task_id":61,"detail":"in-progress -\u003e done"}
