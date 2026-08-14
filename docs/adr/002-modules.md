@@ -54,7 +54,7 @@ UI ──► Session ──► EventBus
 ### 1. Workbench UI
 
 - **职责**：对话、工作区切换、文件树、设置、本机权限按钮。不跑循环，不碰磁盘约定以外的状态。
-- **第一期**：最小 Web 壳（Vite + 本机 HTTP）。不绑 Electron。无 IM、无语音、无看板。
+- **第一期**：最小 Web 壳（Vite + 本机 HTTP）是默认验证面；可选 Electron 壳见 ADR-005。渲染进程仍只打本机 HTTP。无 IM、无语音、无看板。
 - **依赖**：只调 Session、Workspace、EventBus、PermissionGate。
 - **接口**：无库 API。对内核只通过下面各模块的函数 / 订阅。远程 UI 走同一 EventBus，不另开 IPC 语义。
 
