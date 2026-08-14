@@ -42,7 +42,7 @@
 
 `git remote` 目前为空，`.github/workflows/ci.yml` 从未在托管端执行过。本仓库用**本地关卡**，不把健康度寄托在尚未接入的 remote 上。
 
-- 一条命令判定健康度：`npm run verify`（`typecheck && test && lint && docs:check`）
+- 一条命令判定健康度：`npm run verify`（`typecheck && test && lint && arch:check && docs:check`）
 - 合流必须走：`npm run merge-verified -- <task-branch>`
   - 在 board home、当前分支是 `main`、工作区干净、任务分支**已包含最新 main**
   - 先 `merge --no-commit`，再跑 `verify`；红则 `merge --abort`，坏提交进不了 main
@@ -120,7 +120,23 @@ npm run wt:prune          # 清掉所有已合流 / 未注册的残骸
 2. **done 之前搬运**。卡里的设计推理、权衡、被否决的方案，在改状态为 `done` 之前必须搬进对应的 `docs/**`，卡里只留一句结论 + 文档链接。**搬运，不是复制**——卡要变薄。
 3. **往契约里加东西必须走 ADR**。新模块、改接口、改依赖方向，先改 `docs/adr/002-modules.md` 或开新 ADR，再写代码。直接写代码加模块 = 契约失效。
 
-### 这三条里哪些是机器守着的
+## 依赖方向（强制，机器判定）
+
+ADR-002 的「禁止反向」和 architecture.md 的四条不变量**曾经是纯散文**。2026-08-14 实测：让内核 `event-bus` import 控制面 `daemon`，typecheck 与 lint 全绿放行——npm workspaces 把所有包提升进根 `node_modules`，`import "@opentavi/x"` 从任何位置都解析得到，package.json 声明与否无关。
+
+现在由 `npm run arch:check` 守着（已并入 `verify`）：
+
+- 允许的边**逐条抄自 ADR-002 各模块的「依赖：」行**与 ADR-004，写在 `scripts/arch-model.mjs`，每条都注了出处
+- **要改依赖方向，改 ADR，不要改 `arch-model.mjs`**。改模型不改 ADR 就是「直接写代码加模块 = 契约失效」
+- 反向边只允许 `import type`，且必须在 `TYPE_ONLY_EXCEPTIONS` 里登记理由；升级成值 import 会红
+- 新建 package 若没在模型里登记会红——新包不能悄悄逃过约束
+- 组装根（`apps/web/src/host.ts`）豁免：它的职责就是把各层接起来。豁免名单要保持极短，它是墙上唯一的洞
+
+`npm run arch:check -- --graph` 打印当前依赖图，不做判定。
+
+架构腐烂和文档腐烂不同：文档几小时就看得见，架构几个月后才显形，且基本不可逆。
+
+### 知识沉淀这三条里哪些是机器守着的
 
 规则写在文档里没人守就会烂——#62 立完规矩，知识库在几小时内就丢了一整份 ADR。所以能判的都交给 `npm run docs:check`（已并入 `verify`，红了合不了流）：
 
