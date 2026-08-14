@@ -13,7 +13,7 @@
 
 | 层 | 怎么做 |
 |---|---|
-| 工作台 | 自研：对话、工作区、文件、设置、本机权限 UI。第一期 Web 壳即可，不绑死 Electron。 |
+| 工作台 | 自研：对话、工作区、文件、设置、本机权限 UI。第一期 **Web 壳 + 可选 Electron 壳**（ADR-005）。不绑死只 Electron。 |
 | Agent 循环 / 多模型 / 四工具 / Skills 加载 | **直接用 Pi**（`pi-ai` + `pi-agent-core` + `createAgentSession`）。进程内 SDK，不包 `pi` CLI。 |
 | 外部编码 Agent | **ACP v1 Client**（Claude / Codex / OpenCode / Gemini…）。禁止 PTY 包 TUI。 |
 | MCP | 自研 client，锁 **2026-07-28**（`docs/adr/mcp-version.md`），映射为 Pi customTools。 |
