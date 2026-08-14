@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { join } from "node:path";
 import { test } from "node:test";
 import {
   contentSecurityPolicy,
@@ -44,16 +43,63 @@ test("window prefs match ADR-005", () => {
   });
 });
 
+// Every case below fixes the platform explicitly and expects the same answer
+// whatever machine runs the test. The previous version leaned on the host's
+// path separator, so a Windows PATH was shredded on Linux and CI stayed red
+// from the day the remote went up (#80).
+
 test("inside Electron we spawn PATH node, not electron.exe", () => {
   const node = hostNodePath(
-    "C:\\\\Users\\\\x\\\\electron.exe",
-    "C:\\\\nodejs",
+    "C:\\Users\\x\\electron.exe",
+    "C:\\nodejs",
     "win32",
-    (p) => p === join("C:\\\\nodejs", "node.exe"),
+    (p) => p === "C:\\nodejs\\node.exe",
   );
-  assert.equal(node, join("C:\\\\nodejs", "node.exe"));
+  assert.equal(node, "C:\\nodejs\\node.exe");
   assert.equal(isElectronBinary("/usr/lib/electron"), true);
   assert.equal(hostNodePath("/usr/bin/node", "", "linux"), "/usr/bin/node");
+});
+
+test("a windows PATH is split on ';' even when the host is posix", () => {
+  const node = hostNodePath(
+    "C:\\Users\\x\\electron.exe",
+    "C:\\other;C:\\nodejs",
+    "win32",
+    (p) => p === "C:\\nodejs\\node.exe",
+  );
+  assert.equal(
+    node,
+    "C:\\nodejs\\node.exe",
+    "':' would have shredded the drive letters",
+  );
+});
+
+test("a posix PATH is split on ':' even when the host is windows", () => {
+  const node = hostNodePath(
+    "/usr/lib/electron",
+    "/usr/local/bin:/usr/bin",
+    "linux",
+    (p) => p === "/usr/bin/node",
+  );
+  assert.equal(node, "/usr/bin/node", "';' would have made one unusable entry");
+});
+
+test("the binary name follows the platform argument, not the host", () => {
+  const seen = [];
+  hostNodePath("/x/electron", "/usr/bin", "win32", (p) => {
+    seen.push(p);
+    return false;
+  });
+  // win32 semantics all the way through: node.exe, and backslash separators
+  // even though the input was written with forward slashes.
+  assert.deepEqual(seen, ["\\usr\\bin\\node.exe"]);
+});
+
+test("no node on PATH is null, not a guess", () => {
+  assert.equal(
+    hostNodePath("/usr/lib/electron", "/nowhere", "linux", () => false),
+    null,
+  );
 });
 
 test("packaged layout lives under extraResources/host", () => {

@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { delimiter, join } from "node:path";
+import path, { join } from "node:path";
 
 export function parseHostReadyLine(line: string): string | null {
   const match = line.match(/OpenTavi (http:\/\/127\.0\.0\.1:\d+)\b/);
@@ -23,6 +23,17 @@ export function isElectronBinary(execPath: string): boolean {
   return /electron/i.test(execPath.replaceAll("\\", "/"));
 }
 
+/**
+ * Find the real node to spawn the host with, given a PATH written for
+ * `platform`.
+ *
+ * Every path decision here follows the `platform` argument, never the host the
+ * code happens to run on. Using `node:path`'s bare `delimiter` and `join` made
+ * the argument decorative: a Windows PATH split on a Linux runner turned
+ * "C:\nodejs" into ["C", "\nodejs"] and the lookup returned null. That is why
+ * CI was red from the day the remote went up (#80) — Windows-green,
+ * Linux-broken, and it would have hit any macOS or Linux contributor too.
+ */
 export function hostNodePath(
   execPath: string,
   pathEnv: string,
@@ -30,10 +41,14 @@ export function hostNodePath(
   exists: (p: string) => boolean = existsSync,
 ): string | null {
   if (!isElectronBinary(execPath)) return execPath;
-  const name = platform === "win32" ? "node.exe" : "node";
-  for (const dir of pathEnv.split(delimiter)) {
+  const windows = platform === "win32";
+  const name = windows ? "node.exe" : "node";
+  const { join: joinFor, delimiter: delimiterFor } = windows
+    ? path.win32
+    : path.posix;
+  for (const dir of pathEnv.split(delimiterFor)) {
     if (!dir) continue;
-    const candidate = join(dir, name);
+    const candidate = joinFor(dir, name);
     if (exists(candidate)) return candidate;
   }
   return null;
