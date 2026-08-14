@@ -47,6 +47,19 @@
   - 在 board home、当前分支是 `main`、工作区干净、任务分支**已包含最新 main**
   - 先 `merge --no-commit`，再跑 `verify`；红则 `merge --abort`，坏提交进不了 main
 
+### 开发循环用 `verify:affected`，合流仍用完整 `verify`
+
+在 worktree 里反复验证时用 `npm run verify:affected`：按 workspace 依赖图算出改动波及的包（**含传递依赖者**），只跑那些包的测试；`scripts/` 与根 `package.json` 没动就跳过工具测试。typecheck / lint / arch:check / docs:check 都很便宜，永远全量。
+
+实测（main @ 2026-08-14）：只碰产品包的卡 **10.9 秒 vs 完整 21 秒**。省下的几乎全是工具测试那 12.2 秒——产品测试全量才 7.7 秒。
+
+**合流关卡不用它。** `merge-verified` 跑完整 `verify`：关卡唯一的职责是 main 保持绿，波及面算错就等于静默放行坏提交。开发循环里算错只是多跑一次。
+
+两条测量教训，别再踩：
+
+- 别在这类脚本里 `npm run` / `npm exec`。Windows 上 `npm run` 光启动 1.2 秒，`npm exec` 还会查 registry——第一版 `verify:affected` 因此跑出 89 秒，比完整 verify 还慢 3.7 倍。直接调 `node_modules/.bin/` 里的二进制。
+- 比较耗时前先跑一次暖缓存。`tsc -b` 冷启动 31 秒、热启动 2.8 秒，不暖缓存量出来的对比全是假的。
+
 ### 「工作区干净」的确切含义
 
 多 agent 并发时 kanban-md 会不停往 board home 写看板状态且不提交，**board home 几乎永远不干净**。

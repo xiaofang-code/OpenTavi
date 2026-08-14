@@ -11,6 +11,7 @@
     "typecheck": "tsc -b --pretty false",
     "test": "tsx --test packages/*/src/*.test.ts apps/*/src/*.test.ts scripts/*.test.mjs",
     "verify": "npm run typecheck && npm run test && npm run lint && npm run arch:check && npm run docs:check",
+    "verify:affected": "node scripts/affected.mjs",
     "arch:check": "node scripts/arch-check.mjs",
     "docs:check": "node scripts/docs-check.mjs",
     "merge-verified": "node scripts/merge-verified.mjs",
