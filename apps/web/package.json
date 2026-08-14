@@ -5,9 +5,9 @@
   "type": "module",
   "exports": { ".": "./src/index.ts" },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "node ./scripts/vite.mjs",
+    "build": "node ./scripts/vite.mjs build",
+    "preview": "node ./scripts/vite.mjs preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test src/*.test.ts"
   },
