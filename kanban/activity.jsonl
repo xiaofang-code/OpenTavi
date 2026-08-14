@@ -563,3 +563,21 @@
 {"timestamp":"2026-08-14T11:03:27.6811349+08:00","action":"release","task_id":70,"detail":"grok-dev-1"}
 {"timestamp":"2026-08-14T11:03:27.9840015+08:00","action":"move","task_id":70,"detail":"in-progress -\u003e done"}
 {"timestamp":"2026-08-14T11:03:28.1595494+08:00","action":"edit","task_id":70,"detail":"E3 独立进程入口：bin 启动 createWebHost 并 serve 前端产物"}
+{"timestamp":"2026-08-14T11:03:31.6222014+08:00","action":"claim","task_id":72,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-14T11:03:31.6440261+08:00","action":"move","task_id":72,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T11:03:41.6093843+08:00","action":"edit","task_id":72,"detail":"E5 Electron 桌面客户端实现 apps/desktop"}
+{"timestamp":"2026-08-14T11:49:35.7189876+08:00","action":"create","task_id":73,"detail":"F1 Electron 打包：Pi native 模块 asarUnpack 与文件裁剪"}
+{"timestamp":"2026-08-14T11:50:25.6368461+08:00","action":"create","task_id":74,"detail":"F2 修订 ADR-005：remote 已建 mac 账号申请中 Windows 不签名有实证"}
+{"timestamp":"2026-08-14T11:50:25.8314832+08:00","action":"create","task_id":75,"detail":"F3 release CI：对标 Proma 三 job 矩阵发 GitHub Releases"}
+{"timestamp":"2026-08-14T11:50:49.1044041+08:00","action":"create","task_id":76,"detail":"F4 macOS 签名与公证：等 Apple 开发者账号"}
+{"timestamp":"2026-08-14T11:50:49.2619423+08:00","action":"edit","task_id":75,"detail":"F3 release CI：对标 Proma 三 job 矩阵发 GitHub Releases"}
+{"timestamp":"2026-08-14T11:50:49.4178164+08:00","action":"edit","task_id":76,"detail":"F4 macOS 签名与公证：等 Apple 开发者账号"}
+{"timestamp":"2026-08-14T15:19:08.728493+08:00","action":"claim","task_id":73,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-14T15:19:08.7455043+08:00","action":"move","task_id":73,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T15:19:19.2668641+08:00","action":"claim","task_id":74,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-14T15:19:19.2867263+08:00","action":"move","task_id":74,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T15:19:29.2079502+08:00","action":"edit","task_id":74,"detail":"F2 修订 ADR-005：remote 已建 mac 账号申请中 Windows 不签名有实证"}
+{"timestamp":"2026-08-14T15:23:23.5272384+08:00","action":"edit","task_id":73,"detail":"F1 Electron 打包：Pi native 模块 asarUnpack 与文件裁剪"}
+{"timestamp":"2026-08-14T15:23:23.7858727+08:00","action":"edit","task_id":73,"detail":"F1 Electron 打包：Pi native 模块 asarUnpack 与文件裁剪"}
+{"timestamp":"2026-08-14T15:23:23.8063672+08:00","action":"release","task_id":73,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-14T15:23:24.0442623+08:00","action":"move","task_id":73,"detail":"in-progress -\u003e done"}
