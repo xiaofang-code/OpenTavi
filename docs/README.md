@@ -36,9 +36,12 @@
 | [001](./adr/001-scope.md) | 建设范围 | 选 C：Runtime 收窄到 Pi、多 Agent 走 ACP、只自研工作台 + 控制面 |
 | [002](./adr/002-modules.md) | 模块清单与接口契约 | 10 个模块、依赖方向、`BusEvent` 类型、四条「禁止反向」 |
 | [003](./adr/003-v0.1-done.md) | v0.1 完成定义 | D1–D12 用户路径 + 五天 dogfooding |
+| [004](./adr/004-memory.md) | Memory 模块 | 补 ADR-002 遗漏的第 12 个模块：每工作区 `MEMORY.md` + Skill |
 | [mcp-version](./adr/mcp-version.md) | MCP 版本 | 锁 **2026-07-28**，不做旧 HTTP+SSE / DCR / Tasks |
 
-**往契约里加东西必须走 ADR。** 直接写代码加模块 = 契约失效。
+**往契约里加东西必须走 ADR。** 直接写代码加模块 = 契约失效。ADR-004 就是这条规则被正确执行的例子——Memory 是 ADR-002 的规划遗漏，补的时候先开 ADR 再写 `packages/memory`。
+
+修订关系必须双向可达：新 ADR 在抬头写 `- 修订：ADR-00X`，被修订的那份也要回指。`npm run docs:check` 会检查，否则只读旧 ADR 会得到过时的契约。
 
 ## 架构
 
@@ -54,6 +57,8 @@
 | [bridge](./design/bridge.md) | 密文收发 | 3 |
 | [pairing](./design/pairing.md) | 设备配对 QR / token | 3 |
 | [push](./design/push.md) | 完成 / 卡住 / 要决策推送 | 3 |
+
+**扩展点**：[`extension-guide.md`](./extension-guide.md) —— 新能力该挂在 Pi Extension、MCP server 还是 Skill，以及三者的取舍。
 
 ## 调研与记录
 

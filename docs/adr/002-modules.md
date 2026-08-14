@@ -4,6 +4,7 @@
 - 日期：2026-08-13
 - 前置：ADR-001（C：工作台 + Pi Runtime + 自研控制面）、`docs/architecture-notes.md`、`docs/adr/mcp-version.md`、`docs/notes/acp.md`
 - 落地：#15 按本文划 package，禁止回头抄建设手册 §5 草案
+- **被修订**：[ADR-004](./004-memory.md) 补入 **Memory**（第 12 个模块，编排层，与 Workspace 平级）。本文的模块清单**不完整**，读模块边界时必须与 ADR-004 合起来看。Memory 是本文的规划遗漏，不属于「第一期明确不做」的 8 条。
 
 ## 决定
 

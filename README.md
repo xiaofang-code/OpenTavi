@@ -26,20 +26,27 @@ npm run dev:web
 
 源码行尾是 **LF**（`.gitattributes` `* text=auto eol=lf` + Biome `formatter.lineEnding=lf`）。`.gitattributes` 覆盖 `core.autocrlf`，Windows checkout 不会再被转成 CRLF 把 `npm run lint` 打红。
 
-| 路径 | 职责 |
-|------|------|
-| `apps/web` | 工作台 UI（#18 上 Vite） |
-| `packages/event-bus` | 会话事件总线 |
-| `packages/permission` | 权限门 |
-| `packages/workspace` | 工作区 |
-| `packages/session` | 会话 JSONL |
-| `packages/runtime` | Pi 适配 + Skills 目录 |
-| `packages/mcp-host` | MCP 2026-07-28 client |
-| `packages/acp-client` | ACP v1 Client |
-| `packages/chat` | 无副作用问答 |
-| `packages/daemon` | 本机常驻、会话登记、127.0.0.1 控制口 |
+| 路径 | 职责 | 层 |
+|------|------|----|
+| `apps/web` | 工作台 UI | 产品 |
+| `apps/pwa` | 远程控制面（连 daemon 的 HTTP 远程口） | 控制面 |
+| `packages/event-bus` | 会话事件总线，seq 单调 · 可订阅 · 可按 offset 续订 | 内核 |
+| `packages/permission` | 权限门 | 内核 |
+| `packages/workspace` | 工作区：项目根 / skills / mcp.json / AGENTS.md | 编排 |
+| `packages/session` | 会话 JSONL 持久化与恢复 | 编排 |
+| `packages/memory` | 每工作区 MEMORY.md + 脱敏写入（ADR-004） | 编排 |
+| `packages/runtime` | Pi 适配 + Skills / Extensions 目录 | 执行 |
+| `packages/mcp-host` | MCP 2026-07-28 client | 执行 |
+| `packages/acp-client` | ACP v1 Client | 执行 |
+| `packages/chat` | 无副作用问答 | 执行 |
+| `packages/daemon` | 本机常驻、会话登记、127.0.0.1 控制口 | 控制面 |
+| `packages/pairing` | 设备配对：QR / 一次性 token 状态机 | 控制面 |
+| `packages/bridge` | 密文信封收发，relay 读不到 payload | 控制面 |
+| `packages/push` | 完成 / 卡住 / 要决策三类推送 | 控制面 |
 
-阶段 3（daemon / pairing / bridge / PWA）未建包。
+分层全貌与依赖方向见 [docs/architecture.md](docs/architecture.md)，模块契约以 [docs/adr/002-modules.md](docs/adr/002-modules.md) 与 [docs/adr/004-memory.md](docs/adr/004-memory.md) 为准。
+
+这张表由 `npm run docs:check` 守着：新建包却没登记，或表里列了不存在的包，都会红。
 
 看板永远在仓库根 `kanban/`。代码改动在任务 worktree，`kanban-md` 只在 board home 跑。任务 worktree 全部落在仓库外的 `../.opentavi-wt/<ID>-<slug>/`，合流后由 `merge-verified` 自动回收；手工清理用 `npm run wt:prune`。
 
