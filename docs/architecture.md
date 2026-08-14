@@ -38,7 +38,7 @@
 
 ### 四条不变量
 
-来自 ADR-002「禁止反向」，违反即架构失效：
+来自 ADR-002「禁止反向」，违反即架构失效。**前三条由 `npm run arch:check` 机器判定**（并入 `verify`），契约抄在 `scripts/arch-model.mjs`；第 4 条是设计约束，判不了，靠评审：
 
 1. **EventBus 不 import 任何传输层。** 远程因此可以后挂而不改内核。
 2. **MCP / ACP 不得绕过 PermissionGate 执行危险副作用。**
