@@ -67,7 +67,7 @@
 [Pi](./notes/pi.md) · [Proma](./notes/proma.md) · [OpenHands](./notes/openhands.md) · [Happy](./notes/happy.md) · [ACP 规范](./notes/acp.md) · [精华对照](./notes/reference-harvest.md) · [官方 RC vs Happy](./notes/remote-control-comparison.md)
 
 **实测与验收**：
-[阶段 2 验收](./notes/phase-2-acceptance.md) · [阶段 3 验收](./notes/phase-3-acceptance.md) · [Dogfood 日志](./notes/dogfood-log.md) · `spikes/minimal-mcp-server/NOTES.md`（MCP 真跑出来的报文细节）
+[阶段 2 验收](./notes/phase-2-acceptance.md) · [阶段 3 验收](./notes/phase-3-acceptance.md) · [Dogfood 日志](./notes/dogfood-log.md) · [Electron 打包](./notes/packaging.md) · `spikes/minimal-mcp-server/NOTES.md`（MCP 真跑出来的报文细节）
 
 ## 许可
 

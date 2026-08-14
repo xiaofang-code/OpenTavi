@@ -52,6 +52,7 @@ npm run dev:web
 |------|------|----|
 | `apps/web` | 工作台 UI | 产品 |
 | `apps/pwa` | 远程控制面（连 daemon 的 HTTP 远程口） | 控制面 |
+| `apps/desktop` | Electron 壳（#73 打包清单；主进程 #72） | 产品 |
 | `packages/event-bus` | 会话事件总线，seq 单调 · 可订阅 · 可按 offset 续订 | 内核 |
 | `packages/permission` | 权限门 | 内核 |
 | `packages/workspace` | 工作区：项目根 / skills / mcp.json / AGENTS.md | 编排 |

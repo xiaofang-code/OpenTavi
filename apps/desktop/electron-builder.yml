@@ -1,0 +1,54 @@
+# OpenTavi desktop package.
+# File-list ideas adapted from Proma apps/electron/electron-builder.yml (AGPL-3.0).
+# Pi does NOT run in this asar. Electron main spawns the #70 host child;
+# that child loads extraResources/host (unpacked). See docs/notes/packaging.md.
+
+appId: com.opentavi.app
+productName: OpenTavi
+electronVersion: "37.2.6"
+
+directories:
+  output: out
+  buildResources: resources
+
+asar: true
+asarUnpack:
+  - node_modules/@earendil-works/pi-tui/native/**
+  - node_modules/@earendil-works/**/*.node
+  - node_modules/@napi-rs/**
+  - node_modules/@silvia-odwyer/**
+  - node_modules/sharp/**
+  - node_modules/@img/**
+
+npmRebuild: false
+
+files:
+  - dist/**/*
+  - package.json
+  - "!node_modules/@opentavi/**"
+  - "!node_modules/electron/**"
+  - "!node_modules/electron-builder/**"
+  - "!node_modules/@electron/**"
+  - "!node_modules/@electron-builder/**"
+  - "!node_modules/esbuild/**"
+  - "!node_modules/@esbuild/**"
+  - "!node_modules/@earendil-works/*/examples/**"
+  - "!node_modules/@earendil-works/*/docs/**"
+  - "!node_modules/@earendil-works/**/*.map"
+
+extraResources:
+  - from: extraResources/host
+    to: host
+    filter:
+      - "**/*"
+
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
