@@ -24,6 +24,8 @@
     "hooks:install": "node scripts/install-hooks.mjs",
     "prepare": "node scripts/install-hooks.mjs",
     "start": "node apps/web/bin/opentavi.mjs",
+    "desktop": "npm run start -w @opentavi/desktop",
+    "desktop:pack": "npm run pack -w @opentavi/desktop",
     "dev:web": "npm run dev -w @opentavi/web",
     "dev:pwa": "npm run dev -w @opentavi/pwa",
     "refs:clone": "node scripts/clone-refs.mjs",

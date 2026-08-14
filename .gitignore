@@ -16,6 +16,7 @@ Desktop.ini
 node_modules/
 dist/
 apps/web/ui/
+apps/desktop/out/
 *.tsbuildinfo
 
 # Local agent/tool state (session caches, not skills)

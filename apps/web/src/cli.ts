@@ -35,7 +35,7 @@ export function parseCli(
       i += 1;
     }
   }
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
     throw new Error(`invalid port: ${port}`);
   }
   return { port, open, homeDir, staticDir };
