@@ -10,6 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history, not the default shallow clone. `npm run verify` runs
+          # docs:check, which verifies that the commits docs/STATUS.md cites
+          # actually exist (`git cat-file -e`). Under fetch-depth 1 only the tip
+          # exists, so every cited sha fails and CI goes red for a reason that
+          # has nothing to do with the code. docs:check now guards this line.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

@@ -162,6 +162,22 @@ export function checkStatus(text, { asOf, shaExists, maxAgeDays = 3 }) {
   return { problems, warnings };
 }
 
+/**
+ * If STATUS cites commit shas, CI must check out full history or every one of
+ * those shas fails to resolve and the build goes red for a reason unrelated to
+ * the code. `actions/checkout` defaults to a shallow clone, so this must be
+ * asked for explicitly. Verified by cloning with --depth 1 and watching
+ * docs:check fail (#67); a comment in the yaml is not enough to keep it.
+ */
+export function checkCiFetchDepth(ciYaml, statusCitesShas) {
+  if (!statusCitesShas || ciYaml === null) return [];
+  if (/fetch-depth:\s*0/.test(ciYaml)) return [];
+  return [
+    "docs/STATUS.md 引用了 commit sha，但 .github/workflows/ci.yml 没有 `fetch-depth: 0`" +
+      " —— actions/checkout 默认浅克隆，届时这些 sha 一个都查不到，CI 必红",
+  ];
+}
+
 /** Whole days from `from` to `to`, both "YYYY-MM-DD". Negative clamps to 0. */
 export function daysBetween(from, to) {
   const ms = Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`);
@@ -219,11 +235,16 @@ function run(root, { strict }) {
     shaExists: (sha) => gitOk(root, ["cat-file", "-e", `${sha}^{commit}`]),
   });
 
+  const ciPath = path.join(root, ".github", "workflows", "ci.yml");
   const problems = [
     ...checkIndex(docPaths, read("docs/README.md")),
     ...checkPackageTable(workspaceDirs(root), read("README.md")),
     ...checkAdrBacklinks(adrs),
     ...checkLinks(linkFiles, (p) => existsSync(path.join(root, p))),
+    ...checkCiFetchDepth(
+      existsSync(ciPath) ? readFileSync(ciPath, "utf8") : null,
+      /实测于\s*`[0-9a-f]{7,40}`/.test(read("docs/STATUS.md")),
+    ),
     ...status.problems,
   ];
   const warnings = status.warnings;

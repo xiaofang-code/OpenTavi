@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   checkAdrBacklinks,
+  checkCiFetchDepth,
   checkIndex,
   checkLinks,
   checkPackageTable,
@@ -155,4 +156,29 @@ test("daysBetween counts whole days and never goes negative", () => {
   assert.equal(daysBetween("2026-08-14", "2026-08-14"), 0);
   assert.equal(daysBetween("2026-08-11", "2026-08-14"), 3);
   assert.equal(daysBetween("2026-08-20", "2026-08-14"), 0, "STATUS dated ahead is not negative staleness");
+});
+
+// ------------------------------------------------------------------------- CI
+
+const SHALLOW = "      - uses: actions/checkout@v4\n";
+const FULL = "      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n";
+
+test("citing shas while CI clones shallow is reported", () => {
+  // Reproduced for real in #67: `git clone --depth 1` then docs:check →
+  // "引用的 commit d1248c1 不在历史里".
+  const problems = checkCiFetchDepth(SHALLOW, true);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /fetch-depth: 0/);
+});
+
+test("asking for full history clears it", () => {
+  assert.deepEqual(checkCiFetchDepth(FULL, true), []);
+});
+
+test("a STATUS citing no sha does not need full history", () => {
+  assert.deepEqual(checkCiFetchDepth(SHALLOW, false), []);
+});
+
+test("no CI file at all is not this check's problem", () => {
+  assert.deepEqual(checkCiFetchDepth(null, true), []);
 });
