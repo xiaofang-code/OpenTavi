@@ -183,7 +183,9 @@ ADR-003：v0.1 完成定义 + dogfooding（用 OpenTavi 开发 OpenTavi）。
 | 包管理 | npm workspaces | 已定 | `apps/*` + `packages/*` |
 | 测试 | `tsx --test`（node:test） | 已定 | 无第三方 runner，够用 |
 | Lint/Format | Biome ^2.2 | 已定 | 当前 37 errors 待清 |
-| 前端 | Vite ^7.1 | 已定 | web 与 pwa 各一个壳 |
+| 前端 | Vite ^7.1 | 已定 | web 与 pwa 各一个壳。web 的 Vite 必须经 `apps/web/scripts/vite.mjs`（`node --import tsx`）启动，见下 |
+
+**Workspace 包解析（#68）**：`@opentavi/*` 的 `exports` 指向 `src/index.ts`，源码内部按 NodeNext 写 `./foo.js`。tsc 和 tsx 会把 `.js` 映回 `.ts`。Vite 默认用原生 Node 加载 `vite.config.ts`，找不到 `bus.js` 就会崩。策略：**不改 exports、不改后缀、不引入 dist 构建顺序**；web 的 Vite 入口用 `node --import tsx`。daemon 等纯 Node 进程同样走 tsx。dev 改 src 立即生效。否决：条件导出走 dist（先 tsc 才能 dev）；Vite alias（对 config 加载无效）；改 `moduleResolution: bundler`（破坏 daemon 的 Node 运行）。
 
 **已知工具链缺陷**：`tsconfig.base.json` 的 `exclude: ["**/*.test.ts"]` 让测试文件**从不参与 typecheck**。测试里的类型错误无人发现。建议在 #29 一并处理。
 

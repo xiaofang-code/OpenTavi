@@ -6,6 +6,8 @@
 
 选真实工作区、复用已持久化的会话。Agent 默认 `createPiSessionFactory`（Pi 四工具 + 权限门）。host 测试仍注入 `createDemoPiFactory`。Chat 走 `createChatPath` + `pi-ai.stream`。密钥优先 `~/.opentavi` 里的 pi-ai CredentialStore（Settings 面板），没有再读环境变量。不经权限门。
 
+Vite 入口必须走 `scripts/vite.mjs`（`node --import tsx`）。workspace 包是 NodeNext：`exports` 指向 `src/*.ts`，内部 `from "./foo.js"`。tsc / tsx 会映回 `.ts`；Vite 默认的原生 Node ESM 只找真实 `.js`，所以 `vite` 直接启动会在加载 `vite.config.ts` 时崩。不改 exports、不先 tsc。
+
 ```bash
 npm run dev -w @opentavi/web
 # 或仓库根目录
