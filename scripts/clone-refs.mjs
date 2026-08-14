@@ -98,7 +98,11 @@ function git(args, cwd) {
   });
 }
 
-export function syncRepo(refsDir, repo, { dryRun = false, depth = CLONE_DEPTH } = {}) {
+export function syncRepo(
+  refsDir,
+  repo,
+  { dryRun = false, depth = CLONE_DEPTH } = {},
+) {
   const dest = join(refsDir, repo.name);
   if (FORBIDDEN.some((name) => repo.url.includes(name) || repo.name === name)) {
     return { name: repo.name, action: "forbidden", ok: false };
@@ -153,7 +157,9 @@ function main(argv = process.argv.slice(2)) {
   );
   for (const row of results) {
     const mark = row.ok ? "ok" : "FAIL";
-    console.log(`${mark}  ${row.action.padEnd(8)} ${row.name}  ${row.dest ?? ""}`);
+    console.log(
+      `${mark}  ${row.action.padEnd(8)} ${row.name}  ${row.dest ?? ""}`,
+    );
     if (!row.ok && row.detail) console.error(`     ${row.detail}`);
   }
   const failed = results.filter((row) => !row.ok);

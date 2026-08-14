@@ -1,21 +1,27 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const mergeVerified = path.join(here, "merge-verified.mjs");
 
 function git(cwd, args) {
-  const result = spawnSync("git", ["-c", "user.email=gate@test", "-c", "user.name=Gate", ...args], {
-    cwd,
-    encoding: "utf8",
-  });
+  const result = spawnSync(
+    "git",
+    ["-c", "user.email=gate@test", "-c", "user.name=Gate", ...args],
+    {
+      cwd,
+      encoding: "utf8",
+    },
+  );
   if (result.status !== 0) {
-    throw new Error(`git ${args.join(" ")}\n${result.stderr}\n${result.stdout}`);
+    throw new Error(
+      `git ${args.join(" ")}\n${result.stderr}\n${result.stdout}`,
+    );
   }
   return result.stdout.trim();
 }
@@ -39,7 +45,13 @@ function writePkg(dir, extra = {}) {
   return writeFile(
     path.join(dir, "package.json"),
     `${JSON.stringify(
-      { name: "gate-fixture", private: true, type: "module", scripts: { verify: "node verify.mjs" }, ...extra },
+      {
+        name: "gate-fixture",
+        private: true,
+        type: "module",
+        scripts: { verify: "node verify.mjs" },
+        ...extra,
+      },
       null,
       2,
     )}\n`,
@@ -80,7 +92,10 @@ async function fixture() {
 }
 
 function attemptMerge(root, branch) {
-  return spawnSync(process.execPath, [mergeVerified, branch], { cwd: root, encoding: "utf8" });
+  return spawnSync(process.execPath, [mergeVerified, branch], {
+    cwd: root,
+    encoding: "utf8",
+  });
 }
 
 test("a branch whose verify fails is aborted and main is left untouched", async () => {
@@ -89,16 +104,30 @@ test("a branch whose verify fails is aborted and main is left untouched", async 
 
   const attempt = attemptMerge(root, "task/bad");
   assert.notEqual(attempt.status, 0, attempt.stdout + attempt.stderr);
-  assert.match(`${attempt.stdout}\n${attempt.stderr}`, /verify failed|not on main/i);
-  assert.equal(git(root, ["rev-parse", "HEAD"]), good, "the bad commit must not reach main");
+  assert.match(
+    `${attempt.stdout}\n${attempt.stderr}`,
+    /verify failed|not on main/i,
+  );
+  assert.equal(
+    git(root, ["rev-parse", "HEAD"]),
+    good,
+    "the bad commit must not reach main",
+  );
   assert.equal(git(root, ["branch", "--show-current"]), "main");
-  assert.equal(git(root, ["status", "--porcelain"]), "", "the aborted merge must leave no residue");
+  assert.equal(
+    git(root, ["status", "--porcelain"]),
+    "",
+    "the aborted merge must leave no residue",
+  );
 });
 
 test("merge-verified proceeds when only kanban/ is dirty (concurrent agents' board state)", async () => {
   const root = await fixture();
   // Another agent's live board writes: one modified card, one brand-new card.
-  await writeFile(path.join(root, "kanban/tasks/001.md"), "id: 1\nstatus: in-progress\n");
+  await writeFile(
+    path.join(root, "kanban/tasks/001.md"),
+    "id: 1\nstatus: in-progress\n",
+  );
   await writeFile(path.join(root, "kanban/tasks/002.md"), "id: 2\n");
 
   const attempt = attemptMerge(root, "task/good");
@@ -119,7 +148,10 @@ test("merge-verified still refuses staged changes, even under kanban/", async ()
 
   const attempt = attemptMerge(root, "task/good");
   assert.notEqual(attempt.status, 0);
-  assert.match(`${attempt.stdout}\n${attempt.stderr}`, /staged changes would be swept/);
+  assert.match(
+    `${attempt.stdout}\n${attempt.stderr}`,
+    /staged changes would be swept/,
+  );
   assert.match(git(root, ["log", "-1", "--pretty=%s"]), /base/);
 });
 
@@ -129,7 +161,10 @@ test("merge-verified still refuses dirty code outside kanban/", async () => {
 
   const attempt = attemptMerge(root, "task/good");
   assert.notEqual(attempt.status, 0);
-  assert.match(`${attempt.stdout}\n${attempt.stderr}`, /dirty outside kanban\//);
+  assert.match(
+    `${attempt.stdout}\n${attempt.stderr}`,
+    /dirty outside kanban\//,
+  );
 });
 
 // The docs-warning behaviour is covered by merge-gate.test.mjs against the pure

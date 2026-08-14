@@ -19,18 +19,28 @@ const GRAPH = {
 };
 
 test("a path inside a workspace names that workspace", () => {
-  assert.deepEqual(changedWorkspaces(["packages/session/src/index.ts", "apps/web/src/host.ts"]), [
-    "session",
-    "web",
-  ]);
+  assert.deepEqual(
+    changedWorkspaces([
+      "packages/session/src/index.ts",
+      "apps/web/src/host.ts",
+    ]),
+    ["session", "web"],
+  );
 });
 
 test("paths outside the workspaces name none", () => {
-  assert.deepEqual(changedWorkspaces(["docs/STATUS.md", "kanban/tasks/001.md", "README.md"]), []);
+  assert.deepEqual(
+    changedWorkspaces(["docs/STATUS.md", "kanban/tasks/001.md", "README.md"]),
+    [],
+  );
 });
 
 test("a workspace directory with no file under it does not count", () => {
-  assert.deepEqual(changedWorkspaces(["packages/session"]), [], "needs a trailing path segment");
+  assert.deepEqual(
+    changedWorkspaces(["packages/session"]),
+    [],
+    "needs a trailing path segment",
+  );
 });
 
 test("dependents are pulled in transitively", () => {
@@ -63,9 +73,17 @@ test("a dependency cycle terminates instead of looping forever", () => {
 
 test("tooling tests are triggered by scripts/ and by the root package.json", () => {
   assert.equal(touchesTooling(["scripts/merge-verified.mjs"]), true);
-  assert.equal(touchesTooling(["package.json"]), true, "the gate shells out to a script defined there");
+  assert.equal(
+    touchesTooling(["package.json"]),
+    true,
+    "the gate shells out to a script defined there",
+  );
   assert.equal(touchesTooling(["packages/session/src/index.ts"]), false);
-  assert.equal(touchesTooling(["packages/session/package.json"]), false, "only the root one");
+  assert.equal(
+    touchesTooling(["packages/session/package.json"]),
+    false,
+    "only the root one",
+  );
 });
 
 test("root build config forces a full run", () => {

@@ -5,7 +5,11 @@
  *   npm run merge-verified -- task/<id>-…
  */
 import { spawnSync } from "node:child_process";
-import { DOCS_WARNING, classifyDirty, needsDocsWarning } from "./merge-gate.mjs";
+import {
+  classifyDirty,
+  DOCS_WARNING,
+  needsDocsWarning,
+} from "./merge-gate.mjs";
 import { reclaim } from "./worktree-prune.mjs";
 
 function git(args, opts = {}) {
@@ -29,7 +33,9 @@ if (!branch) {
 const current = git(["branch", "--show-current"]);
 if (current.status !== 0) fail(current.stderr || "git branch failed");
 if (current.stdout.trim() !== "main") {
-  fail(`merge-verified must run on main (currently ${current.stdout.trim() || "detached"})`);
+  fail(
+    `merge-verified must run on main (currently ${current.stdout.trim() || "detached"})`,
+  );
 }
 
 const dirty = git(["status", "--porcelain"]);
@@ -74,11 +80,16 @@ if (behindCount > 0) {
 // Knowledge-sedimentation check (AGENTS.md). Warns, never blocks: merge-verified runs
 // unattended in agent windows, so a prompt would hang and a hard reject would strand work.
 const changed = git(["diff", "--name-only", `main...${branch}`]);
-if (changed.status === 0 && needsDocsWarning(changed.stdout.split("\n").filter(Boolean))) {
+if (
+  changed.status === 0 &&
+  needsDocsWarning(changed.stdout.split("\n").filter(Boolean))
+) {
   console.warn(DOCS_WARNING);
 }
 
-const merge = git(["merge", "--no-ff", "--no-commit", branch], { stdio: "inherit" });
+const merge = git(["merge", "--no-ff", "--no-commit", branch], {
+  stdio: "inherit",
+});
 if (merge.status !== 0) {
   git(["merge", "--abort"], { stdio: "inherit" });
   fail(`merge of ${branch} failed; aborted`, merge.status ?? 1);
@@ -96,17 +107,20 @@ if (verify.status !== 0) {
   );
 }
 
-const commit = git(
-  ["commit", "-m", `merge: ${branch} (verified)`],
-  { stdio: "inherit" },
-);
-if (commit.status !== 0) fail("verified merge commit failed", commit.status ?? 1);
+const commit = git(["commit", "-m", `merge: ${branch} (verified)`], {
+  stdio: "inherit",
+});
+if (commit.status !== 0)
+  fail("verified merge commit failed", commit.status ?? 1);
 console.log(`merged ${branch} onto main after verify`);
 
 // Reclaim is mandatory (AGENTS.md). Never fatal — the merge already landed, and a
 // locked directory must not turn a green merge into a red exit code.
 const reclaimed = reclaim(branch);
 for (const note of reclaimed.notes) console.log(`  ${note}`);
-if (!reclaimed.ok) console.warn("  run `npm run wt:prune` once the directory is free");
+if (!reclaimed.ok)
+  console.warn("  run `npm run wt:prune` once the directory is free");
 
-console.log("next: update docs/STATUS.md (阶段 / 健康度 / 下一步), then `npm run status:board`");
+console.log(
+  "next: update docs/STATUS.md (阶段 / 健康度 / 下一步), then `npm run status:board`",
+);

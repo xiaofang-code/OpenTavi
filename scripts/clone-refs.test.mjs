@@ -27,7 +27,9 @@ test("default command is the five P0 repos and never agent-kanban", () => {
     "happy",
   ]);
   assert.equal(REPOS.p0.length, 5);
-  const urls = [...REPOS.p0, ...REPOS.p1, ...REPOS.p2].map((r) => r.url).join(" ");
+  const urls = [...REPOS.p0, ...REPOS.p1, ...REPOS.p2]
+    .map((r) => r.url)
+    .join(" ");
   for (const banned of FORBIDDEN) {
     assert.equal(urls.includes(banned), false);
   }

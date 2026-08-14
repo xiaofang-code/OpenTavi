@@ -7,7 +7,7 @@
  *
  * Decision logic below is pure and unit-tested; only the CLI touches disk.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import {
   ALLOWED,
@@ -24,7 +24,8 @@ import {
  */
 export function parseImports(source) {
   const found = new Map();
-  const re = /import\s+(type\s+)?([\s\S]*?)\s*from\s*["']@opentavi\/([a-z-]+)["']/g;
+  const re =
+    /import\s+(type\s+)?([\s\S]*?)\s*from\s*["']@opentavi\/([a-z-]+)["']/g;
   for (const m of source.matchAll(re)) {
     const [, typeKeyword, clause, pkg] = m;
     const typeOnly = Boolean(typeKeyword) || allSpecifiersAreTypes(clause);
@@ -105,7 +106,8 @@ export function checkAppImports(file, source) {
     // Both spellings reach the same place: the package name, and a relative
     // path that climbs out of packages/ into apps/.
     const isApp =
-      /^@opentavi\/(web|pwa)$/.test(specifier) || /(^|\/)apps\/(web|pwa)(\/|$)/.test(specifier);
+      /^@opentavi\/(web|pwa)$/.test(specifier) ||
+      /(^|\/)apps\/(web|pwa)(\/|$)/.test(specifier);
     if (isApp) {
       problems.push(
         `${file}：packages/ 不得 import apps/（${specifier}）—— ADR-002「Pi / ACP Agent 不得 import UI」`,
@@ -119,7 +121,10 @@ export function checkAppImports(file, source) {
 export function checkModelCoverage(workspaces, allowed = ALLOWED) {
   return workspaces
     .filter((w) => !(w in allowed))
-    .map((w) => `arch-model.mjs 没有为 ${w} 声明依赖 —— 新包必须先在 ADR 与模型里登记，否则不受约束`);
+    .map(
+      (w) =>
+        `arch-model.mjs 没有为 ${w} 声明依赖 —— 新包必须先在 ADR 与模型里登记，否则不受约束`,
+    );
 }
 
 // ------------------------------------------------------------------------ CLI
@@ -153,7 +158,8 @@ function run(root, { graph }) {
         const rel = path.relative(root, abs).split(path.sep).join("/");
         const source = readFileSync(abs, "utf8");
         const imports = parseImports(source);
-        for (const i of imports) seen.set(i.pkg, (seen.get(i.pkg) ?? true) && i.typeOnly);
+        for (const i of imports)
+          seen.set(i.pkg, (seen.get(i.pkg) ?? true) && i.typeOnly);
         problems.push(...checkFile(rel, name, imports));
         problems.push(...checkAppImports(rel, source));
       }
@@ -183,11 +189,14 @@ function run(root, { graph }) {
     );
     return 1;
   }
-  console.log(`arch:check ok — ${workspaces.length} 个 workspace 的依赖方向符合 ADR-002 / ADR-004`);
+  console.log(
+    `arch:check ok — ${workspaces.length} 个 workspace 的依赖方向符合 ADR-002 / ADR-004`,
+  );
   return 0;
 }
 
-const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]).endsWith("arch-check.mjs");
+const invokedDirectly =
+  process.argv[1] && path.resolve(process.argv[1]).endsWith("arch-check.mjs");
 if (invokedDirectly) {
   const root = path.resolve(path.dirname(process.argv[1]), "..");
   process.exit(run(root, { graph: process.argv.includes("--graph") }));

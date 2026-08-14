@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,10 +14,14 @@ if (inside.status !== 0 || inside.stdout.trim() !== "true") {
   process.exit(0);
 }
 
-const common = spawnSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], {
-  cwd: root,
-  encoding: "utf8",
-});
+const common = spawnSync(
+  "git",
+  ["rev-parse", "--path-format=absolute", "--git-common-dir"],
+  {
+    cwd: root,
+    encoding: "utf8",
+  },
+);
 const commonDir = (common.stdout || "").trim();
 // Always point at the primary checkout's .githooks, not a disposable worktree.
 const primaryRoot = path.resolve(commonDir, "..");
@@ -44,7 +48,9 @@ const installed = existsSync(hooks)
   : [];
 
 console.log(`core.hooksPath = ${hooks}`);
-console.log(`git-common-dir = ${commonDir} (all worktrees share this + hooksPath)`);
+console.log(
+  `git-common-dir = ${commonDir} (all worktrees share this + hooksPath)`,
+);
 console.log(`hooks: ${installed.join(", ") || "(none)"}`);
 console.log(
   ".git/hooks/*.sample is unused while core.hooksPath points at .githooks",

@@ -4,6 +4,7 @@
     "includes": [
       "apps/**/*.ts",
       "packages/**/*.ts",
+      "scripts/**/*.mjs",
       "!**/dist",
       "!**/node_modules"
     ]

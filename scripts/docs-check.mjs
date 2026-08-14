@@ -15,7 +15,7 @@
  * pure and unit-tested; only the CLI at the bottom touches disk or git.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 /** Files that are the index/status themselves and so cannot list themselves. */
@@ -31,7 +31,10 @@ export function checkIndex(docPaths, indexText) {
   return docPaths
     .filter((p) => !INDEX_EXEMPT.has(p))
     .filter((p) => !indexText.includes(p))
-    .map((p) => `docs/README.md 没有登记 docs/${p}（知识库入口漏了一份文档，新窗口找不到它）`);
+    .map(
+      (p) =>
+        `docs/README.md 没有登记 docs/${p}（知识库入口漏了一份文档，新窗口找不到它）`,
+    );
 }
 
 /**
@@ -45,7 +48,9 @@ export function checkPackageTable(dirs, readmeText) {
       problems.push(`README.md 的路径表里没有 ${d}（包建了但表没跟上）`);
     }
   }
-  const listed = [...readmeText.matchAll(/`((?:packages|apps)\/[a-z0-9-]+)`/g)].map((m) => m[1]);
+  const listed = [
+    ...readmeText.matchAll(/`((?:packages|apps)\/[a-z0-9-]+)`/g),
+  ].map((m) => m[1]);
   for (const l of new Set(listed)) {
     if (!dirs.includes(l)) {
       problems.push(`README.md 的路径表列了 ${l}，但它不存在（表比现实旧）`);
@@ -100,7 +105,9 @@ export function checkLinks(files, exists) {
   const problems = [];
   for (const { file, text } of files) {
     for (const target of relativeLinks(text)) {
-      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(file), target));
+      const resolved = path.posix.normalize(
+        path.posix.join(path.posix.dirname(file), target),
+      );
       if (!exists(resolved)) {
         problems.push(`${file} 链接断了：${target} → ${resolved} 不存在`);
       }
@@ -143,19 +150,25 @@ export function checkStatus(text, { asOf, shaExists, maxAgeDays = 3 }) {
     problems.push("docs/STATUS.md 缺「最后更新：YYYY-MM-DD」行");
   }
   if (!text.includes("<!-- BEGIN kanban-md context -->")) {
-    problems.push("docs/STATUS.md 缺 kanban-md context 标记块（`npm run status:board` 无处可写）");
+    problems.push(
+      "docs/STATUS.md 缺 kanban-md context 标记块（`npm run status:board` 无处可写）",
+    );
   }
 
   for (const m of text.matchAll(/实测于\s*`([0-9a-f]{7,40})`/g)) {
     if (!shaExists(m[1])) {
-      problems.push(`docs/STATUS.md 引用的 commit ${m[1]} 不在历史里（记录的是另一个世界的状态）`);
+      problems.push(
+        `docs/STATUS.md 引用的 commit ${m[1]} 不在历史里（记录的是另一个世界的状态）`,
+      );
     }
   }
 
   if (dateMatch) {
     const age = daysBetween(dateMatch[1], asOf);
     if (age > maxAgeDays) {
-      warnings.push(`docs/STATUS.md 已 ${age} 天没更新（上次 ${dateMatch[1]}），新窗口读到的可能是旧世界`);
+      warnings.push(
+        `docs/STATUS.md 已 ${age} 天没更新（上次 ${dateMatch[1]}），新窗口读到的可能是旧世界`,
+      );
     }
   }
 
@@ -191,7 +204,8 @@ function walk(dir, base = dir) {
   for (const name of readdirSync(dir)) {
     const full = path.join(dir, name);
     if (statSync(full).isDirectory()) out.push(...walk(full, base));
-    else if (name.endsWith(".md")) out.push(path.relative(base, full).split(path.sep).join("/"));
+    else if (name.endsWith(".md"))
+      out.push(path.relative(base, full).split(path.sep).join("/"));
   }
   return out;
 }
@@ -202,7 +216,8 @@ function workspaceDirs(root) {
     const dir = path.join(root, group);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir)) {
-      if (statSync(path.join(dir, name)).isDirectory()) out.push(`${group}/${name}`);
+      if (statSync(path.join(dir, name)).isDirectory())
+        out.push(`${group}/${name}`);
     }
   }
   return out;
@@ -253,7 +268,9 @@ function run(root, { strict }) {
   if (problems.length) {
     console.error(`\ndocs:check 发现 ${problems.length} 处不一致：\n`);
     for (const p of problems) console.error(`  ✗ ${p}`);
-    console.error("\n知识库失真会让新窗口读到假的世界。修好，或按 AGENTS.md 走 ADR。\n");
+    console.error(
+      "\n知识库失真会让新窗口读到假的世界。修好，或按 AGENTS.md 走 ADR。\n",
+    );
     return 1;
   }
   if (strict && warnings.length) {
@@ -275,7 +292,8 @@ function gitOk(cwd, args) {
   return spawnSync("git", args, { cwd, encoding: "utf8" }).status === 0;
 }
 
-const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]).endsWith("docs-check.mjs");
+const invokedDirectly =
+  process.argv[1] && path.resolve(process.argv[1]).endsWith("docs-check.mjs");
 if (invokedDirectly) {
   const root = path.resolve(path.dirname(process.argv[1]), "..");
   process.exit(run(root, { strict: process.argv.includes("--strict") }));

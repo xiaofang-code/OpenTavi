@@ -16,7 +16,9 @@ test("statusPath strips the two status columns and the space", () => {
 });
 
 test("other agents' unstaged board writes do not block the gate", () => {
-  const { staged, codeDirty, boardDirty } = classifyDirty(`${UNSTAGED_CARD}\n${UNTRACKED_CARD}`);
+  const { staged, codeDirty, boardDirty } = classifyDirty(
+    `${UNSTAGED_CARD}\n${UNTRACKED_CARD}`,
+  );
   assert.deepEqual(staged, []);
   assert.deepEqual(codeDirty, []);
   assert.equal(boardDirty.length, 2);
@@ -24,8 +26,16 @@ test("other agents' unstaged board writes do not block the gate", () => {
 
 test("staged files are fatal even under kanban/", () => {
   const { staged, boardDirty } = classifyDirty(STAGED_CARD);
-  assert.equal(staged.length, 1, "the index is what rides into the merge commit");
-  assert.deepEqual(boardDirty, [], "a staged card is not an exempt board write");
+  assert.equal(
+    staged.length,
+    1,
+    "the index is what rides into the merge commit",
+  );
+  assert.deepEqual(
+    boardDirty,
+    [],
+    "a staged card is not an exempt board write",
+  );
 });
 
 test("staged code is fatal", () => {
@@ -52,7 +62,11 @@ test("mixed tree: board writes pass, code dirt still fails", () => {
   );
   assert.deepEqual(staged, []);
   assert.equal(boardDirty.length, 2);
-  assert.equal(codeDirty.length, 1, "one dirty source file is still enough to refuse");
+  assert.equal(
+    codeDirty.length,
+    1,
+    "one dirty source file is still enough to refuse",
+  );
 });
 
 test("docs warning fires when code moved but docs did not", () => {
@@ -61,11 +75,20 @@ test("docs warning fires when code moved but docs did not", () => {
 });
 
 test("docs warning stays quiet when docs moved too", () => {
-  assert.equal(needsDocsWarning(["packages/runtime/src/index.ts", "docs/adr/002-modules.md"]), false);
+  assert.equal(
+    needsDocsWarning([
+      "packages/runtime/src/index.ts",
+      "docs/adr/002-modules.md",
+    ]),
+    false,
+  );
 });
 
 test("docs warning stays quiet for branches that touch no code", () => {
   assert.equal(needsDocsWarning([]), false);
-  assert.equal(needsDocsWarning(["scripts/merge-verified.mjs", "AGENTS.md"]), false);
+  assert.equal(
+    needsDocsWarning(["scripts/merge-verified.mjs", "AGENTS.md"]),
+    false,
+  );
   assert.equal(needsDocsWarning(["kanban/tasks/062-d2.md"]), false);
 });

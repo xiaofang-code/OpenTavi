@@ -21,7 +21,10 @@ test("an unindexed doc is reported", () => {
 });
 
 test("a doc linked from the index passes", () => {
-  assert.deepEqual(checkIndex(["adr/004-memory.md"], "[004](./adr/004-memory.md)"), []);
+  assert.deepEqual(
+    checkIndex(["adr/004-memory.md"], "[004](./adr/004-memory.md)"),
+    [],
+  );
 });
 
 test("README.md and STATUS.md are exempt — they are the index and the status", () => {
@@ -31,14 +34,24 @@ test("README.md and STATUS.md are exempt — they are the index and the status",
 // -------------------------------------------------------------- package table
 
 test("a package missing from the README table is reported", () => {
-  const problems = checkPackageTable(["packages/chat", "packages/memory"], "| `packages/chat` | … |");
-  assert.equal(problems.length, 1, "only the unlisted package, not the correctly listed one");
+  const problems = checkPackageTable(
+    ["packages/chat", "packages/memory"],
+    "| `packages/chat` | … |",
+  );
+  assert.equal(
+    problems.length,
+    1,
+    "only the unlisted package, not the correctly listed one",
+  );
   assert.match(problems[0], /没有 packages\/memory/);
 });
 
 test("both directions are reported at once when both are wrong", () => {
   // packages/memory exists but is unlisted; packages/chat is listed but gone.
-  const problems = checkPackageTable(["packages/memory"], "| `packages/chat` | … |");
+  const problems = checkPackageTable(
+    ["packages/memory"],
+    "| `packages/chat` | … |",
+  );
   assert.equal(problems.length, 2);
   assert.ok(problems.some((p) => /没有 packages\/memory/.test(p)));
   assert.ok(problems.some((p) => /packages\/chat.*不存在/.test(p)));
@@ -61,7 +74,11 @@ const ADR_004 = "# ADR-004 Memory\n- 修订：ADR-002 未列 Memory。\n";
 
 test("an amended ADR that never points back is reported", () => {
   const problems = checkAdrBacklinks([
-    { file: "docs/adr/002-modules.md", id: "002", text: "# ADR-002 模块清单\n十个模块。\n" },
+    {
+      file: "docs/adr/002-modules.md",
+      id: "002",
+      text: "# ADR-002 模块清单\n十个模块。\n",
+    },
     { file: "docs/adr/004-memory.md", id: "004", text: ADR_004 },
   ]);
   assert.equal(problems.length, 1);
@@ -70,32 +87,54 @@ test("an amended ADR that never points back is reported", () => {
 
 test("a back-pointer clears it", () => {
   const problems = checkAdrBacklinks([
-    { file: "docs/adr/002-modules.md", id: "002", text: "# ADR-002\n第 12 个模块见 ADR-004。\n" },
+    {
+      file: "docs/adr/002-modules.md",
+      id: "002",
+      text: "# ADR-002\n第 12 个模块见 ADR-004。\n",
+    },
     { file: "docs/adr/004-memory.md", id: "004", text: ADR_004 },
   ]);
   assert.deepEqual(problems, []);
 });
 
 test("amending an ADR that does not exist is reported", () => {
-  const problems = checkAdrBacklinks([{ file: "docs/adr/009-x.md", id: "009", text: "# ADR-009\n- 修订：ADR-777\n" }]);
+  const problems = checkAdrBacklinks([
+    {
+      file: "docs/adr/009-x.md",
+      id: "009",
+      text: "# ADR-009\n- 修订：ADR-777\n",
+    },
+  ]);
   assert.equal(problems.length, 1);
   assert.match(problems[0], /找不到那份 ADR/);
 });
 
 test("only header declaration lines count, not passing prose mentions", () => {
   // ADR-001 says it supersedes the handbook, not an ADR — must not be parsed as one.
-  assert.deepEqual(declaredAmendments("- 取代：建设手册「三层全自研」的默认读法"), []);
+  assert.deepEqual(
+    declaredAmendments("- 取代：建设手册「三层全自研」的默认读法"),
+    [],
+  );
   // A body sentence naming an ADR is a reference, not a declaration.
-  assert.deepEqual(declaredAmendments("我们在正文里讨论了 ADR-002 的边界。"), []);
+  assert.deepEqual(
+    declaredAmendments("我们在正文里讨论了 ADR-002 的边界。"),
+    [],
+  );
   assert.deepEqual(declaredAmendments("- 前置：ADR-001（C）、ADR-002"), []);
   assert.deepEqual(declaredAmendments("- 修订：ADR-002 未列 Memory"), ["002"]);
-  assert.deepEqual(declaredAmendments("- Supersedes: ADR-001 and ADR-003"), ["001", "003"]);
+  assert.deepEqual(declaredAmendments("- Supersedes: ADR-001 and ADR-003"), [
+    "001",
+    "003",
+  ]);
 });
 
 // ---------------------------------------------------------------------- links
 
 test("a broken relative link is reported with both the raw and resolved path", () => {
-  const problems = checkLinks([{ file: "docs/README.md", text: "[x](./adr/999.md)" }], () => false);
+  const problems = checkLinks(
+    [{ file: "docs/README.md", text: "[x](./adr/999.md)" }],
+    () => false,
+  );
   assert.equal(problems.length, 1);
   assert.match(problems[0], /\.\/adr\/999\.md/);
   assert.match(problems[0], /docs\/adr\/999\.md/);
@@ -103,24 +142,33 @@ test("a broken relative link is reported with both the raw and resolved path", (
 
 test("links are resolved relative to the file that contains them", () => {
   const seen = [];
-  checkLinks([{ file: "docs/adr/004-memory.md", text: "[up](../README.md)" }], (p) => {
-    seen.push(p);
-    return true;
-  });
+  checkLinks(
+    [{ file: "docs/adr/004-memory.md", text: "[up](../README.md)" }],
+    (p) => {
+      seen.push(p);
+      return true;
+    },
+  );
   assert.deepEqual(seen, ["docs/README.md"]);
 });
 
 test("external, anchor and mail links are not filesystem targets", () => {
-  assert.deepEqual(relativeLinks("[a](https://x.dev) [b](#part) [c](mailto:x@y.z)"), []);
+  assert.deepEqual(
+    relativeLinks("[a](https://x.dev) [b](#part) [c](mailto:x@y.z)"),
+    [],
+  );
 });
 
 test("an anchor on a real file still checks the file", () => {
-  assert.deepEqual(relativeLinks("[a](./architecture.md#section-4)"), ["./architecture.md"]);
+  assert.deepEqual(relativeLinks("[a](./architecture.md#section-4)"), [
+    "./architecture.md",
+  ]);
 });
 
 // --------------------------------------------------------------------- status
 
-const OK_STATUS = "- 最后更新：2026-08-14\n实测于 `fc26c7e`\n<!-- BEGIN kanban-md context -->\n";
+const OK_STATUS =
+  "- 最后更新：2026-08-14\n实测于 `fc26c7e`\n<!-- BEGIN kanban-md context -->\n";
 const always = () => true;
 
 test("a well-formed STATUS passes clean", () => {
@@ -130,19 +178,29 @@ test("a well-formed STATUS passes clean", () => {
 });
 
 test("a missing date line and missing board block are both problems", () => {
-  const r = checkStatus("# 当前状态\n", { asOf: "2026-08-14", shaExists: always });
+  const r = checkStatus("# 当前状态\n", {
+    asOf: "2026-08-14",
+    shaExists: always,
+  });
   assert.equal(r.problems.length, 2);
 });
 
 test("a cited commit that is not in history is a problem, not a warning", () => {
-  const r = checkStatus(OK_STATUS, { asOf: "2026-08-14", shaExists: () => false });
+  const r = checkStatus(OK_STATUS, {
+    asOf: "2026-08-14",
+    shaExists: () => false,
+  });
   assert.equal(r.problems.length, 1);
   assert.match(r.problems[0], /fc26c7e/);
 });
 
 test("staleness warns but never fails — a date must not redden the repo on its own", () => {
   const r = checkStatus(OK_STATUS, { asOf: "2026-09-01", shaExists: always });
-  assert.deepEqual(r.problems, [], "staleness must stay out of the failure path");
+  assert.deepEqual(
+    r.problems,
+    [],
+    "staleness must stay out of the failure path",
+  );
   assert.equal(r.warnings.length, 1);
   assert.match(r.warnings[0], /18 天/);
 });
@@ -155,13 +213,18 @@ test("staleness is measured against repo activity, so a quiet repo stays quiet",
 test("daysBetween counts whole days and never goes negative", () => {
   assert.equal(daysBetween("2026-08-14", "2026-08-14"), 0);
   assert.equal(daysBetween("2026-08-11", "2026-08-14"), 3);
-  assert.equal(daysBetween("2026-08-20", "2026-08-14"), 0, "STATUS dated ahead is not negative staleness");
+  assert.equal(
+    daysBetween("2026-08-20", "2026-08-14"),
+    0,
+    "STATUS dated ahead is not negative staleness",
+  );
 });
 
 // ------------------------------------------------------------------------- CI
 
 const SHALLOW = "      - uses: actions/checkout@v4\n";
-const FULL = "      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n";
+const FULL =
+  "      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n";
 
 test("citing shas while CI clones shallow is reported", () => {
   // Reproduced for real in #67: `git clone --depth 1` then docs:check →

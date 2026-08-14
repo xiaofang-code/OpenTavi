@@ -25,8 +25,12 @@ export function classifyDirty(porcelain) {
   const entries = porcelain.split("\n").filter(Boolean);
   const staged = entries.filter((l) => l[0] !== " " && l[0] !== "?");
   const unstaged = entries.filter((l) => !staged.includes(l));
-  const codeDirty = unstaged.filter((l) => !statusPath(l).startsWith("kanban/"));
-  const boardDirty = unstaged.filter((l) => statusPath(l).startsWith("kanban/"));
+  const codeDirty = unstaged.filter(
+    (l) => !statusPath(l).startsWith("kanban/"),
+  );
+  const boardDirty = unstaged.filter((l) =>
+    statusPath(l).startsWith("kanban/"),
+  );
   return { staged, codeDirty, boardDirty };
 }
 
@@ -35,7 +39,9 @@ export function classifyDirty(porcelain) {
  * Returns true when the branch deserves a warning.
  */
 export function needsDocsWarning(changedFiles) {
-  const touchedCode = changedFiles.some((f) => f.startsWith("packages/") || f.startsWith("apps/"));
+  const touchedCode = changedFiles.some(
+    (f) => f.startsWith("packages/") || f.startsWith("apps/"),
+  );
   const touchedDocs = changedFiles.some((f) => f.startsWith("docs/"));
   return touchedCode && !touchedDocs;
 }

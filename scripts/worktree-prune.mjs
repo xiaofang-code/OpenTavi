@@ -28,7 +28,11 @@ function git(args, opts = {}) {
  * .opentavi-wt/ instead of the repo's parent. Anchor every path here instead.
  */
 function boardHome() {
-  const common = git(["rev-parse", "--path-format=absolute", "--git-common-dir"]);
+  const common = git([
+    "rev-parse",
+    "--path-format=absolute",
+    "--git-common-dir",
+  ]);
   if (common.status === 0 && common.stdout.trim()) {
     return path.dirname(path.resolve(common.stdout.trim())); // <board home>/.git → <board home>
   }
@@ -48,9 +52,16 @@ export function listWorktrees() {
   for (const line of out.stdout.split("\n")) {
     if (line.startsWith("worktree ")) {
       if (current) entries.push(current);
-      current = { dir: line.slice("worktree ".length).trim(), branch: null, bare: false };
+      current = {
+        dir: line.slice("worktree ".length).trim(),
+        branch: null,
+        bare: false,
+      };
     } else if (line.startsWith("branch ") && current) {
-      current.branch = line.slice("branch ".length).trim().replace(/^refs\/heads\//, "");
+      current.branch = line
+        .slice("branch ".length)
+        .trim()
+        .replace(/^refs\/heads\//, "");
     } else if (line === "bare" && current) {
       current.bare = true;
     }
@@ -68,7 +79,12 @@ function isDirty(dir) {
 function removeDir(dir) {
   if (!existsSync(dir)) return true;
   try {
-    rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+    rmSync(dir, {
+      recursive: true,
+      force: true,
+      maxRetries: 5,
+      retryDelay: 300,
+    });
   } catch {
     /* fall through to the existence check */
   }
@@ -86,14 +102,22 @@ export function reclaim(branch, { dryRun = false, deleteBranch = true } = {}) {
 
   if (entry) {
     if (isDirty(entry.dir)) {
-      return { ok: false, notes: [`worktree ${entry.dir} has uncommitted changes; left alone`] };
+      return {
+        ok: false,
+        notes: [`worktree ${entry.dir} has uncommitted changes; left alone`],
+      };
     }
     if (dryRun) {
       notes.push(`would remove worktree ${entry.dir}`);
     } else if (removeDir(entry.dir)) {
       notes.push(`removed worktree ${path.basename(entry.dir)}`);
     } else {
-      return { ok: false, notes: [`could not delete ${entry.dir} (locked?); run npm run wt:prune later`] };
+      return {
+        ok: false,
+        notes: [
+          `could not delete ${entry.dir} (locked?); run npm run wt:prune later`,
+        ],
+      };
     }
   }
 
@@ -102,7 +126,10 @@ export function reclaim(branch, { dryRun = false, deleteBranch = true } = {}) {
   if (deleteBranch) {
     // -d, never -D: refuses if the branch is not merged, which is the guard we want.
     const del = dryRun ? { status: 0 } : git(["branch", "-d", branch]);
-    if (del.status === 0) notes.push(dryRun ? `would delete branch ${branch}` : `deleted branch ${branch}`);
+    if (del.status === 0)
+      notes.push(
+        dryRun ? `would delete branch ${branch}` : `deleted branch ${branch}`,
+      );
   }
 
   return { ok: true, notes };
@@ -136,11 +163,14 @@ function sweep({ dryRun }) {
     if (merged.status !== 0 || ahead.status !== 0) continue;
     if (Number(ahead.stdout.trim()) > 0) {
       kept++;
-      console.log(`  keep   ${path.basename(w.dir)} (${w.branch} has unmerged commits)`);
+      console.log(
+        `  keep   ${path.basename(w.dir)} (${w.branch} has unmerged commits)`,
+      );
       continue;
     }
     const r = reclaim(w.branch, { dryRun });
-    for (const n of r.notes) console.log(`  ${r.ok ? "sweep " : "skip  "} ${n}`);
+    for (const n of r.notes)
+      console.log(`  ${r.ok ? "sweep " : "skip  "} ${n}`);
     if (r.ok) removed++;
     else kept++;
   }
@@ -153,7 +183,9 @@ function sweep({ dryRun }) {
       console.log(`  sweep  removed stale dir ${path.basename(dir)}`);
       removed++;
     } else {
-      console.log(`  skip   ${dir} is locked; close any shell or editor inside it`);
+      console.log(
+        `  skip   ${dir} is locked; close any shell or editor inside it`,
+      );
       kept++;
     }
   }
@@ -162,7 +194,9 @@ function sweep({ dryRun }) {
   console.log(`worktree prune: ${removed} reclaimed, ${kept} left alone`);
 }
 
-const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]).endsWith("worktree-prune.mjs");
+const invokedDirectly =
+  process.argv[1] &&
+  path.resolve(process.argv[1]).endsWith("worktree-prune.mjs");
 if (invokedDirectly) {
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");

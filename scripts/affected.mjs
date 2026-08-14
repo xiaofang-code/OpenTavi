@@ -14,7 +14,7 @@
  * Decision logic is pure and unit-tested; the CLI does the git and the spawning.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 /** Workspace names touched directly by these repo-relative paths. */
@@ -87,7 +87,8 @@ function workspaceGraph(root) {
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir)) {
       const pkg = path.join(dir, name, "package.json");
-      if (!statSync(path.join(dir, name)).isDirectory() || !existsSync(pkg)) continue;
+      if (!statSync(path.join(dir, name)).isDirectory() || !existsSync(pkg))
+        continue;
       const deps = JSON.parse(readFileSync(pkg, "utf8")).dependencies ?? {};
       graph[name] = Object.keys(deps)
         .filter((d) => d.startsWith("@opentavi/"))
@@ -100,12 +101,17 @@ function workspaceGraph(root) {
 function changedFiles(root, base) {
   const args = ["diff", "--name-only", `${base}...HEAD`];
   const committed = spawnSync("git", args, { cwd: root, encoding: "utf8" });
-  const working = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" });
+  const working = spawnSync("git", ["status", "--porcelain"], {
+    cwd: root,
+    encoding: "utf8",
+  });
   const files = new Set();
-  if (committed.status === 0) for (const f of committed.stdout.split("\n").filter(Boolean)) files.add(f);
+  if (committed.status === 0)
+    for (const f of committed.stdout.split("\n").filter(Boolean)) files.add(f);
   // Uncommitted edits matter too — this runs mid-task, before anything is committed.
   if (working.status === 0) {
-    for (const line of working.stdout.split("\n").filter(Boolean)) files.add(line.slice(3));
+    for (const line of working.stdout.split("\n").filter(Boolean))
+      files.add(line.slice(3));
   }
   return [...files];
 }
@@ -119,13 +125,24 @@ function changedFiles(root, base) {
  * binaries removes both costs.
  */
 function bin(root, name) {
-  return path.join(root, "node_modules", ".bin", process.platform === "win32" ? `${name}.cmd` : name);
+  return path.join(
+    root,
+    "node_modules",
+    ".bin",
+    process.platform === "win32" ? `${name}.cmd` : name,
+  );
 }
 
 function step(name, command, args, root) {
   const started = Date.now();
-  const r = spawnSync(command, args, { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
-  console.log(`  ${name}: ${r.status === 0 ? "ok" : "FAILED"} (${Date.now() - started}ms)`);
+  const r = spawnSync(command, args, {
+    cwd: root,
+    stdio: "inherit",
+    shell: process.platform === "win32",
+  });
+  console.log(
+    `  ${name}: ${r.status === 0 ? "ok" : "FAILED"} (${Date.now() - started}ms)`,
+  );
   return r.status === 0;
 }
 
@@ -134,14 +151,18 @@ function run(root, { base, listOnly }) {
   const graph = workspaceGraph(root);
   const direct = changedWorkspaces(files);
   const full = needsFullRun(files);
-  const affected = full ? Object.keys(graph).sort() : withDependents(graph, direct);
+  const affected = full
+    ? Object.keys(graph).sort()
+    : withDependents(graph, direct);
   const tooling = full || touchesTooling(files);
 
   console.log(`affected vs ${base}: ${files.length} 个文件改动`);
   if (full) console.log("  根配置改了 → 全量");
   console.log(`  直接改动: ${direct.join(" ") || "（无）"}`);
   console.log(`  含依赖者: ${affected.join(" ") || "（无）"}`);
-  console.log(`  工具测试: ${tooling ? "跑" : "跳过（scripts/ 与 package.json 未改）"}`);
+  console.log(
+    `  工具测试: ${tooling ? "跑" : "跳过（scripts/ 与 package.json 未改）"}`,
+  );
   if (listOnly) return 0;
 
   const globs = testGlobs(affected, { tooling });
@@ -149,20 +170,34 @@ function run(root, { base, listOnly }) {
   // typecheck / lint / arch / docs are global and cheap — only tests get scoped.
   const ok =
     step("typecheck", bin(root, "tsc"), ["-b", "--pretty", "false"], root) &&
-    (globs.length === 0 || step("test", bin(root, "tsx"), ["--test", ...globs], root)) &&
+    (globs.length === 0 ||
+      step("test", bin(root, "tsx"), ["--test", ...globs], root)) &&
     step("lint", bin(root, "biome"), ["check", "."], root) &&
-    step("arch:check", node, [path.join(root, "scripts", "arch-check.mjs")], root) &&
-    step("docs:check", node, [path.join(root, "scripts", "docs-check.mjs")], root);
+    step(
+      "arch:check",
+      node,
+      [path.join(root, "scripts", "arch-check.mjs")],
+      root,
+    ) &&
+    step(
+      "docs:check",
+      node,
+      [path.join(root, "scripts", "docs-check.mjs")],
+      root,
+    );
 
   if (!ok) {
-    console.error("\nverify:affected 红了。合流前仍必须跑一次完整 `npm run verify`。\n");
+    console.error(
+      "\nverify:affected 红了。合流前仍必须跑一次完整 `npm run verify`。\n",
+    );
     return 1;
   }
   console.log("\nverify:affected ok —— 这不能代替合流前的完整 verify\n");
   return 0;
 }
 
-const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]).endsWith("affected.mjs");
+const invokedDirectly =
+  process.argv[1] && path.resolve(process.argv[1]).endsWith("affected.mjs");
 if (invokedDirectly) {
   const root = path.resolve(path.dirname(process.argv[1]), "..");
   const args = process.argv.slice(2);

@@ -2,22 +2,27 @@
  * Round-2 acceptance walk. Same HTTP the Web UI uses. Not a unit test.
  * Prints labeled evidence lines for the reports.
  */
-import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createWebHost } from "../apps/web/src/host.ts";
-import { createEventBus } from "../packages/event-bus/src/index.ts";
+import { open, seal } from "../packages/bridge/src/index.ts";
 import { createDaemon } from "../packages/daemon/src/index.ts";
-import { seal, open } from "../packages/bridge/src/index.ts";
+import { createEventBus } from "../packages/event-bus/src/index.ts";
 
 function log(label, value) {
-  console.log(`EVIDENCE ${label} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+  console.log(
+    `EVIDENCE ${label} ${typeof value === "string" ? value : JSON.stringify(value)}`,
+  );
 }
 
 async function readSseUntil(url, pred, ms = 8000) {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), ms);
-  const res = await fetch(url, { headers: { accept: "text/event-stream" }, signal: ac.signal });
+  const res = await fetch(url, {
+    headers: { accept: "text/event-stream" },
+    signal: ac.signal,
+  });
   const reader = res.body.getReader();
   const dec = new TextDecoder();
   let buf = "";
@@ -106,7 +111,10 @@ try {
   const listed = await fetch(
     `${host2.url}/api/sessions?workspaceId=${encodeURIComponent(ws.workspaces[0].id)}`,
   ).then((r) => r.json());
-  log("resume.sessionIds", listed.sessions.map((s) => ({ id: s.id, kind: s.kind })));
+  log(
+    "resume.sessionIds",
+    listed.sessions.map((s) => ({ id: s.id, kind: s.kind })),
+  );
   await host2.close();
 
   const keys = {
@@ -139,27 +147,45 @@ try {
     source: "user",
     payload: { text: "from-client-a" },
   });
-  log("daemon.inject.wireHasPlaintext", JSON.stringify(envelope).includes("from-client-a"));
+  log(
+    "daemon.inject.wireHasPlaintext",
+    JSON.stringify(envelope).includes("from-client-a"),
+  );
   await fetch(`${base}/inject`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(envelope),
   });
-  const polled = await fetch(`${base}/events?sessionId=${spawned.id}&fromSeq=0`).then((r) =>
-    r.json(),
-  );
+  const polled = await fetch(
+    `${base}/events?sessionId=${spawned.id}&fromSeq=0`,
+  ).then((r) => r.json());
   log("daemon.poll.envelopeCount", polled.envelopes.length);
-  log("daemon.poll.wireHasPlaintext", JSON.stringify(polled).includes("from-client-a"));
+  log(
+    "daemon.poll.wireHasPlaintext",
+    JSON.stringify(polled).includes("from-client-a"),
+  );
   const opened = polled.envelopes.map((e) => open(key, e));
-  log("daemon.poll.types", opened.map((e) => e.type));
+  log(
+    "daemon.poll.types",
+    opened.map((e) => e.type),
+  );
 } finally {
   await daemon.stop();
 }
 
-const pwaMain = readFileSync(new URL("../apps/pwa/src/main.ts", import.meta.url), "utf8");
+const pwaMain = readFileSync(
+  new URL("../apps/pwa/src/main.ts", import.meta.url),
+  "utf8",
+);
 log("pwa.usesInProcessPort", pwaMain.includes("createInProcessPort"));
 log("pwa.usesHttpRemotePort", pwaMain.includes("createHttpRemotePort"));
-const vite = readFileSync(new URL("../apps/web/vite.config.ts", import.meta.url), "utf8");
+const vite = readFileSync(
+  new URL("../apps/web/vite.config.ts", import.meta.url),
+  "utf8",
+);
 log("vite.passesPiFactory", vite.includes("createPiSessionFactory"));
-const hostSrc = readFileSync(new URL("../apps/web/src/host.ts", import.meta.url), "utf8");
+const hostSrc = readFileSync(
+  new URL("../apps/web/src/host.ts", import.meta.url),
+  "utf8",
+);
 log("host.defaultDemoFactory", hostSrc.includes("createDemoPiFactory"));

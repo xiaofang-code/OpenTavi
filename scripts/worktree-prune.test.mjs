@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -11,18 +11,27 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const prune = path.join(here, "worktree-prune.mjs");
 
 function git(cwd, args) {
-  const result = spawnSync("git", ["-c", "user.email=wt@test", "-c", "user.name=WT", ...args], {
-    cwd,
-    encoding: "utf8",
-  });
+  const result = spawnSync(
+    "git",
+    ["-c", "user.email=wt@test", "-c", "user.name=WT", ...args],
+    {
+      cwd,
+      encoding: "utf8",
+    },
+  );
   if (result.status !== 0) {
-    throw new Error(`git ${args.join(" ")}\n${result.stderr}\n${result.stdout}`);
+    throw new Error(
+      `git ${args.join(" ")}\n${result.stderr}\n${result.stdout}`,
+    );
   }
   return result.stdout.trim();
 }
 
 function runPrune(cwd, args = []) {
-  return spawnSync(process.execPath, [prune, ...args], { cwd, encoding: "utf8" });
+  return spawnSync(process.execPath, [prune, ...args], {
+    cwd,
+    encoding: "utf8",
+  });
 }
 
 /** Repo on main with one merged task branch checked out in a worktree. */
@@ -62,7 +71,10 @@ test("refuses to delete a worktree with uncommitted changes", async () => {
   const r = runPrune(home, ["task/9-demo"]);
   assert.notEqual(r.status, 0);
   assert.match(`${r.stdout}${r.stderr}`, /uncommitted changes/);
-  assert.ok(existsSync(path.join(wt, "scratch.txt")), "unsaved work must survive");
+  assert.ok(
+    existsSync(path.join(wt, "scratch.txt")),
+    "unsaved work must survive",
+  );
 });
 
 test("keeps a worktree whose branch has unmerged commits", async () => {
