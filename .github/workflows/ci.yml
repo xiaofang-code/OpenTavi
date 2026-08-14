@@ -28,9 +28,13 @@ jobs:
       # a failure names its stage in publicly readable metadata instead of
       # hiding behind "Process completed with exit code 1" (#78).
       # docs:check asserts this list stays identical to verify's chain.
-      - run: npm run typecheck
-      - run: npm run test
-      - run: npm run lint
-      - run: npm run arch:check
-      - run: npm run docs:check
-      - run: npm run smoke:web
+      # Stages go through ci-run.mjs, which republishes failure lines as
+      # `::error::` so they land in the annotations API. Actions logs need a
+      # token; annotations do not. Without it a red build says only
+      # "Process completed with exit code 1" to anyone without credentials (#79).
+      - run: node scripts/ci-run.mjs typecheck
+      - run: node scripts/ci-run.mjs test
+      - run: node scripts/ci-run.mjs lint
+      - run: node scripts/ci-run.mjs arch:check
+      - run: node scripts/ci-run.mjs docs:check
+      - run: node scripts/ci-run.mjs smoke:web

@@ -204,8 +204,12 @@ export function checkCiStagesMatchVerify(verifyScript, ciYaml) {
   const wanted = [...verifyScript.matchAll(/npm run ([a-z:]+)/g)].map(
     (m) => m[1],
   );
+  // Either spelling counts: the bare stage, or the ci-run.mjs wrapper that
+  // republishes failures as annotations (#79).
   const got = [
-    ...ciYaml.matchAll(/^\s*-\s*run:\s*npm run ([a-z:]+)\s*$/gm),
+    ...ciYaml.matchAll(
+      /^\s*-\s*run:\s*(?:npm run|node scripts\/ci-run\.mjs) ([a-z:]+)\s*$/gm,
+    ),
   ].map((m) => m[1]);
   if (wanted.join(" ") === got.join(" ")) return [];
   return [
