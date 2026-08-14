@@ -521,3 +521,13 @@
 {"timestamp":"2026-08-14T09:50:12.8015224+08:00","action":"move","task_id":65,"detail":"in-progress -\u003e done"}
 {"timestamp":"2026-08-14T09:50:13.0154435+08:00","action":"edit","task_id":65,"detail":"D5 arch:check 把 ADR-002 的依赖方向变成机器判定"}
 {"timestamp":"2026-08-14T09:50:13.0321302+08:00","action":"release","task_id":65,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T10:27:52.146747+08:00","action":"create","task_id":68,"detail":"E1 修 dev:web 启动失败：workspace 包解析策略不统一"}
+{"timestamp":"2026-08-14T10:27:52.3211263+08:00","action":"create","task_id":69,"detail":"E2 把能否启动变成机器判定：冒烟检查并入 verify"}
+{"timestamp":"2026-08-14T10:28:31.1611181+08:00","action":"create","task_id":70,"detail":"E3 独立进程入口：bin 启动 createWebHost 并 serve 前端产物"}
+{"timestamp":"2026-08-14T10:28:31.3606815+08:00","action":"create","task_id":71,"detail":"E4 ADR-005 桌面客户端决策：Electron 推翻 ADR-001 UI 条款"}
+{"timestamp":"2026-08-14T10:28:53.0690864+08:00","action":"create","task_id":72,"detail":"E5 Electron 桌面客户端实现 apps/desktop"}
+{"timestamp":"2026-08-14T10:29:01.9102472+08:00","action":"edit","task_id":69,"detail":"E2 把能否启动变成机器判定：冒烟检查并入 verify"}
+{"timestamp":"2026-08-14T10:29:02.0770307+08:00","action":"edit","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-14T10:29:02.0916511+08:00","action":"block","task_id":49,"detail":"先做 E 系列：应用当前启动即崩（#68），dogfooding 五天会全是「回去用别的工具」。等 #68/#69/#70 落地、能真实启动后重开。"}
+{"timestamp":"2026-08-14T10:32:02.6497468+08:00","action":"claim","task_id":68,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-14T10:32:02.6731985+08:00","action":"move","task_id":68,"detail":"backlog -\u003e in-progress"}

@@ -4,13 +4,15 @@ title: B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天
 status: backlog
 priority: high
 created: 2026-08-13T17:19:15.5611493+08:00
-updated: 2026-08-14T09:05:19.4509331+08:00
+updated: 2026-08-14T10:29:02.0743191+08:00
 started: 2026-08-13T17:36:30.6179589+08:00
 tags:
     - dogfood
     - acceptance
 depends_on:
     - 48
+blocked: true
+block_reason: '先做 E 系列：应用当前启动即崩（#68），dogfooding 五天会全是「回去用别的工具」。等 #68/#69/#70 落地、能真实启动后重开。'
 class: standard
 ---
 
