@@ -1,10 +1,12 @@
 ---
 id: 72
 title: E5 Electron 桌面客户端实现 apps/desktop
-status: backlog
+status: done
 priority: high
 created: 2026-08-14T10:28:53.0432254+08:00
-updated: 2026-08-14T10:28:53.0432254+08:00
+updated: 2026-08-14T15:43:32.56859+08:00
+started: 2026-08-14T11:03:31.6202216+08:00
+completed: 2026-08-14T15:43:32.3656624+08:00
 tags:
     - desktop
     - packaging
@@ -58,3 +60,9 @@ class: standard
 - 建会话、发消息、工具调用触发权限请求、批准后执行 —— 全流程在桌面端跑通
 - npm run verify 仍全绿（含 E2 的启动冒烟、arch:check、docs:check）
 - Web 壳未被破坏
+
+[[2026-08-14]] Fri 11:03
+Claimed by grok-dev-1. Worktree: ../.opentavi-wt/72-electron-desktop. #68/#69/#70 merged this window. Next: read ADR-005 then scaffold apps/desktop around createWebHost.
+
+[[2026-08-14]] Fri 15:43
+apps/desktop: Electron main spawns PATH node + opentavi host (port 0). Sandbox/contextIsolation, no preload IPC. File>Bind folder POSTs /api/workspaces/:id/relink. No tray. Pack uses #73 extraResources/host. Installer built locally (~92MB unsigned NSIS). See apps/desktop/README.md.

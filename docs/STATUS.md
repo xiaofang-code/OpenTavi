@@ -5,7 +5,7 @@
 > **谁维护**：每次 `npm run merge-verified` 成功后，合流者更新「阶段 / 健康度 / 下一步」三段。下方 board 块由 `kanban-md context --write-to docs/STATUS.md` 自动重写，**不要手改**。
 
 - 最后更新：2026-08-14
-- 更新者：grok-dev-2（#75 F3 release CI）
+- 更新者：grok-dev-1（#72）
 
 ---
 
@@ -22,7 +22,7 @@
 | 4 定义完成 | #40 ADR-003 | done |
 | **C 缺口** | #54 hooks · #55 提交纪律 · #56 修 main · #57 精华对照 · #58 Pi Extension · #59 Memory · #60 密钥落盘 · #61 ACP 投影 | done |
 | **D 工作流** | #62 知识库/STATUS/worktree 回收 · #63 scripts lint · #64 docs:check · #65 arch:check · #66 关卡提速 · #67 CI 就绪 | done |
-| **E 启动 / 桌面** | #68 Vite 走 tsx · #69 smoke:web · #70 bin · #71 ADR-005 | #72 Electron 壳；**F1** 打包清单、**F2** ADR 修订、**F3** tag 触发三 job Release 已落地。**F4** 等 Apple 账号 |
+| **E 启动 / 桌面** | #68 Vite · #69 smoke · #70 bin · #71 ADR-005 · #72 Electron 壳 | **F1–F3** 已落地。**F4** 等 Apple 账号 |
 
 批次划分与依赖图见 [`architecture.md` §5](./architecture.md)。C 系列是 dogfooding 的产物，不在原图里。
 
@@ -32,7 +32,8 @@
 
 | 项 | 状态 | 备注 |
 |---|---|---|
-| `npm run verify` on main | **绿** | 2026-08-14 实测于 `93899e8`，178 tests / 177 pass / 0 fail + `smoke:web` |
+| `npm run verify` on main | **绿** | 2026-08-14 实测于 `22302b6`（#72 合流），193 pass + `smoke:web` |
+| `npm run desktop` | **绿** | #72：Electron 主进程 spawn 系统 `node` 跑 #70 host；渲染进程只加载 127.0.0.1。`npm run desktop:pack` 产出未签名 NSIS（约 92MB） |
 | `npm start` | **绿** | #70：`opentavi` bin → createWebHost :8787 + `apps/web/ui`。实测 GET / 与 /api/workspaces 200 |
 | `npm run dev:web` | **绿** | #68：Vite 经 `apps/web/scripts/vite.mjs`（`node --import tsx`）加载。实测 `GET /` 与 `GET /api/workspaces` 200 |
 | 启动机器判定 | **绿** | #69：`verify` 末尾 `smoke:web`（createWebHost port 0 + tsx resolve event-bus） |
@@ -52,10 +53,9 @@
 
 ## 下一步
 
-1. **#72 E5** —— Electron 壳，加载 #70 同一个 host（F3 流水线要等这份 `apps/desktop` 主进程合入才能打出真包）
-2. **#76 F4** —— mac 签名 + 公证，等 Apple 开发者账号
-3. **#49 dogfooding** —— 只剩真实日历天数；不要标 done
-4. 用户打 `v*` tag 并 push 后，F3 才会在 Actions 上实证三 job + Releases 产物
+1. **#76 F4** —— mac 签名 + 公证，等 Apple 开发者账号（不要自己开账号）
+2. **#49 dogfooding** —— 只剩真实日历天数；不要标 done
+3. 用户打 `v*` tag 并 push 后，F3 才会在 Actions 上实证三 job + Releases 产物
 
 ### 规模化评审（2026-08-14）的结论
 
@@ -89,7 +89,12 @@
 <!-- BEGIN kanban-md context -->
 ## Board: OpenTavi
 
-**71 tasks** | 0 active | 1 blocked | 0 overdue
+**76 tasks** | 2 active | 1 blocked | 0 overdue
+
+### In Progress
+
+- **#77** E: CI 首次执行即红：fixture 依赖开发机的 git 身份 (critical)
+- **#76** F4 macOS 签名与公证：等 Apple 开发者账号 (high)
 
 ### Blocked
 
