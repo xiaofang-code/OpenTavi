@@ -1,17 +1,16 @@
 ---
 id: 77
 title: 'E: CI 首次执行即红：fixture 依赖开发机的 git 身份'
-status: in-progress
+status: done
 priority: critical
 created: 2026-08-14T15:24:57.4145939+08:00
-updated: 2026-08-14T15:25:04.4694573+08:00
+updated: 2026-08-14T16:18:22.8747154+08:00
 started: 2026-08-14T15:25:04.4943031+08:00
+completed: 2026-08-14T16:18:22.2884327+08:00
 tags:
     - ci
     - gate
     - bug
-claimed_by: claude-dev-1
-claimed_at: 2026-08-14T15:25:04.4694573+08:00
 class: standard
 ---
 

@@ -28,16 +28,17 @@
 
 ## 健康度
 
-一条命令判定：`npm run verify`（= `typecheck && test && lint && arch:check && docs:check`）。worktree 内开发循环用 `npm run verify:affected`（约省一半），**合流仍走完整 verify**。
+一条命令判定：`npm run verify`（= `typecheck && test && lint && arch:check && docs:check && smoke:web`）。worktree 内开发循环用 `npm run verify:affected`（约省一半），**合流仍走完整 verify**。
 
 | 项 | 状态 | 备注 |
 |---|---|---|
-| `npm run verify` on main | **绿** | 2026-08-14 实测于 `22302b6`（#72 合流），193 pass + `smoke:web` |
+| `npm run verify` on main | **绿** | 2026-08-14 实测于 `1f5f4c2`，217 tests / 216 pass / 0 fail |
+| **托管 CI** | **绿** | 2026-08-14 **首次全绿**于 `1f5f4c2`。六阶段独立 step；失败原文经 `scripts/ci-run.mjs` 写进 annotation（日志端点对匿名 403，annotations 公开可读） |
 | `npm run desktop` | **绿** | #72：Electron 主进程 spawn 系统 `node` 跑 #70 host；渲染进程只加载 127.0.0.1。`npm run desktop:pack` 产出未签名 NSIS（约 92MB） |
 | `npm start` | **绿** | #70：`opentavi` bin → createWebHost :8787 + `apps/web/ui`。实测 GET / 与 /api/workspaces 200 |
 | `npm run dev:web` | **绿** | #68：Vite 经 `apps/web/scripts/vite.mjs`（`node --import tsx`）加载。实测 `GET /` 与 `GET /api/workspaces` 200 |
 | 启动机器判定 | **绿** | #69：`verify` 末尾 `smoke:web`（createWebHost port 0 + tsx resolve event-bus） |
-| git remote | **有** | `origin` = `github.com/xiaofang-code/OpenTavi.git`。ADR-005 已按此修订（#74）。本地仍可能超前 origin；agent 不擅自 push |
+| git remote | **有** | `origin` = `github.com/xiaofang-code/OpenTavi.git`（**公开仓库**）。ADR-005 已按此修订（#74）。`pre-push` 钩子会先跑完整 verify，推不出红的 main |
 | 合流关卡 | 本地 `npm run merge-verified` | #54 装了 `.githooks/pre-commit`；#62 修好了并发下永远过不了的干净判定 |
 | worktree 回收 | 自动（#62） | 合流即回收；手工 `npm run wt:prune` |
 | 架构依赖方向 | 机器守着（#65） | `npm run arch:check`：ADR-002/004 声明的边逐条抄进 `scripts/arch-model.mjs`；反向边只允许 import type 且须登记；新包不登记会红 |
@@ -80,6 +81,7 @@
 - **release 流水线已写、尚未打 tag 实证** —— `.github/workflows/release.yml` 对标 Proma 三 job；要等 #72 合入且用户 `git push origin v*`。agent 不擅自 push。
 - **别在 board home 留未收尾的 git 操作** —— #62 期间我在 board home 手工跑了 `git merge --no-commit` 去查问题、没及时 abort，另一个 agent 的 `chore(board)` 提交把整个暂存的 merge 卷了进去，**绕过了 verify 关卡**（事后查证 main 恰好是绿的）。board home 是共享工作区，任何时刻的 index 都可能被别人提交。要查东西请在 worktree 里查。
 - **别把易挂的测试放进合流关卡** —— 合流关卡会跑全套测试，关卡里的 flaky 测试等于随机封锁所有 agent。判定逻辑抽成纯函数单测（见 `scripts/merge-gate.mjs`、`scripts/docs-check.mjs`），集成测试只断言 git 结果，不断言 stdout。同理，关卡里不放**时间触发**的判定——那会让仓库在无人改动的情况下某天自己变红（所以 docs:check 的过期检查只 warn，且比的是最后提交日期而非墙上时钟）。
+- **本地绿 ≠ CI 绿** —— remote 接上后 CI 首次执行连红三次，本地怎么跑都是绿的。三层原因叠在一起：fixture 依赖开发机的 git 身份（runner 没有）、`hostNodePath` 用宿主平台的路径分隔符（`platform` 参数形同虚设）、以及**看不见失败原因**（Actions 日志对匿名 403）。教训：跨平台函数的每一处路径决策都必须跟随它被告知的平台；以及排障能力本身要先建好——#78 拆阶段、#79 写 annotation 之后才第一次看见真正的报错。
 - **写进文档的规则没人守就会烂** —— #62 立完知识库规矩，几小时内索引就丢了一整份 ADR、ADR-002 与修订它的 ADR-004 之间反向链缺失、README 包表落后四个包。能判的必须变成命令（#64 的 `docs:check`），判不了的（推理搬没搬、ADR 该不该开）才靠人。
 
 ---
@@ -89,12 +91,7 @@
 <!-- BEGIN kanban-md context -->
 ## Board: OpenTavi
 
-**77 tasks** | 3 active | 2 blocked | 0 overdue
-
-### In Progress
-
-- **#77** E: CI 首次执行即红：fixture 依赖开发机的 git 身份 (critical)
-- **#78** E: CI 拆分阶段步骤，让失败可定位（日志需认证） (critical)
+**79 tasks** | 1 active | 2 blocked | 0 overdue
 
 ### Blocked
 

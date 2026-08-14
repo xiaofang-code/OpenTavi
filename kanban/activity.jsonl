@@ -612,3 +612,24 @@
 {"timestamp":"2026-08-14T15:50:41.7769968+08:00","action":"handoff","task_id":76,"detail":"F4 macOS 签名与公证：等 Apple 开发者账号"}
 {"timestamp":"2026-08-14T15:50:41.7960411+08:00","action":"block","task_id":76,"detail":"Waiting on user: Apple developer account + 5 GitHub secrets (MAC_CERTS, MAC_CERTS_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID), then tag a release and verify on a clean Mac (spctl -a -vvv)."}
 {"timestamp":"2026-08-14T15:50:41.8114433+08:00","action":"release","task_id":76,"detail":"F4 macOS 签名与公证：等 Apple 开发者账号"}
+{"timestamp":"2026-08-14T16:00:45.808111+08:00","action":"create","task_id":79,"detail":"E: CI 失败原文写进 annotation，摆脱日志权限依赖"}
+{"timestamp":"2026-08-14T16:00:46.1929615+08:00","action":"edit","task_id":79,"detail":"E: CI 失败原文写进 annotation，摆脱日志权限依赖"}
+{"timestamp":"2026-08-14T16:00:46.20798+08:00","action":"claim","task_id":79,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T16:00:46.4464975+08:00","action":"move","task_id":79,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T16:10:08.5953107+08:00","action":"create","task_id":80,"detail":"E: hostNodePath 用宿主平台分隔符，Linux 上必挂（CI 红的根因）"}
+{"timestamp":"2026-08-14T16:10:08.9965123+08:00","action":"edit","task_id":80,"detail":"E: hostNodePath 用宿主平台分隔符，Linux 上必挂（CI 红的根因）"}
+{"timestamp":"2026-08-14T16:10:09.0125767+08:00","action":"claim","task_id":80,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T16:10:09.2376491+08:00","action":"move","task_id":80,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T16:18:22.2914229+08:00","action":"move","task_id":77,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T16:18:22.8763533+08:00","action":"edit","task_id":77,"detail":"E: CI 首次执行即红：fixture 依赖开发机的 git 身份"}
+{"timestamp":"2026-08-14T16:18:22.8948156+08:00","action":"release","task_id":77,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T16:18:23.1480763+08:00","action":"move","task_id":78,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T16:18:23.3619001+08:00","action":"edit","task_id":78,"detail":"E: CI 拆分阶段步骤，让失败可定位（日志需认证）"}
+{"timestamp":"2026-08-14T16:18:23.3775706+08:00","action":"release","task_id":78,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T16:18:23.6028257+08:00","action":"move","task_id":79,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T16:18:24.3633874+08:00","action":"edit","task_id":79,"detail":"E: CI 失败原文写进 annotation，摆脱日志权限依赖"}
+{"timestamp":"2026-08-14T16:18:24.383208+08:00","action":"release","task_id":79,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T16:18:24.6138136+08:00","action":"move","task_id":80,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T16:18:24.8041348+08:00","action":"edit","task_id":80,"detail":"E: hostNodePath 用宿主平台分隔符，Linux 上必挂（CI 红的根因）"}
+{"timestamp":"2026-08-14T16:18:24.8209381+08:00","action":"release","task_id":80,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T16:18:25.2212628+08:00","action":"edit","task_id":80,"detail":"E: hostNodePath 用宿主平台分隔符，Linux 上必挂（CI 红的根因）"}
