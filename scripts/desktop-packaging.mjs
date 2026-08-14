@@ -15,6 +15,19 @@ export const ASAR_UNPACK = [
   "node_modules/@img/**",
 ];
 
+/**
+ * extraResources dest dirs that must be codesigned (F4).
+ * Pi natives live in host/, not in the Electron asar (ADR-005 / F1).
+ */
+export function macSignBinaries(unpack = ASAR_UNPACK) {
+  const dirs = new Set();
+  for (const g of unpack) {
+    const n = g.replace(/\/\*\*.*$/, "").replace(/\/\*$/, "");
+    dirs.add(`host/${n.split("/").slice(0, 2).join("/")}`);
+  }
+  return [...dirs].sort();
+}
+
 /** Must not ride along in the Electron asar. */
 export const FILES_EXCLUDE = [
   "node_modules/@opentavi/**",
@@ -48,6 +61,9 @@ export function shouldStayUnpacked(rel, opts = {}) {
 export function builderYaml() {
   const unpack = ASAR_UNPACK.map((g) => `  - ${g}`).join("\n");
   const exclude = FILES_EXCLUDE.map((g) => `  - "!${g}"`).join("\n");
+  const binaries = macSignBinaries()
+    .map((p) => `    - ${p}`)
+    .join("\n");
   return `# OpenTavi desktop package.
 # File-list ideas adapted from Proma apps/electron/electron-builder.yml (AGPL-3.0).
 # Pi does NOT run in this asar. Electron main spawns the #70 host child;
@@ -90,12 +106,16 @@ nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
 
-# Unsigned until F4 (Apple account). identity: null stops builder hunting for a cert.
+# Signing: CI passes --config.mac.identity=null when MAC_CERTS is empty (F3).
+# Fill the five Apple secrets and the same workflow signs + notarizes (F4).
 mac:
   category: public.app-category.developer-tools
   hardenedRuntime: true
   gatekeeperAssess: false
-  identity: null
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+  binaries:
+${binaries}
   target:
     - dmg
     - zip

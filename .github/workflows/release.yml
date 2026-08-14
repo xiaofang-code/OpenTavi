@@ -1,9 +1,9 @@
 # Tag-triggered desktop release. Separate from ci.yml (push/PR verify).
 # Matrix matches Proma: each runner builds only its host arch (no cross-compile).
-# First period: Windows unsigned; mac unsigned (identity: null) until F4 secrets exist.
+# Windows: always unsigned (ADR-005). mac: unsigned until the five Apple secrets
+# are filled; then the same jobs sign + notarize (F4). No workflow rewrite.
 #
 # Trigger: git tag v0.1.0 && git push origin v0.1.0
-# Needs: apps/desktop package.json + main from #72.
 
 name: Release
 
@@ -14,10 +14,6 @@ on:
 
 permissions:
   contents: write
-
-env:
-  # Do not auto-discover signing identities until F4 fills secrets.
-  CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
 jobs:
   build-mac-arm64:
@@ -34,22 +30,14 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Package and publish (mac arm64)
-        working-directory: apps/desktop
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -e
-          for i in 1 2 3; do
-            if npx electron-builder --mac --arm64 --publish always; then
-              exit 0
-            fi
-            if [ "$i" -lt 3 ]; then
-              echo "Attempt $i failed, retrying in 10s..."
-              sleep 10
-            fi
-          done
-          echo "macOS ARM64 packaging failed after 3 attempts"
-          exit 1
+          MAC_CERTS: ${{ secrets.MAC_CERTS }}
+          MAC_CERTS_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash scripts/release-mac.sh arm64
 
   build-mac-x64:
     name: build (macos-15-intel, mac, x64)
@@ -65,22 +53,14 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Package and publish (mac x64)
-        working-directory: apps/desktop
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -e
-          for i in 1 2 3; do
-            if npx electron-builder --mac --x64 --publish always; then
-              exit 0
-            fi
-            if [ "$i" -lt 3 ]; then
-              echo "Attempt $i failed, retrying in 15s..."
-              sleep 15
-            fi
-          done
-          echo "macOS x64 packaging failed after 3 attempts"
-          exit 1
+          MAC_CERTS: ${{ secrets.MAC_CERTS }}
+          MAC_CERTS_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash scripts/release-mac.sh x64
 
   build-windows-x64:
     name: build (windows-latest, win, x64)

@@ -54,12 +54,20 @@ nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
 
-# Unsigned until F4 (Apple account). identity: null stops builder hunting for a cert.
+# Signing: CI passes --config.mac.identity=null when MAC_CERTS is empty (F3).
+# Fill the five Apple secrets and the same workflow signs + notarizes (F4).
 mac:
   category: public.app-category.developer-tools
   hardenedRuntime: true
   gatekeeperAssess: false
-  identity: null
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+  binaries:
+    - host/node_modules/@earendil-works
+    - host/node_modules/@img
+    - host/node_modules/@napi-rs
+    - host/node_modules/@silvia-odwyer
+    - host/node_modules/sharp
   target:
     - dmg
     - zip
