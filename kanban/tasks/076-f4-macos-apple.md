@@ -1,16 +1,19 @@
 ---
 id: 76
 title: F4 macOS 签名与公证：等 Apple 开发者账号
-status: backlog
+status: review
 priority: high
 created: 2026-08-14T11:50:49.084942+08:00
-updated: 2026-08-14T11:50:49.415648+08:00
+updated: 2026-08-14T15:50:41.7352252+08:00
+started: 2026-08-14T15:41:22.2545376+08:00
 tags:
     - desktop
     - packaging
     - signing
 depends_on:
     - 75
+blocked: true
+block_reason: 'Waiting on user: Apple developer account + 5 GitHub secrets (MAC_CERTS, MAC_CERTS_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID), then tag a release and verify on a clean Mac (spctl -a -vvv).'
 class: standard
 ---
 
@@ -62,3 +65,13 @@ macOS arm64 与 x64 两个包都通过公证（`spctl -a -vvv` 检查通过）�
 ## 不做
 
 Windows 代码签名。见 F2 的依据：Proma 的 Windows 包完全不签名，SmartScreen 警告可绕过，EV 证书年费不值得为省两次点击而付。用户未来若有真实用户抱怨再开卡。
+
+[[2026-08-14]] Fri 15:45
+Preparing entitlements (no mic/calendar), binaries from F1 asarUnpack, release-mac.sh that signs only when MAC_CERTS is set. Cannot notarize until Apple account + repo secrets. Worktree: ../.opentavi-wt/76-macos-signing
+
+[[2026-08-14]] Fri 15:50
+## Handoff
+- Current state: signing skeleton merged as c36a249. entitlements.mac.plist (no mic/calendar), binaries from F1 asarUnpack, scripts/release-mac.sh signs only when MAC_CERTS is set.
+- Branch: merged to main (task/76-macos-signing deleted).
+- Open questions: none — fill the five repo secrets when the Apple account arrives.
+- Next step: user fills secrets, push a v* tag, confirm notarized dmg opens on a Mac with no developer cert. Then move this card to done.
