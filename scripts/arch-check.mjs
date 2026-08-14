@@ -138,7 +138,7 @@ export function checkModelCoverage(workspaces, allowed = ALLOWED) {
  * consider it a workspace and neither should this. The guard still bites the
  * moment that package.json appears, which is when there is a contract to state.
  */
-function isWorkspace(dir) {
+export function isWorkspace(dir) {
   return (
     statSync(dir).isDirectory() && existsSync(path.join(dir, "package.json"))
   );

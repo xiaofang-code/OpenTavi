@@ -6,6 +6,7 @@ import {
   checkFile,
   checkModelCoverage,
   isCompositionRoot,
+  isWorkspace,
   parseImports,
 } from "./arch-check.mjs";
 import { ALLOWED, TYPE_ONLY_EXCEPTIONS } from "./arch-model.mjs";
@@ -244,40 +245,22 @@ test("a workspace missing from the model is reported, so new packages cannot sli
 });
 
 test("only real workspaces count — a bare directory is not one", async () => {
-  // #71 parked apps/desktop/electron-builder.yml ahead of the package #72 will
-  // build. The first cut counted that directory as a workspace and turned main
-  // red for every agent. npm decides what a workspace is: package.json.
+  // #71 parked a yml in apps/desktop before #72 added package.json. A directory
+  // with only a config file is not an npm workspace. The CLI scans the repo
+  // root, so this asserts the predicate directly.
   const { mkdtemp, mkdir, writeFile } = await import("node:fs/promises");
   const { tmpdir } = await import("node:os");
-  const { spawnSync } = await import("node:child_process");
-  const { fileURLToPath } = await import("node:url");
-  const archCheck = path.join(
-    path.dirname(fileURLToPath(import.meta.url)),
-    "arch-check.mjs",
-  );
 
   const root = await mkdtemp(path.join(tmpdir(), "ot-arch-"));
-  await mkdir(path.join(root, "apps", "desktop"), { recursive: true });
-  await writeFile(
-    path.join(root, "apps/desktop/electron-builder.yml"),
-    "appId: x\n",
-  );
-  await mkdir(path.join(root, "apps", "web", "src"), { recursive: true });
-  await writeFile(
-    path.join(root, "apps/web/package.json"),
-    '{"name":"@opentavi/web"}\n',
-  );
+  const bare = path.join(root, "apps", "desktop");
+  await mkdir(bare, { recursive: true });
+  await writeFile(path.join(bare, "electron-builder.yml"), "appId: x\n");
+  const real = path.join(root, "apps", "web");
+  await mkdir(real, { recursive: true });
+  await writeFile(path.join(real, "package.json"), '{"name":"@opentavi/web"}\n');
 
-  const out = spawnSync(process.execPath, [archCheck, "--graph"], {
-    cwd: root,
-    encoding: "utf8",
-  });
-  assert.doesNotMatch(
-    out.stdout,
-    /desktop/,
-    "a config file alone is not a workspace",
-  );
-  assert.match(out.stdout, /web/, "a directory with package.json is");
+  assert.equal(isWorkspace(bare), false, "a config file alone is not a workspace");
+  assert.equal(isWorkspace(real), true, "a directory with package.json is");
 });
 
 // ------------------------------------------------------- the real model holds
