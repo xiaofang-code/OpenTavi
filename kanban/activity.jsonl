@@ -581,3 +581,7 @@
 {"timestamp":"2026-08-14T15:23:23.7858727+08:00","action":"edit","task_id":73,"detail":"F1 Electron 打包：Pi native 模块 asarUnpack 与文件裁剪"}
 {"timestamp":"2026-08-14T15:23:23.8063672+08:00","action":"release","task_id":73,"detail":"grok-dev-3"}
 {"timestamp":"2026-08-14T15:23:24.0442623+08:00","action":"move","task_id":73,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T15:23:39.5094725+08:00","action":"edit","task_id":74,"detail":"F2 修订 ADR-005：remote 已建 mac 账号申请中 Windows 不签名有实证"}
+{"timestamp":"2026-08-14T15:23:39.7001462+08:00","action":"edit","task_id":74,"detail":"F2 修订 ADR-005：remote 已建 mac 账号申请中 Windows 不签名有实证"}
+{"timestamp":"2026-08-14T15:23:39.7146883+08:00","action":"release","task_id":74,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-14T15:23:40.1938893+08:00","action":"move","task_id":74,"detail":"in-progress -\u003e done"}
