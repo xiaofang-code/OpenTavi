@@ -191,6 +191,30 @@ export function checkCiFetchDepth(ciYaml, statusCitesShas) {
   ];
 }
 
+/**
+ * CI runs verify's stages as separate steps so a failure names itself in the
+ * publicly readable jobs API. That buys diagnosability at the cost of a second
+ * copy of "what verify consists of", which will drift. This is the guard.
+ *
+ * @param verifyScript the `verify` entry from package.json
+ * @param ciYaml the workflow, or null when there is none
+ */
+export function checkCiStagesMatchVerify(verifyScript, ciYaml) {
+  if (ciYaml === null) return [];
+  const wanted = [...verifyScript.matchAll(/npm run ([a-z:]+)/g)].map(
+    (m) => m[1],
+  );
+  const got = [
+    ...ciYaml.matchAll(/^\s*-\s*run:\s*npm run ([a-z:]+)\s*$/gm),
+  ].map((m) => m[1]);
+  if (wanted.join(" ") === got.join(" ")) return [];
+  return [
+    "`.github/workflows/ci.yml` 的阶段与 package.json 的 `verify` 不一致 ——" +
+      ` verify=[${wanted.join(", ")}]，ci=[${got.join(", ") || "空"}]。` +
+      "CI 少跑一段就等于那段没有关卡",
+  ];
+}
+
 /** Whole days from `from` to `to`, both "YYYY-MM-DD". Negative clamps to 0. */
 export function daysBetween(from, to) {
   const ms = Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`);
@@ -259,6 +283,10 @@ function run(root, { strict }) {
     ...checkCiFetchDepth(
       existsSync(ciPath) ? readFileSync(ciPath, "utf8") : null,
       /实测于\s*`[0-9a-f]{7,40}`/.test(read("docs/STATUS.md")),
+    ),
+    ...checkCiStagesMatchVerify(
+      JSON.parse(read("package.json")).scripts.verify,
+      existsSync(ciPath) ? readFileSync(ciPath, "utf8") : null,
     ),
     ...status.problems,
   ];

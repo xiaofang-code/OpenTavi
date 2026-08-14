@@ -22,4 +22,15 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npm run verify
+
+      # verify's stages run as separate steps, not one `npm run verify`.
+      # Actions logs need auth to read; the jobs API does not. Split like this,
+      # a failure names its stage in publicly readable metadata instead of
+      # hiding behind "Process completed with exit code 1" (#78).
+      # docs:check asserts this list stays identical to verify's chain.
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run lint
+      - run: npm run arch:check
+      - run: npm run docs:check
+      - run: npm run smoke:web
