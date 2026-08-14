@@ -5,7 +5,7 @@
 > **谁维护**：每次 `npm run merge-verified` 成功后，合流者更新「阶段 / 健康度 / 下一步」三段。下方 board 块由 `kanban-md context --write-to docs/STATUS.md` 自动重写，**不要手改**。
 
 - 最后更新：2026-08-14
-- 更新者：claude-dev-1（#64）
+- 更新者：claude-dev-1（#67）
 
 ---
 
@@ -21,24 +21,26 @@
 | 3 验收 | #38 阶段2 / #39 阶段3 | done |
 | 4 定义完成 | #40 ADR-003 | done |
 | **C 缺口** | #54 hooks · #55 提交纪律 · #56 修 main · #57 精华对照 · #58 Pi Extension · #59 Memory · #60 密钥落盘 · #61 ACP 投影 | done |
-| **D 工作流** | #62 知识库 + STATUS + worktree 回收 + 合流关卡并发修复 · #64 docs:check | done（#63 未做） |
+| **D 工作流** | #62 知识库/STATUS/worktree 回收/关卡并发 · #64 docs:check · #65 arch:check · #66 关卡提速 · #67 CI 就绪 | done（#63 未做） |
 
 批次划分与依赖图见 [`architecture.md` §5](./architecture.md)。C 系列是 dogfooding 的产物，不在原图里。
 
 ## 健康度
 
-一条命令判定：`npm run verify`（= `typecheck && test && lint && docs:check`）。
+一条命令判定：`npm run verify`（= `typecheck && test && lint && arch:check && docs:check`）。worktree 内开发循环用 `npm run verify:affected`（约省一半），**合流仍走完整 verify**。
 
 | 项 | 状态 | 备注 |
 |---|---|---|
-| `npm run verify` on main | **绿** | 2026-08-14 实测于 `d1248c1`，125 tests / 124 pass / 0 fail，lint 干净，docs:check ok |
+| `npm run verify` on main | **绿** | 2026-08-14 实测于 `8972c15`，163 tests / 162 pass / 0 fail，全部检查 ok，约 21 秒 |
 | git remote | **无** | `.github/workflows/ci.yml` 从未在托管端执行过 |
 | 合流关卡 | 本地 `npm run merge-verified` | #54 装了 `.githooks/pre-commit`；#62 修好了并发下永远过不了的干净判定 |
 | worktree 回收 | 自动（#62） | 合流即回收；手工 `npm run wt:prune` |
+| 架构依赖方向 | 机器守着（#65） | `npm run arch:check`：ADR-002/004 声明的边逐条抄进 `scripts/arch-model.mjs`；反向边只允许 import type 且须登记；新包不登记会红 |
 | 知识库一致性 | 机器守着（#64） | `npm run docs:check` 已并入 verify：索引登记 / 包表双向 / ADR 反向链 / 断链 / STATUS 自身 |
 | Pi 真实接入 | 已接（#41） | `PI_TO_BUS` 事件名映射曾是最大风险点 |
 | pi-ai 密钥 | 已落盘（#60） | |
 | **`scripts/**` 从未被 lint** | **红** | biome `includes` 只有 `apps/**/*.ts` 与 `packages/**/*.ts`。探测有 13 error + 1 warning。见 #63 |
+| **无 git remote** | **红** | ci.yml 已就绪（#67 修了浅克隆陷阱）但从未执行过。无 CI、无 review、无备份——待用户指定 remote 去处 |
 
 ## 阻塞
 
@@ -46,9 +48,22 @@
 
 ## 下一步
 
-1. **重开 #49 dogfooding** —— C 系列已全绿，五天计数的前置条件（main 绿 + 密钥落盘）都满足了
-2. #63 把 `scripts/**` 纳入 lint —— 这是健康度表里唯一还红着的一条
-3. 之后回到 ADR-003 的 D1–D12 用户路径
+1. **建 git remote** —— 健康度表里最重的一条红。ci.yml 已就绪，接上就有 CI / review / 备份。需要用户指定去处，agent 不擅自对外推送
+2. **重开 #49 dogfooding** —— 前置条件（main 绿 + 密钥落盘）都满足了
+3. #63 把 `scripts/**` 纳入 lint
+4. 之后回到 ADR-003 的 D1–D12 用户路径
+
+### 规模化评审（2026-08-14）的结论
+
+按「能不能支撑大项目」评了一轮。**当前形态（一人 + 几个 agent + 一台机器 + 中等规模）是站得住的**，D5–D7 补掉了两个真缺口。还差的三样：
+
+| 缺口 | 状态 |
+|---|---|
+| 架构约束零执行 | **已补**（#65 arch:check）。实证过：补之前内核 import 控制面 typecheck+lint 全绿 |
+| 关卡串行且成本花错地方 | **部分补**（#66）。开发循环省一半；关卡本身仍是全量，吞吐上限 = 1/verify，这是刻意的 |
+| 无远端 = 无 CI / 无 review / 无备份 | **未补**，待用户决定。关卡只判「绿」不判「对」，#41 的教训是绿≠对 |
+
+产品侧另有一条：ADR-003 的 D1–D12 用户路径**没有任何自动化验证**，只有两个不用 fake 的集成测试（`pi.integration.test.ts`、`host.test.ts`）与一个手工 acceptance 脚本。这是 #49 的事。
 
 未开卡但记着的债（#62 审计出来的，都不阻塞）：三张卡文件名丢了 slug（`001-.md` `028-3.md` `055-c3.md`）；五张 done 卡的设计推理没搬进 docs（`031` `041` `046` `054` `059`）；根目录 18K 的 `agent-workbench-foundation-guide.md` 无人认领且部分已过时；`architecture-notes.md` 缺「已被取代」抬头。
 
@@ -70,9 +85,5 @@
 <!-- BEGIN kanban-md context -->
 ## Board: OpenTavi
 
-**63 tasks** | 0 active | 1 blocked | 0 overdue
-
-### Blocked
-
-- **#49** B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天 (high) — 只剩一条真阻塞：五天 dogfooding 需要真实日历天数 1-5，压不动。原来的两条（main typecheck 红、pi-ai 密钥未落盘）已分别由 #56 与 #60 解决，main 现在绿（d1248c1，125 tests / 124 pass，lint 干净，docs:check ok）。Day 0 记录见 docs/notes/dogfood-log.md。可以重开。
+**66 tasks** | 0 active | 0 blocked | 0 overdue
 <!-- END kanban-md context -->

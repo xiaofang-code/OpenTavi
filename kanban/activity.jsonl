@@ -497,3 +497,27 @@
 {"timestamp":"2026-08-14T08:57:28.7750956+08:00","action":"edit","task_id":64,"detail":"D4 docs:check 把文档一致性变成机器判定"}
 {"timestamp":"2026-08-14T08:57:28.7940617+08:00","action":"release","task_id":64,"detail":"claude-dev-1"}
 {"timestamp":"2026-08-14T08:57:45.4736455+08:00","action":"edit","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-14T09:05:19.4536626+08:00","action":"edit","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-14T09:05:19.473411+08:00","action":"unblock","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
+{"timestamp":"2026-08-14T09:23:55.5409541+08:00","action":"create","task_id":65,"detail":"D5 arch:check 把 ADR-002 的依赖方向变成机器判定"}
+{"timestamp":"2026-08-14T09:24:00.5092218+08:00","action":"edit","task_id":65,"detail":"D5 arch:check 把 ADR-002 的依赖方向变成机器判定"}
+{"timestamp":"2026-08-14T09:24:00.5241903+08:00","action":"claim","task_id":65,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T09:24:00.726538+08:00","action":"move","task_id":65,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T09:33:26.0037364+08:00","action":"create","task_id":66,"detail":"D6 合流关卡提速：工具测试占了 90%，且无增量"}
+{"timestamp":"2026-08-14T09:33:26.207398+08:00","action":"edit","task_id":66,"detail":"D6 合流关卡提速：工具测试占了 90%，且无增量"}
+{"timestamp":"2026-08-14T09:33:26.2316438+08:00","action":"claim","task_id":66,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T09:33:26.5460416+08:00","action":"move","task_id":66,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T09:44:38.9017486+08:00","action":"create","task_id":67,"detail":"D7 CI 就绪：浅克隆会让 docs:check 必然红"}
+{"timestamp":"2026-08-14T09:44:39.1128319+08:00","action":"edit","task_id":67,"detail":"D7 CI 就绪：浅克隆会让 docs:check 必然红"}
+{"timestamp":"2026-08-14T09:44:39.129305+08:00","action":"claim","task_id":67,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T09:44:39.3721441+08:00","action":"move","task_id":67,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T09:50:11.7262271+08:00","action":"move","task_id":66,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T09:50:11.9185028+08:00","action":"edit","task_id":66,"detail":"D6 合流关卡提速：工具测试占了 90%，且无增量"}
+{"timestamp":"2026-08-14T09:50:11.9331089+08:00","action":"release","task_id":66,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T09:50:12.1439427+08:00","action":"move","task_id":67,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T09:50:12.3385122+08:00","action":"edit","task_id":67,"detail":"D7 CI 就绪：浅克隆会让 docs:check 必然红"}
+{"timestamp":"2026-08-14T09:50:12.3578554+08:00","action":"release","task_id":67,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T09:50:12.5742357+08:00","action":"edit","task_id":65,"detail":"D5 arch:check 把 ADR-002 的依赖方向变成机器判定"}
+{"timestamp":"2026-08-14T09:50:12.8015224+08:00","action":"move","task_id":65,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T09:50:13.0154435+08:00","action":"edit","task_id":65,"detail":"D5 arch:check 把 ADR-002 的依赖方向变成机器判定"}
+{"timestamp":"2026-08-14T09:50:13.0321302+08:00","action":"release","task_id":65,"detail":"claude-dev-1"}

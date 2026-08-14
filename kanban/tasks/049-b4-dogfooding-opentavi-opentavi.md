@@ -4,15 +4,13 @@ title: B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天
 status: backlog
 priority: high
 created: 2026-08-13T17:19:15.5611493+08:00
-updated: 2026-08-14T08:57:45.4705564+08:00
+updated: 2026-08-14T09:05:19.4509331+08:00
 started: 2026-08-13T17:36:30.6179589+08:00
 tags:
     - dogfood
     - acceptance
 depends_on:
     - 48
-blocked: true
-block_reason: '只剩一条真阻塞：五天 dogfooding 需要真实日历天数 1-5，压不动。原来的两条（main typecheck 红、pi-ai 密钥未落盘）已分别由 #56 与 #60 解决，main 现在绿（d1248c1，125 tests / 124 pass，lint 干净，docs:check ok）。Day 0 记录见 docs/notes/dogfood-log.md。可以重开。'
 class: standard
 ---
 
@@ -54,3 +52,6 @@ Parked after finishing #52. Dogfood still needs calendar days 1-5 plus #51/#53 (
 
 [[2026-08-13]] Thu 17:51
 PM 审核：不通过。dev 窗口的判断是对的——Day 0 都没走完（chat 无 keys、workspace root null、Agent 仍是 demo factory），当时坚持不标 done 是正确的。现 #50/#51/#53 已完成，但 main 又红了，且合流关卡从未装钩子。退回 backlog 并标记 blocked。
+
+[[2026-08-14]] Fri 09:05
+PM 复核：解除阻塞。npm run verify 已全绿（typecheck 干净 / 125 测试 124 通过 0 失败 1 跳过 / lint 干净），git status 干净，hooks 经 core.hooksPath=.githooks 装好并用 TS2322 探针实测挡住（hook_exit=2）。原阻塞条件(1) main 红 已消除。C7(#60) 已落地密钥与模型目录到本机设置，不再需要 shell export。剩余唯一阻塞是日历天数 1-5，无法压缩——这是设计如此，不是缺陷。可以起步。
