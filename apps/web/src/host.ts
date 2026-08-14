@@ -36,6 +36,7 @@ import {
   createWorkspaceService,
   type WorkspaceService,
 } from "@opentavi/workspace";
+import { serveStatic } from "./static.js";
 
 export function createDemoPiFactory(): PiSessionFactory {
   return async (input) => {
@@ -318,11 +319,15 @@ export async function createWebHost(options: {
   homeDir: string;
   createSession?: PiSessionFactory;
   chatStream?: ChatStream;
+  /** Vite `dist/` for the packaged process. Vite middleware serves the UI in dev. */
+  staticDir?: string;
 }): Promise<WebHost> {
   const app = await createWebApp(options);
   const http = createServer((req, res) => {
     void app.handle(req, res).then((ok) => {
-      if (!ok) json(res, 404, { error: "not found" });
+      if (ok) return;
+      if (options.staticDir && serveStatic(options.staticDir, req, res)) return;
+      json(res, 404, { error: "not found" });
     });
   });
 

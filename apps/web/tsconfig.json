@@ -5,7 +5,7 @@
     "rootDir": "src",
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["src/index.ts", "src/host.ts"],
+  "include": ["src/index.ts", "src/host.ts", "src/static.ts", "src/cli.ts", "src/run.ts"],
   "references": [
     { "path": "../../packages/event-bus" },
     { "path": "../../packages/permission" },
