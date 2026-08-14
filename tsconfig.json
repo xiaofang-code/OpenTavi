@@ -15,6 +15,7 @@
     { "path": "packages/bridge" },
     { "path": "packages/push" },
     { "path": "apps/web" },
-    { "path": "apps/pwa" }
+    { "path": "apps/pwa" },
+    { "path": "apps/desktop" }
   ]
 }

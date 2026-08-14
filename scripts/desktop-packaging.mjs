@@ -69,6 +69,7 @@ npmRebuild: false
 
 files:
   - dist/**/*
+  - src/main.mjs
   - package.json
 ${exclude}
 

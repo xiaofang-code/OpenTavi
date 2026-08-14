@@ -191,6 +191,8 @@ ADR-003：v0.1 完成定义 + dogfooding（用 OpenTavi 开发 OpenTavi）。
 
 **独立进程（#70）**：`npm start` → `apps/web/bin/opentavi.mjs` → `createWebHost` 听 8787 并 serve `apps/web/ui`（Vite 产物；`dist/` 仍是 tsc 输出）。端口占用则退出（不偷偷换）。Vite `configureServer` 仍是 dev 路径；Electron（#72）复用这个 host。
 
+**Electron 壳（#72 / ADR-005）**：`apps/desktop` 主进程 spawn 系统 `node` 跑同一个 host（port 0），`BrowserWindow` 只加载 `http://127.0.0.1`。`contextIsolation` + 无 Node + sandbox。菜单「绑定项目目录」走 host 的 relink HTTP。关窗即退，不进托盘。打包清单（extraResources/host、asarUnpack）见 #73 / `docs/notes/packaging.md`。
+
 **已知工具链缺陷**：`tsconfig.base.json` 的 `exclude: ["**/*.test.ts"]` 让测试文件**从不参与 typecheck**。测试里的类型错误无人发现。建议在 #29 一并处理。
 
 ### 运行时依赖

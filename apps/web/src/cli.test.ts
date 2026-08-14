@@ -29,6 +29,10 @@ test("parseCli reads port, open, home, and static flags", () => {
   assert.equal(parsed.staticDir, "C:/tmp/dist");
 });
 
+test("parseCli allows port 0 so the desktop shell can ask the OS", () => {
+  assert.equal(parseCli(["--port", "0"], {}).port, 0);
+});
+
 test("parseCli defaults port 8787 and env overrides", () => {
   const parsed = parseCli([], {
     OPENTAVI_PORT: "8800",

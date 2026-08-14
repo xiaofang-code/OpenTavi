@@ -24,6 +24,7 @@ npmRebuild: false
 
 files:
   - dist/**/*
+  - src/main.mjs
   - package.json
   - "!node_modules/@opentavi/**"
   - "!node_modules/electron/**"

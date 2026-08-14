@@ -31,7 +31,14 @@ npm start
 | `--home <dir>` / `OPENTAVI_HOME` | 数据目录，默认 `~/.opentavi` |
 | Ctrl+C | 关掉 host |
 
-开发循环仍用 `npm run dev:web`（Vite + 热更新）。桌面壳（#72）会启动同一个 host。
+开发循环仍用 `npm run dev:web`（Vite + 热更新）。桌面壳：
+
+```bash
+npm run build -w @opentavi/web
+npm run desktop
+```
+
+关窗即退，不常驻托盘。未签名 Windows 包：`npm run desktop:pack`。
 
 ## 桌面安装包
 
@@ -58,8 +65,8 @@ npm run dev:web
 | 路径 | 职责 | 层 |
 |------|------|----|
 | `apps/web` | 工作台 UI | 产品 |
+| `apps/desktop` | Electron 壳：主进程 spawn host（#72），打包清单见 #73 | 产品 |
 | `apps/pwa` | 远程控制面（连 daemon 的 HTTP 远程口） | 控制面 |
-| `apps/desktop` | Electron 壳（#73 打包清单；主进程 #72） | 产品 |
 | `packages/event-bus` | 会话事件总线，seq 单调 · 可订阅 · 可按 offset 续订 | 内核 |
 | `packages/permission` | 权限门 | 内核 |
 | `packages/workspace` | 工作区：项目根 / skills / mcp.json / AGENTS.md | 编排 |
