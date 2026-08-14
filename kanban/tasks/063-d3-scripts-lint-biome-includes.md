@@ -1,10 +1,12 @@
 ---
 id: 63
 title: D3 把 scripts/** 纳入 lint：biome includes 漏了整个目录
-status: backlog
+status: done
 priority: medium
 created: 2026-08-13T18:43:44.6433631+08:00
-updated: 2026-08-13T18:43:44.6433631+08:00
+updated: 2026-08-14T10:36:18.106589+08:00
+started: 2026-08-14T10:32:36.6128607+08:00
+completed: 2026-08-14T10:36:18.1557585+08:00
 tags:
     - lint
     - gap
@@ -31,3 +33,9 @@ class: standard
 `npm run lint` 覆盖 scripts/ 且为绿。挑一个脚本故意写坏格式，lint 能红。
 
 交付：无文档产出（纯工具链配置修复，无设计决策）。
+
+[[2026-08-14]] Fri 10:32
+Claimed by grok-dev-2. Worktree: ../kanban-md-task-63. Adding scripts/**/*.mjs to biome includes and fixing format errors.
+
+[[2026-08-14]] Fri 10:36
+Done by grok-dev-2. biome includes scripts/**/*.mjs. 18 files formatted. .githooks (sh) and spikes left out; docs/design mjs already gone. Probe const x=1 failed lint. Merged task/63-lint-scripts.

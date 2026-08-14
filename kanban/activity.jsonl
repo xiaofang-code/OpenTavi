@@ -531,3 +531,13 @@
 {"timestamp":"2026-08-14T10:29:02.0916511+08:00","action":"block","task_id":49,"detail":"先做 E 系列：应用当前启动即崩（#68），dogfooding 五天会全是「回去用别的工具」。等 #68/#69/#70 落地、能真实启动后重开。"}
 {"timestamp":"2026-08-14T10:32:02.6497468+08:00","action":"claim","task_id":68,"detail":"grok-dev-1"}
 {"timestamp":"2026-08-14T10:32:02.6731985+08:00","action":"move","task_id":68,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T10:32:33.3155909+08:00","action":"claim","task_id":71,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-14T10:32:33.3342196+08:00","action":"move","task_id":71,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T10:32:36.6150311+08:00","action":"claim","task_id":63,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-14T10:32:36.6346492+08:00","action":"move","task_id":63,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T10:32:47.5640347+08:00","action":"edit","task_id":63,"detail":"D3 把 scripts/** 纳入 lint：biome includes 漏了整个目录"}
+{"timestamp":"2026-08-14T10:33:44.5947493+08:00","action":"edit","task_id":68,"detail":"E1 修 dev:web 启动失败：workspace 包解析策略不统一"}
+{"timestamp":"2026-08-14T10:36:17.2993883+08:00","action":"edit","task_id":63,"detail":"D3 把 scripts/** 纳入 lint：biome includes 漏了整个目录"}
+{"timestamp":"2026-08-14T10:36:17.6789079+08:00","action":"edit","task_id":63,"detail":"D3 把 scripts/** 纳入 lint：biome includes 漏了整个目录"}
+{"timestamp":"2026-08-14T10:36:17.7056352+08:00","action":"release","task_id":63,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-14T10:36:18.1596782+08:00","action":"move","task_id":63,"detail":"in-progress -\u003e done"}
