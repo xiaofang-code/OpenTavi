@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   checkAdrBacklinks,
   checkCiFetchDepth,
+  checkCiStagesMatchVerify,
   checkIndex,
   checkLinks,
   checkPackageTable,
@@ -244,4 +245,73 @@ test("a STATUS citing no sha does not need full history", () => {
 
 test("no CI file at all is not this check's problem", () => {
   assert.deepEqual(checkCiFetchDepth(null, true), []);
+});
+
+// CI runs verify's stages as separate steps so the publicly readable jobs API
+// names the failing one. That second copy of "what verify is" must not drift.
+
+const ciWith = (...stages) =>
+  [
+    "      - run: npm ci",
+    ...stages.map((s) => `      - run: npm run ${s}`),
+  ].join("\n");
+
+test("a stage present in verify but missing from CI is reported", () => {
+  const problems = checkCiStagesMatchVerify(
+    "npm run typecheck && npm run test && npm run lint",
+    ciWith("typecheck", "test"),
+  );
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /lint/);
+});
+
+test("an identical stage list passes", () => {
+  assert.deepEqual(
+    checkCiStagesMatchVerify(
+      "npm run typecheck && npm run test",
+      ciWith("typecheck", "test"),
+    ),
+    [],
+  );
+});
+
+test("order matters — a different order is a different gate", () => {
+  assert.equal(
+    checkCiStagesMatchVerify(
+      "npm run typecheck && npm run test",
+      ciWith("test", "typecheck"),
+    ).length,
+    1,
+  );
+});
+
+test("an extra CI stage verify does not have is also drift", () => {
+  assert.equal(
+    checkCiStagesMatchVerify(
+      "npm run typecheck",
+      ciWith("typecheck", "smoke:web"),
+    ).length,
+    1,
+  );
+});
+
+test("`npm ci` and other run steps are not mistaken for stages", () => {
+  assert.deepEqual(
+    checkCiStagesMatchVerify("npm run typecheck", ciWith("typecheck")),
+    [],
+  );
+});
+
+test("colons in stage names survive the comparison", () => {
+  assert.deepEqual(
+    checkCiStagesMatchVerify(
+      "npm run arch:check && npm run docs:check",
+      ciWith("arch:check", "docs:check"),
+    ),
+    [],
+  );
+});
+
+test("no CI file means nothing to compare", () => {
+  assert.deepEqual(checkCiStagesMatchVerify("npm run typecheck", null), []);
 });
