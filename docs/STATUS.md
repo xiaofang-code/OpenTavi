@@ -5,7 +5,7 @@
 > **谁维护**：每次 `npm run merge-verified` 成功后，合流者更新「阶段 / 健康度 / 下一步」三段。下方 board 块由 `kanban-md context --write-to docs/STATUS.md` 自动重写，**不要手改**。
 
 - 最后更新：2026-08-14
-- 更新者：grok-dev-1（#69）
+- 更新者：grok-dev-1（#70）
 
 ---
 
@@ -22,7 +22,7 @@
 | 4 定义完成 | #40 ADR-003 | done |
 | **C 缺口** | #54 hooks · #55 提交纪律 · #56 修 main · #57 精华对照 · #58 Pi Extension · #59 Memory · #60 密钥落盘 · #61 ACP 投影 | done |
 | **D 工作流** | #62 知识库/STATUS/worktree 回收 · #63 scripts lint · #64 docs:check · #65 arch:check · #66 关卡提速 · #67 CI 就绪 | done |
-| **E 启动 / 桌面** | #68 Vite 走 tsx · #69 smoke:web · #71 ADR-005 | #70 bin · #72 Electron 未做 |
+| **E 启动 / 桌面** | #68 Vite 走 tsx · #69 smoke:web · #70 bin · #71 ADR-005 | #72 Electron 未做 |
 
 批次划分与依赖图见 [`architecture.md` §5](./architecture.md)。C 系列是 dogfooding 的产物，不在原图里。
 
@@ -32,7 +32,8 @@
 
 | 项 | 状态 | 备注 |
 |---|---|---|
-| `npm run verify` on main | **绿** | 2026-08-14 实测于 `868fb8f`，172 tests / 171 pass / 0 fail + `smoke:web`，约 25 秒 |
+| `npm run verify` on main | **绿** | 2026-08-14 实测于 `93899e8`，178 tests / 177 pass / 0 fail + `smoke:web` |
+| `npm start` | **绿** | #70：`opentavi` bin → createWebHost :8787 + `apps/web/ui`。实测 GET / 与 /api/workspaces 200 |
 | `npm run dev:web` | **绿** | #68：Vite 经 `apps/web/scripts/vite.mjs`（`node --import tsx`）加载。实测 `GET /` 与 `GET /api/workspaces` 200 |
 | 启动机器判定 | **绿** | #69：`verify` 末尾 `smoke:web`（createWebHost port 0 + tsx resolve event-bus） |
 | git remote | **有** | `origin` = `github.com/xiaofang-code/OpenTavi.git`。本地仍可能超前 origin；agent 不擅自 push |
@@ -51,10 +52,9 @@
 
 ## 下一步
 
-1. **#70 E3** —— 独立进程入口（bin + createWebHost + 前端产物）
-2. **#72 E5** —— ADR-005 的 Electron 壳
-3. **#49 dogfooding** —— 只剩真实日历天数；不要标 done
-4. origin 已在，但是否 push / 是否开 PR 由用户定
+1. **#72 E5** —— ADR-005 的 Electron 壳，加载 #70 同一个 host
+2. **#49 dogfooding** —— 只剩真实日历天数；不要标 done
+3. origin 已在，但是否 push / 是否开 PR 由用户定
 
 ### 规模化评审（2026-08-14）的结论
 

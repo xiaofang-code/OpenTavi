@@ -1,10 +1,12 @@
 ---
 id: 70
 title: E3 独立进程入口：bin 启动 createWebHost 并 serve 前端产物
-status: backlog
+status: done
 priority: high
 created: 2026-08-14T10:28:31.1385508+08:00
-updated: 2026-08-14T10:28:31.1385508+08:00
+updated: 2026-08-14T11:03:28.1573666+08:00
+started: 2026-08-14T10:52:55.3496246+08:00
+completed: 2026-08-14T11:03:27.9811954+08:00
 tags:
     - workbench
     - packaging
@@ -43,3 +45,9 @@ E5 的 Electron 主进程就是 Node，它启动的正是同一个 createWebHost
 
 从干净 clone：npm install → npm run build → 一条命令启动 → 浏览器能用（建会话、发消息、看到权限请求）。
 附实际操作记录。
+
+[[2026-08-14]] Fri 10:53
+Claimed by grok-dev-1. Worktree: ../.opentavi-wt/70-bin-createwebhost. Plan: createWebHost serves vite dist; bin opentavi on port 8787; EADDRINUSE exits 1; SIGINT closes.
+
+[[2026-08-14]] Fri 11:03
+opentavi bin + npm start. createWebHost serves apps/web/ui (Vite outDir, not tsc dist). Default 8787, EADDRINUSE exits, Ctrl+C closes. GET / and /api/workspaces 200. See README and docs/architecture.md.
