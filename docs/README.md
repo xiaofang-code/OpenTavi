@@ -37,7 +37,7 @@
 | [002](./adr/002-modules.md) | 模块清单与接口契约 | 10 个模块、依赖方向、`BusEvent` 类型、四条「禁止反向」 |
 | [003](./adr/003-v0.1-done.md) | v0.1 完成定义 | D1–D12 用户路径 + 五天 dogfooding |
 | [004](./adr/004-memory.md) | Memory 模块 | 补 ADR-002 遗漏的第 12 个模块：每工作区 `MEMORY.md` + Skill |
-| [005](./adr/005-desktop-client.md) | 桌面客户端 | Electron 与 Web 壳并存；不替换 Web，渲染进程只打本机 host |
+| [005](./adr/005-desktop-client.md) | 桌面客户端 | Electron 与 Web 壳并存；Win 不签名对标 Proma；mac 等 Apple 账号公证 |
 | [mcp-version](./adr/mcp-version.md) | MCP 版本 | 锁 **2026-07-28**，不做旧 HTTP+SSE / DCR / Tasks |
 
 **往契约里加东西必须走 ADR。** 直接写代码加模块 = 契约失效。ADR-004 就是这条规则被正确执行的例子——Memory 是 ADR-002 的规划遗漏，补的时候先开 ADR 再写 `packages/memory`。

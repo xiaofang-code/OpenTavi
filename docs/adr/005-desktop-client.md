@@ -1,9 +1,10 @@
 # ADR-005 桌面客户端：Electron 壳与 Web 壳并存
 
-- 状态：**已采纳**
+- 状态：**已采纳**（2026-08-14 修订，#74）
 - 日期：2026-08-14
 - 决策人：grok-dev-3（输入：用户要求对标 Proma 做桌面客户端；#71）
 - 修订：ADR-001「第一期 Web 壳即可，不绑死 Electron」的 **UI 条款**。C 的其余边界不变。
+- 修订人：grok-dev-2（#74）。用户已指定 remote、Apple 开发者账号申请中；Windows 签名未要求。
 - 参考：`../opentavi-refs/Proma/apps/electron/electron-builder.yml`（AGPL-3.0，借鉴配置须 attribution）
 
 ## 决定
@@ -49,23 +50,43 @@ Electron **不是**新 Runtime、不是新 EventBus、不是新权限语义。�
 
 Pi 运行时在 **host 子进程** 的 node_modules 里，不要指望 asar 里跑 `createAgentSession`。builder 配置可学 Proma 的 `asarUnpack` / 排除 workspace symlink，但那是 #72 的实现细节。
 
-### 5. 签名与公证：第一期不做
+### 5. 签名与公证：Windows 不签是采纳 Proma，不是将就
 
-未确认用户愿付 Windows 代码签名证书、Apple Developer + notarization。  
-第一期只出 **本机可跑的未签名 Windows 包**（`electron-builder --win`）。SmartScreen 会报警——写进 README，不当缺陷。
+对照 Proma `apps/electron/electron-builder.yml`：
 
-付费签名 / 公证 **另开卡**，等用户书面同意花钱。本 ADR **不替用户决定付款**。
+| | macOS | Windows |
+|---|---|---|
+| builder 配置 | hardenedRuntime / entitlements / `binaries` 显式签名清单 | **约 6 行：icon + nsis x64，零签名字段** |
+| CI secrets | MAC_CERTS · APPLE_ID · APPLE_TEAM_ID 等 | **只有 GH_TOKEN（传 Release）** |
 
-### 6. 自动更新：第一期不做
+两个平台对未签名包的态度不同：
 
-`electron-updater` 要分发面（GitHub Release 或自建）。仓库 **无 git remote**（`docs/STATUS.md` 红项），没有发布面。第一期手动换包。
+- **Windows 未签名**：SmartScreen「Windows 已保护你的电脑」→「更多信息」→「仍要运行」。**能装，多两次点击。**
+- **macOS 未签名**：Gatekeeper「已损坏，无法打开」。**普通用户绕不过去。**
 
-### 7. 跨平台构建：第一期只 Windows
+因此第一期：
 
-本机是 Windows。没有 remote 就没有 GitHub Actions 的 macOS runner，也就没有可公证的 mac 包。  
-第一期：**只承诺 Windows x64 本地构建**。macOS / Linux 等 remote + CI 落地后再开卡。
+- **Windows x64：不签名就发。** 这是对标 Proma 的理性取舍。SmartScreen 行为必须写进 README，不当缺陷。Windows Authenticode 列为**未来可选**，不是「缺钱待定」。
+- **macOS：等 Apple 开发者账号下来再签名 + 公证再发**（实现卡 F4）。账号申请中；未到账之前 CI 可以出未公证构建给开发自用，不作为给普通用户的发布物。
 
-建 remote **等用户指定去处**，本 ADR 不发明一个 GitHub org。
+### 6. 自动更新：第一期仍不做 electron-updater
+
+发布面已经有了：`https://github.com/xiaofang-code/OpenTavi` 的 GitHub Releases（实现卡 F3）。  
+第一期用户从 Release 页手动换包。`electron-updater` **不进第一期**：Windows 未签名时每次更新都会再撞 SmartScreen；mac 在公证完成前也没有可静默更新的包。公证落地后再评估 updater。
+
+### 7. 跨平台构建：CI 三产物
+
+remote 已指定：`origin` = `github.com/xiaofang-code/OpenTavi.git`。GitHub Actions 的 `macos-latest` / `windows-latest` 可用。
+
+第一期承诺（实现见 F3）：
+
+| 产物 | runner | 签名 |
+|---|---|---|
+| Windows x64（nsis） | `windows-latest` | 不签 |
+| macOS arm64 | `macos-latest` | 账号到了再签 + 公证（F4） |
+| macOS x64 | `macos-latest` | 同上 |
+
+Linux 发布物仍不做。本机开发仍可 `electron-builder --win`。
 
 ### 8. 体积
 
@@ -73,14 +94,17 @@ Pi 运行时在 **host 子进程** 的 node_modules 里，不要指望 asar 里�
 
 ### 9. 第一期明确不做（桌面专项）
 
-- 签名 / 公证 / 自动更新 / 官方商店上架
-- macOS / Linux 发布物
+- Windows Authenticode；官方商店上架
+- `electron-updater`（手动下 Release 即可）
+- Linux 发布物
 - 渲染进程直连 fs、Pi、MCP
 - 为桌面重写一套 IPC 事件
 - 换 Bun / 重做前端框架
 - 完整移动 App（仍在 ADR-001 不做清单）
 
-实现卡：**#72** `apps/desktop`。依赖 #70（host 独立进程）和本 ADR。E1 启动问题不在本卡修。
+macOS 签名 + 公证 **要做**，但卡在 Apple 账号（F4），不在本条「不做」里假装永远不做。
+
+实现卡：**#72** `apps/desktop`。打包 / 发布：**F1** asarUnpack、**F3** CI 矩阵、**F4** mac 公证。E1 启动问题不在本卡修。
 
 ## 选项与放弃
 
@@ -89,7 +113,7 @@ Pi 运行时在 **host 子进程** 的 node_modules 里，不要指望 asar 里�
 | 只做 Electron，丢掉 Web | 放弃。CI 无头冒烟、远程调试会一起死 |
 | host 进 Electron main | 放弃（第一期）。和 Electron Node 绑死 |
 | Electron Forge | 放弃。builder 与 Proma 对照成本更低 |
-| 第一期就签 mac + win | 放弃。缺钱、缺账号、缺 remote |
+| 第一期就签 Windows + mac | 放弃 Windows 签名。mac 等账号（F4），不是「两边都不签」 |
 
 ## 对 ADR-001 / 002 的修订
 
@@ -104,12 +128,14 @@ C 选项（工作台 + 收窄 Runtime + 自研控制面）**没有**被推翻。
 
 - 用户明确拒绝 150MB 级体积，产品退回纯浏览器。
 - Electron 导致 verify / 冒烟无法无头跑，且 30 天内修不好。
-- 用户确认永不签名、且未签名包无法在目标机器使用——那时评估 Tauri 或继续 Web。
+- 用户确认永不做 mac 公证、且目标用户主要在 Mac 上无法安装未公证包——那时评估 Tauri 或继续 Web。
 - ADR-001 的 C 被推翻（不再做自有工作台）。
 
-## 等用户拍板（不阻塞 #72 的未签名 Windows 壳）
+## 原「等用户拍板」两条（已解决，#74）
 
-1. **是否花钱**做 Windows Authenticode + Apple 公证？
-2. **git remote 去哪**（才能做 mac CI）？
+| 问题 | 答案 | 落点 |
+|---|---|---|
+| 是否花钱做 Windows Authenticode + Apple 公证？ | Windows **不签**（对标 Proma）。Apple 开发者账号**申请中**，到账后公证。 | §5；F4 |
+| git remote 去哪？ | `github.com/xiaofang-code/OpenTavi`。173+ 提交已推。 | §6–§7；F3 |
 
-没回答之前：#72 只交 Windows 未签名包 + 开发态 `electron .`。
+#72 交 Windows 未签名包 + 开发态 `electron .`。mac 用户向构建等 F3/F4。
