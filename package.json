@@ -2,6 +2,9 @@
   "name": "opentavi",
   "private": true,
   "type": "module",
+  "bin": {
+    "opentavi": "apps/web/bin/opentavi.mjs"
+  },
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -20,6 +23,7 @@
     "status:board": "kanban-md context --sections in-progress,blocked --write-to docs/STATUS.md",
     "hooks:install": "node scripts/install-hooks.mjs",
     "prepare": "node scripts/install-hooks.mjs",
+    "start": "node apps/web/bin/opentavi.mjs",
     "dev:web": "npm run dev -w @opentavi/web",
     "dev:pwa": "npm run dev -w @opentavi/pwa",
     "refs:clone": "node scripts/clone-refs.mjs",

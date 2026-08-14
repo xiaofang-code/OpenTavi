@@ -189,6 +189,8 @@ ADR-003：v0.1 完成定义 + dogfooding（用 OpenTavi 开发 OpenTavi）。
 
 **启动冒烟（#69）**：`npm run verify` 末尾跑 `smoke:web`。`createWebHost` 听 port 0，GET `/api/workspaces` 与 `/api/models` 必须 200；再用 #68 同一条 tsx 加载器解析 `@opentavi/event-bus`（E1 的崩溃点）。不拉起完整 Vite 进程——6s+ 且 file watcher 易挂，会随机封死所有 agent。判定逻辑在 `scripts/smoke-web.mjs`，纯函数单测在 `scripts/smoke-web.test.mjs`。
 
+**独立进程（#70）**：`npm start` → `apps/web/bin/opentavi.mjs` → `createWebHost` 听 8787 并 serve `apps/web/ui`（Vite 产物；`dist/` 仍是 tsc 输出）。端口占用则退出（不偷偷换）。Vite `configureServer` 仍是 dev 路径；Electron（#72）复用这个 host。
+
 **已知工具链缺陷**：`tsconfig.base.json` 的 `exclude: ["**/*.test.ts"]` 让测试文件**从不参与 typecheck**。测试里的类型错误无人发现。建议在 #29 一并处理。
 
 ### 运行时依赖

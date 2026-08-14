@@ -11,9 +11,31 @@
 | 想理解为什么这么设计 | [`docs/README.md`](./docs/README.md)（知识库入口） |
 | 想动代码 | [`docs/adr/002-modules.md`](./docs/adr/002-modules.md) 契约 + [`docs/architecture.md`](./docs/architecture.md) 落地路径 |
 
+## 启动（普通用户）
+
+需要 Node ≥ 22.19。先装依赖并打前端包，再起独立进程（不再只活在 `vite dev` 里）：
+
+```bash
+npm install
+npm run build -w @opentavi/web
+npm start
+```
+
+默认听 `http://127.0.0.1:8787`。浏览器打开这个地址即可建会话、发消息、点权限。
+
+| 方式 | 作用 |
+|---|---|
+| `npm start` | 启动 `createWebHost`，并 serve `apps/web/ui`（Vite 产物） |
+| `--port 9000` / `OPENTAVI_PORT` | 换端口。端口被占用时**退出**，不会悄悄换一个 |
+| `--open` / `OPENTAVI_OPEN=1` | 启动后打开系统浏览器 |
+| `--home <dir>` / `OPENTAVI_HOME` | 数据目录，默认 `~/.opentavi` |
+| Ctrl+C | 关掉 host |
+
+开发循环仍用 `npm run dev:web`（Vite + 热更新）。桌面壳（#72）会启动同一个 host。
+
 ## 开发
 
-需要 Node ≥ 22.19。模块边界见 [docs/adr/002-modules.md](docs/adr/002-modules.md)（不要按建设手册 §5 的旧骨架理解目录）。
+模块边界见 [docs/adr/002-modules.md](docs/adr/002-modules.md)（不要按建设手册 §5 的旧骨架理解目录）。
 
 ```bash
 npm install

@@ -4,6 +4,11 @@ import { defineConfig } from "vite";
 import { createWebApp } from "./src/host.ts";
 
 export default defineConfig({
+  build: {
+    // tsc -b already emits JS into dist/; keep the Vite UI bundle separate.
+    outDir: "ui",
+    emptyOutDir: true,
+  },
   server: {
     host: "127.0.0.1",
     port: 5173,

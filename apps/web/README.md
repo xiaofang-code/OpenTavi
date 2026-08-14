@@ -14,4 +14,12 @@ npm run dev -w @opentavi/web
 npm run dev:web
 ```
 
+独立进程（打好包之后，给用户 / Electron 主进程用）：
+
+```bash
+npm run build -w @opentavi/web
+npm start
+# http://127.0.0.1:8787  （静态目录 apps/web/ui）
+```
+
 数据目录默认 `~/.opentavi`，可用 `OPENTAVI_HOME` 覆盖。
