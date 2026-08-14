@@ -257,9 +257,16 @@ test("only real workspaces count — a bare directory is not one", async () => {
   await writeFile(path.join(bare, "electron-builder.yml"), "appId: x\n");
   const real = path.join(root, "apps", "web");
   await mkdir(real, { recursive: true });
-  await writeFile(path.join(real, "package.json"), '{"name":"@opentavi/web"}\n');
+  await writeFile(
+    path.join(real, "package.json"),
+    '{"name":"@opentavi/web"}\n',
+  );
 
-  assert.equal(isWorkspace(bare), false, "a config file alone is not a workspace");
+  assert.equal(
+    isWorkspace(bare),
+    false,
+    "a config file alone is not a workspace",
+  );
   assert.equal(isWorkspace(real), true, "a directory with package.json is");
 });
 
