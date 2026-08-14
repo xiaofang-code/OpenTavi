@@ -1,10 +1,12 @@
 ---
 id: 69
 title: E2 把能否启动变成机器判定：冒烟检查并入 verify
-status: backlog
+status: done
 priority: critical
 created: 2026-08-14T10:27:52.301557+08:00
-updated: 2026-08-14T10:29:01.9084904+08:00
+updated: 2026-08-14T10:52:48.2066081+08:00
+started: 2026-08-14T10:44:44.9566357+08:00
+completed: 2026-08-14T10:52:47.974316+08:00
 tags:
     - ci
     - blocker
@@ -44,3 +46,9 @@ npm run verify 现在判五件事：typecheck / test / lint / arch:check / docs:
 - 人为把某个包的 exports 改坏，冒烟检查能红（附实际输出）
 - 改回来后 verify 全绿
 - 冒烟耗时可接受，不显著拖慢关卡
+
+[[2026-08-14]] Fri 10:45
+Claimed by grok-dev-1. Worktree: ../.opentavi-wt/69-smoke-verify. Smoke = createWebHost port 0 + GET /api/workspaces,/api/models, plus tsx resolve of @opentavi/event-bus (the E1 Vite crash). Not a full Vite process (6s+ / flaky).
+
+[[2026-08-14]] Fri 10:52
+smoke:web in verify. createWebHost port 0 GET /api/workspaces + /api/models; tsx resolve @opentavi/event-bus. Breaking event-bus exports -> exit 1. No full Vite process (flaky). See docs/architecture.md.
