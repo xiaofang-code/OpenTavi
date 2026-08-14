@@ -5,7 +5,7 @@
 > **谁维护**：每次 `npm run merge-verified` 成功后，合流者更新「阶段 / 健康度 / 下一步」三段。下方 board 块由 `kanban-md context --write-to docs/STATUS.md` 自动重写，**不要手改**。
 
 - 最后更新：2026-08-14
-- 更新者：grok-dev-2（#74 ADR-005 修订）
+- 更新者：grok-dev-2（#75 F3 release CI）
 
 ---
 
@@ -22,7 +22,7 @@
 | 4 定义完成 | #40 ADR-003 | done |
 | **C 缺口** | #54 hooks · #55 提交纪律 · #56 修 main · #57 精华对照 · #58 Pi Extension · #59 Memory · #60 密钥落盘 · #61 ACP 投影 | done |
 | **D 工作流** | #62 知识库/STATUS/worktree 回收 · #63 scripts lint · #64 docs:check · #65 arch:check · #66 关卡提速 · #67 CI 就绪 | done |
-| **E 启动 / 桌面** | #68 Vite 走 tsx · #69 smoke:web · #70 bin · #71 ADR-005 | #72 Electron；**F2** 已修订 ADR-005（remote 已建、Win 不签、mac 等账号） |
+| **E 启动 / 桌面** | #68 Vite 走 tsx · #69 smoke:web · #70 bin · #71 ADR-005 | #72 Electron 壳；**F1** 打包清单、**F2** ADR 修订、**F3** tag 触发三 job Release 已落地。**F4** 等 Apple 账号 |
 
 批次划分与依赖图见 [`architecture.md` §5](./architecture.md)。C 系列是 dogfooding 的产物，不在原图里。
 
@@ -52,9 +52,10 @@
 
 ## 下一步
 
-1. **#72 E5** —— Electron 壳，加载 #70 同一个 host
-2. **#73 / #75 / #76** —— asarUnpack、CI 三产物、mac 公证（等 Apple 账号）
+1. **#72 E5** —— Electron 壳，加载 #70 同一个 host（F3 流水线要等这份 `apps/desktop` 主进程合入才能打出真包）
+2. **#76 F4** —— mac 签名 + 公证，等 Apple 开发者账号
 3. **#49 dogfooding** —— 只剩真实日历天数；不要标 done
+4. 用户打 `v*` tag 并 push 后，F3 才会在 Actions 上实证三 job + Releases 产物
 
 ### 规模化评审（2026-08-14）的结论
 
@@ -76,7 +77,7 @@
 
 - **测试可以绕过真实依赖** —— 「形状 done、功能没 done」在 #41 上已经发生过一次（fake factory 让测试全绿而总线一个事件都没有）。每个外部集成点必须有一个不用 fake 的端到端测试。
 - **多 worktree 各自绿、合起来红** —— 只能靠合流前 rebase + 复验，单测修好不能代替。
-- **remote 已有、CI 矩阵未落地** —— 健康度仍主要靠本地 `verify`；F3 才会让 Actions 真正发桌面包。
+- **release 流水线已写、尚未打 tag 实证** —— `.github/workflows/release.yml` 对标 Proma 三 job；要等 #72 合入且用户 `git push origin v*`。agent 不擅自 push。
 - **别在 board home 留未收尾的 git 操作** —— #62 期间我在 board home 手工跑了 `git merge --no-commit` 去查问题、没及时 abort，另一个 agent 的 `chore(board)` 提交把整个暂存的 merge 卷了进去，**绕过了 verify 关卡**（事后查证 main 恰好是绿的）。board home 是共享工作区，任何时刻的 index 都可能被别人提交。要查东西请在 worktree 里查。
 - **别把易挂的测试放进合流关卡** —— 合流关卡会跑全套测试，关卡里的 flaky 测试等于随机封锁所有 agent。判定逻辑抽成纯函数单测（见 `scripts/merge-gate.mjs`、`scripts/docs-check.mjs`），集成测试只断言 git 结果，不断言 stdout。同理，关卡里不放**时间触发**的判定——那会让仓库在无人改动的情况下某天自己变红（所以 docs:check 的过期检查只 warn，且比的是最后提交日期而非墙上时钟）。
 - **写进文档的规则没人守就会烂** —— #62 立完知识库规矩，几小时内索引就丢了一整份 ADR、ADR-002 与修订它的 ADR-004 之间反向链缺失、README 包表落后四个包。能判的必须变成命令（#64 的 `docs:check`），判不了的（推理搬没搬、ADR 该不该开）才靠人。

@@ -84,7 +84,9 @@ remote 已指定：`origin` = `github.com/xiaofang-code/OpenTavi.git`。GitHub A
 |---|---|---|
 | Windows x64（nsis） | `windows-latest` | 不签 |
 | macOS arm64 | `macos-latest` | 账号到了再签 + 公证（F4） |
-| macOS x64 | `macos-latest` | 同上 |
+| macOS x64 | `macos-15-intel` | 同上 |
+
+每个 runner 只打宿主架构，不做交叉编译（F3 / Proma 同款）。
 
 Linux 发布物仍不做。本机开发仍可 `electron-builder --win`。
 

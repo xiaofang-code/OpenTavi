@@ -67,7 +67,7 @@
 [Pi](./notes/pi.md) · [Proma](./notes/proma.md) · [OpenHands](./notes/openhands.md) · [Happy](./notes/happy.md) · [ACP 规范](./notes/acp.md) · [精华对照](./notes/reference-harvest.md) · [官方 RC vs Happy](./notes/remote-control-comparison.md)
 
 **实测与验收**：
-[阶段 2 验收](./notes/phase-2-acceptance.md) · [阶段 3 验收](./notes/phase-3-acceptance.md) · [Dogfood 日志](./notes/dogfood-log.md) · [Electron 打包](./notes/packaging.md) · `spikes/minimal-mcp-server/NOTES.md`（MCP 真跑出来的报文细节）
+[阶段 2 验收](./notes/phase-2-acceptance.md) · [阶段 3 验收](./notes/phase-3-acceptance.md) · [Dogfood 日志](./notes/dogfood-log.md) · [Electron 打包](./notes/packaging.md) · [桌面发布](./notes/release.md) · `spikes/minimal-mcp-server/NOTES.md`（MCP 真跑出来的报文细节）
 
 ## 许可
 
@@ -80,6 +80,7 @@
 | 你想知道 | 看这里 |
 |---|---|
 | 现在做到哪了 / main 健康吗 | [STATUS.md](./STATUS.md) |
+| 怎么打 tag 发桌面包 | [notes/release.md](./notes/release.md) |
 | 为什么不自研 Agent 循环 | [ADR-001](./adr/001-scope.md) |
 | 某个模块能不能 import 另一个 | [ADR-002](./adr/002-modules.md) 依赖方向 + [architecture.md](./architecture.md) 四条不变量 |
 | Chat 和 Agent 为什么分两条路 | [ADR-002 §11](./adr/002-modules.md)、[architecture.md §2](./architecture.md) |
