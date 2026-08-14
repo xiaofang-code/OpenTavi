@@ -167,6 +167,7 @@ function run(root, { base, listOnly }) {
 
   const globs = testGlobs(affected, { tooling });
   const node = process.execPath;
+  const smoke = tooling || affected.includes("web");
   // typecheck / lint / arch / docs are global and cheap — only tests get scoped.
   const ok =
     step("typecheck", bin(root, "tsc"), ["-b", "--pretty", "false"], root) &&
@@ -184,7 +185,14 @@ function run(root, { base, listOnly }) {
       node,
       [path.join(root, "scripts", "docs-check.mjs")],
       root,
-    );
+    ) &&
+    (!smoke ||
+      step(
+        "smoke:web",
+        node,
+        ["--import", "tsx", path.join(root, "scripts", "smoke-web.mjs")],
+        root,
+      ));
 
   if (!ok) {
     console.error(
