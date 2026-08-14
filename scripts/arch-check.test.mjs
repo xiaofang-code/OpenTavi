@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import path from "node:path";
 import test from "node:test";
 import {
   checkAppImports,
@@ -240,6 +241,43 @@ test("a workspace missing from the model is reported, so new packages cannot sli
   );
   assert.equal(problems.length, 1);
   assert.match(problems[0], /brand-new/);
+});
+
+test("only real workspaces count — a bare directory is not one", async () => {
+  // #71 parked apps/desktop/electron-builder.yml ahead of the package #72 will
+  // build. The first cut counted that directory as a workspace and turned main
+  // red for every agent. npm decides what a workspace is: package.json.
+  const { mkdtemp, mkdir, writeFile } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { spawnSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const archCheck = path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "arch-check.mjs",
+  );
+
+  const root = await mkdtemp(path.join(tmpdir(), "ot-arch-"));
+  await mkdir(path.join(root, "apps", "desktop"), { recursive: true });
+  await writeFile(
+    path.join(root, "apps/desktop/electron-builder.yml"),
+    "appId: x\n",
+  );
+  await mkdir(path.join(root, "apps", "web", "src"), { recursive: true });
+  await writeFile(
+    path.join(root, "apps/web/package.json"),
+    '{"name":"@opentavi/web"}\n',
+  );
+
+  const out = spawnSync(process.execPath, [archCheck, "--graph"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  assert.doesNotMatch(
+    out.stdout,
+    /desktop/,
+    "a config file alone is not a workspace",
+  );
+  assert.match(out.stdout, /web/, "a directory with package.json is");
 });
 
 // ------------------------------------------------------- the real model holds

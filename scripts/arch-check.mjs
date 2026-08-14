@@ -129,6 +129,21 @@ export function checkModelCoverage(workspaces, allowed = ALLOWED) {
 
 // ------------------------------------------------------------------------ CLI
 
+/**
+ * A workspace is a directory with a package.json — npm's own definition.
+ *
+ * The first cut treated every directory under packages/ and apps/ as one, and
+ * turned main red the moment #71 landed `apps/desktop/electron-builder.yml`:
+ * a config file parked ahead of the package that #72 will build. npm did not
+ * consider it a workspace and neither should this. The guard still bites the
+ * moment that package.json appears, which is when there is a contract to state.
+ */
+function isWorkspace(dir) {
+  return (
+    statSync(dir).isDirectory() && existsSync(path.join(dir, "package.json"))
+  );
+}
+
 function sourceFiles(dir) {
   const out = [];
   if (!existsSync(dir)) return out;
@@ -149,7 +164,7 @@ function run(root, { graph }) {
     const groupDir = path.join(root, group);
     if (!existsSync(groupDir)) continue;
     for (const name of readdirSync(groupDir)) {
-      if (!statSync(path.join(groupDir, name)).isDirectory()) continue;
+      if (!isWorkspace(path.join(groupDir, name))) continue;
       workspaces.push(name);
       // A dependency counts as type-only for the whole workspace only if every
       // file that imports it does so type-only.
