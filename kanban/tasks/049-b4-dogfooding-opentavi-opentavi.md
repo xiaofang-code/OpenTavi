@@ -1,16 +1,18 @@
 ---
 id: 49
 title: B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天
-status: review
+status: backlog
 priority: high
 created: 2026-08-13T17:19:15.5611493+08:00
-updated: 2026-08-13T17:39:27.3545026+08:00
+updated: 2026-08-14T08:57:45.4705564+08:00
 started: 2026-08-13T17:36:30.6179589+08:00
 tags:
     - dogfood
     - acceptance
 depends_on:
     - 48
+blocked: true
+block_reason: '只剩一条真阻塞：五天 dogfooding 需要真实日历天数 1-5，压不动。原来的两条（main typecheck 红、pi-ai 密钥未落盘）已分别由 #56 与 #60 解决，main 现在绿（d1248c1，125 tests / 124 pass，lint 干净，docs:check ok）。Day 0 记录见 docs/notes/dogfood-log.md。可以重开。'
 class: standard
 ---
 
@@ -46,3 +48,9 @@ class: standard
 
 [[2026-08-13]] Thu 17:39
 Day 0 / window-0 only: cannot start 5-day count. Chat no keys, workspace root null, Agent still demo factory. Log: docs/notes/dogfood-log.md. Waiting on #50 #51 #53 and calendar days 1-5.
+
+[[2026-08-13]] Thu 17:44
+Parked after finishing #52. Dogfood still needs calendar days 1-5 plus #51/#53 (keys + workspace relink). Day 0 already in docs/notes/dogfood-log.md. Do not mark done.
+
+[[2026-08-13]] Thu 17:51
+PM 审核：不通过。dev 窗口的判断是对的——Day 0 都没走完（chat 无 keys、workspace root null、Agent 仍是 demo factory），当时坚持不标 done 是正确的。现 #50/#51/#53 已完成，但 main 又红了，且合流关卡从未装钩子。退回 backlog 并标记 blocked。

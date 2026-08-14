@@ -488,3 +488,12 @@
 {"timestamp":"2026-08-13T18:44:24.2758061+08:00","action":"move","task_id":62,"detail":"in-progress -\u003e done"}
 {"timestamp":"2026-08-13T18:44:24.5003317+08:00","action":"edit","task_id":62,"detail":"D2 知识库与上下文恢复：docs 入口 + STATUS + worktree 约定"}
 {"timestamp":"2026-08-13T18:44:24.5149674+08:00","action":"release","task_id":62,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T08:47:38.2722215+08:00","action":"create","task_id":64,"detail":"D4 docs:check 把文档一致性变成机器判定"}
+{"timestamp":"2026-08-14T08:47:42.2678475+08:00","action":"edit","task_id":64,"detail":"D4 docs:check 把文档一致性变成机器判定"}
+{"timestamp":"2026-08-14T08:47:42.2857584+08:00","action":"claim","task_id":64,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T08:47:42.4736891+08:00","action":"move","task_id":64,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T08:57:28.3528554+08:00","action":"edit","task_id":64,"detail":"D4 docs:check 把文档一致性变成机器判定"}
+{"timestamp":"2026-08-14T08:57:28.5771612+08:00","action":"move","task_id":64,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T08:57:28.7750956+08:00","action":"edit","task_id":64,"detail":"D4 docs:check 把文档一致性变成机器判定"}
+{"timestamp":"2026-08-14T08:57:28.7940617+08:00","action":"release","task_id":64,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T08:57:45.4736455+08:00","action":"edit","task_id":49,"detail":"B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天"}
