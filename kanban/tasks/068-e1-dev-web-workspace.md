@@ -1,17 +1,16 @@
 ---
 id: 68
 title: E1 修 dev:web 启动失败：workspace 包解析策略不统一
-status: in-progress
+status: done
 priority: critical
 created: 2026-08-14T10:27:52.1271974+08:00
-updated: 2026-08-14T10:32:02.5870813+08:00
+updated: 2026-08-14T10:43:36.4992333+08:00
 started: 2026-08-14T10:32:02.6460644+08:00
+completed: 2026-08-14T10:43:36.3219891+08:00
 tags:
     - fix
     - blocker
     - workbench
-claimed_by: grok-dev-1
-claimed_at: 2026-08-14T10:32:02.5870813+08:00
 class: standard
 ---
 
@@ -56,3 +55,9 @@ tsc 认这个写法，tsx 也认（会把 .js 解析回 .ts）。但 Vite 加载
 npm run dev:web 真的起来，浏览器打开 127.0.0.1:5173 能出界面。
 附实际启动输出与一张截图或 curl 结果。
 npm run verify 仍全绿。
+
+[[2026-08-14]] Fri 10:33
+Claimed by grok-dev-1. Worktree: ../.opentavi-wt/68-dev-web-workspace. Choosing Vite-under-tsx (B variant): aliases do not apply to native Node config load; A needs tsc; C breaks Node daemon.
+
+[[2026-08-14]] Fri 10:43
+Chose Vite-under-tsx (B variant). A needs tsc; C breaks daemon; Vite alias does not apply to config load. apps/web/scripts/vite.mjs. curl GET / and /api/workspaces 200. Also registered ADR-005 in docs/README.md so docs:check could pass.

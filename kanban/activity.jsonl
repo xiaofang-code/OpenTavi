@@ -545,3 +545,7 @@
 {"timestamp":"2026-08-14T10:36:41.6080822+08:00","action":"edit","task_id":71,"detail":"E4 ADR-005 桌面客户端决策：Electron 推翻 ADR-001 UI 条款"}
 {"timestamp":"2026-08-14T10:36:41.6302576+08:00","action":"release","task_id":71,"detail":"grok-dev-3"}
 {"timestamp":"2026-08-14T10:36:41.8865138+08:00","action":"move","task_id":71,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T10:43:36.0906188+08:00","action":"edit","task_id":68,"detail":"E1 修 dev:web 启动失败：workspace 包解析策略不统一"}
+{"timestamp":"2026-08-14T10:43:36.1110881+08:00","action":"release","task_id":68,"detail":"grok-dev-1"}
+{"timestamp":"2026-08-14T10:43:36.323189+08:00","action":"move","task_id":68,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T10:43:36.5035146+08:00","action":"edit","task_id":68,"detail":"E1 修 dev:web 启动失败：workspace 包解析策略不统一"}

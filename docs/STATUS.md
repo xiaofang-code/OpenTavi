@@ -5,13 +5,13 @@
 > **谁维护**：每次 `npm run merge-verified` 成功后，合流者更新「阶段 / 健康度 / 下一步」三段。下方 board 块由 `kanban-md context --write-to docs/STATUS.md` 自动重写，**不要手改**。
 
 - 最后更新：2026-08-14
-- 更新者：claude-dev-1（#67）
+- 更新者：grok-dev-1（#68）
 
 ---
 
 ## 阶段
 
-**阶段 0–3 的原始批次（#29–#48）已全部 done。** 现在在 **C 系列**——dogfooding（#49）实测撞出来的缺口修补，以及 **D 系列**——工作流本身的债。
+**阶段 0–3 的原始批次（#29–#48）已全部 done。** C / D 系列也已收口。现在在 **E 系列**——应用真的能启动，以及桌面壳。
 
 | 批次 | 内容 | 状态 |
 |---|---|---|
@@ -21,7 +21,8 @@
 | 3 验收 | #38 阶段2 / #39 阶段3 | done |
 | 4 定义完成 | #40 ADR-003 | done |
 | **C 缺口** | #54 hooks · #55 提交纪律 · #56 修 main · #57 精华对照 · #58 Pi Extension · #59 Memory · #60 密钥落盘 · #61 ACP 投影 | done |
-| **D 工作流** | #62 知识库/STATUS/worktree 回收/关卡并发 · #64 docs:check · #65 arch:check · #66 关卡提速 · #67 CI 就绪 | done（#63 未做） |
+| **D 工作流** | #62 知识库/STATUS/worktree 回收 · #63 scripts lint · #64 docs:check · #65 arch:check · #66 关卡提速 · #67 CI 就绪 | done |
+| **E 启动 / 桌面** | #68 Vite 走 tsx · #71 ADR-005 | #68/#71 done；#69 冒烟 · #70 bin · #72 Electron 未做 |
 
 批次划分与依赖图见 [`architecture.md` §5](./architecture.md)。C 系列是 dogfooding 的产物，不在原图里。
 
@@ -31,16 +32,17 @@
 
 | 项 | 状态 | 备注 |
 |---|---|---|
-| `npm run verify` on main | **绿** | 2026-08-14 实测于 `8972c15`，163 tests / 162 pass / 0 fail，全部检查 ok，约 21 秒 |
-| git remote | **无** | `.github/workflows/ci.yml` 从未在托管端执行过 |
+| `npm run verify` on main | **绿** | 2026-08-14 实测于 `2666d3c`，165 tests / 164 pass / 0 fail，约 25 秒 |
+| `npm run dev:web` | **绿** | #68：Vite 经 `apps/web/scripts/vite.mjs`（`node --import tsx`）加载。实测 `GET /` 与 `GET /api/workspaces` 200 |
+| git remote | **有** | `origin` = `github.com/xiaofang-code/OpenTavi.git`。本地仍可能超前 origin；agent 不擅自 push |
 | 合流关卡 | 本地 `npm run merge-verified` | #54 装了 `.githooks/pre-commit`；#62 修好了并发下永远过不了的干净判定 |
 | worktree 回收 | 自动（#62） | 合流即回收；手工 `npm run wt:prune` |
 | 架构依赖方向 | 机器守着（#65） | `npm run arch:check`：ADR-002/004 声明的边逐条抄进 `scripts/arch-model.mjs`；反向边只允许 import type 且须登记；新包不登记会红 |
 | 知识库一致性 | 机器守着（#64） | `npm run docs:check` 已并入 verify：索引登记 / 包表双向 / ADR 反向链 / 断链 / STATUS 自身 |
 | Pi 真实接入 | 已接（#41） | `PI_TO_BUS` 事件名映射曾是最大风险点 |
 | pi-ai 密钥 | 已落盘（#60） | |
-| **`scripts/**` 从未被 lint** | **红** | biome `includes` 只有 `apps/**/*.ts` 与 `packages/**/*.ts`。探测有 13 error + 1 warning。见 #63 |
-| **无 git remote** | **红** | ci.yml 已就绪（#67 修了浅克隆陷阱）但从未执行过。无 CI、无 review、无备份——待用户指定 remote 去处 |
+| `scripts/**` lint | **绿** | #63 已纳入 biome |
+| **启动无机器判定** | **红** | #68 修好了一次；下次还会绿着崩。见 #69 |
 
 ## 阻塞
 
@@ -48,10 +50,11 @@
 
 ## 下一步
 
-1. **建 git remote** —— 健康度表里最重的一条红。ci.yml 已就绪，接上就有 CI / review / 备份。需要用户指定去处，agent 不擅自对外推送
-2. **重开 #49 dogfooding** —— 前置条件（main 绿 + 密钥落盘）都满足了
-3. #63 把 `scripts/**` 纳入 lint
-4. 之后回到 ADR-003 的 D1–D12 用户路径
+1. **#69 E2** —— 把「能启动」做成 verify 里的冒烟，否则 #68 还会再丢一次
+2. **#70 E3** —— 独立进程入口（bin + createWebHost + 前端产物）
+3. **#72 E5** —— ADR-005 的 Electron 壳
+4. **#49 dogfooding** —— 只剩真实日历天数；不要标 done
+5. origin 已在，但是否 push / 是否开 PR 由用户定
 
 ### 规模化评审（2026-08-14）的结论
 
@@ -85,5 +88,9 @@
 <!-- BEGIN kanban-md context -->
 ## Board: OpenTavi
 
-**66 tasks** | 0 active | 0 blocked | 0 overdue
+**71 tasks** | 0 active | 1 blocked | 0 overdue
+
+### Blocked
+
+- **#49** B4 dogfooding：用 OpenTavi 开发 OpenTavi 五天 (high) — 先做 E 系列：应用当前启动即崩（#68），dogfooding 五天会全是「回去用别的工具」。等 #68/#69/#70 落地、能真实启动后重开。
 <!-- END kanban-md context -->
