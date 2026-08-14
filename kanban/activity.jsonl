@@ -585,3 +585,15 @@
 {"timestamp":"2026-08-14T15:23:39.7001462+08:00","action":"edit","task_id":74,"detail":"F2 修订 ADR-005：remote 已建 mac 账号申请中 Windows 不签名有实证"}
 {"timestamp":"2026-08-14T15:23:39.7146883+08:00","action":"release","task_id":74,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-14T15:23:40.1938893+08:00","action":"move","task_id":74,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T15:23:43.1886492+08:00","action":"claim","task_id":75,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-14T15:23:43.209878+08:00","action":"move","task_id":75,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T15:24:32.1943427+08:00","action":"edit","task_id":75,"detail":"F3 release CI：对标 Proma 三 job 矩阵发 GitHub Releases"}
+{"timestamp":"2026-08-14T15:24:57.457495+08:00","action":"create","task_id":77,"detail":"E: CI 首次执行即红：fixture 依赖开发机的 git 身份"}
+{"timestamp":"2026-08-14T15:25:04.212489+08:00","action":"edit","task_id":77,"detail":"E: CI 首次执行即红：fixture 依赖开发机的 git 身份"}
+{"timestamp":"2026-08-14T15:25:04.2417322+08:00","action":"claim","task_id":77,"detail":"claude-dev-1"}
+{"timestamp":"2026-08-14T15:25:04.4974908+08:00","action":"move","task_id":77,"detail":"backlog -\u003e in-progress"}
+{"timestamp":"2026-08-14T15:28:51.3053143+08:00","action":"edit","task_id":75,"detail":"F3 release CI：对标 Proma 三 job 矩阵发 GitHub Releases"}
+{"timestamp":"2026-08-14T15:40:32.2997198+08:00","action":"edit","task_id":75,"detail":"F3 release CI：对标 Proma 三 job 矩阵发 GitHub Releases"}
+{"timestamp":"2026-08-14T15:40:32.547072+08:00","action":"edit","task_id":75,"detail":"F3 release CI：对标 Proma 三 job 矩阵发 GitHub Releases"}
+{"timestamp":"2026-08-14T15:40:32.5647073+08:00","action":"release","task_id":75,"detail":"grok-dev-2"}
+{"timestamp":"2026-08-14T15:40:32.8583292+08:00","action":"move","task_id":75,"detail":"in-progress -\u003e done"}
