@@ -40,4 +40,4 @@
 
 - workspace `*` 依赖不能靠打包后再 `npm install`；要在构建机 staging `extraResources/host`。
 - Windows 上 `.node` 路径里如果还有 asar 虚拟盘符，Pi 的 native 绑定会找不到。host 子进程避开这个问题。
-- 未签名安装包会撞 SmartScreen（ADR-005 / 待 F2 改写）。不当成本卡失败。
+- 未签名安装包会撞 SmartScreen（ADR-005 §5）。不当成本卡失败。怎么发见 [release.md](./release.md)。

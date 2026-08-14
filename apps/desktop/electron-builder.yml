@@ -52,3 +52,18 @@ win:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
+
+# Unsigned until F4 (Apple account). identity: null stops builder hunting for a cert.
+mac:
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  identity: null
+  target:
+    - dmg
+    - zip
+
+publish:
+  provider: github
+  owner: xiaofang-code
+  repo: OpenTavi

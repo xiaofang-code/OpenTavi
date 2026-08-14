@@ -28,6 +28,7 @@ export const LAYERS = {
   push: "控制面",
   web: "产品",
   pwa: "产品",
+  desktop: "产品",
 };
 
 export const CONTROL_PLANE = ["daemon", "bridge", "pairing", "push"];
@@ -64,6 +65,8 @@ export const ALLOWED = {
   push: [],
   pwa: ["event-bus"],
   web: ["event-bus"],
+  // ADR-005：Electron 主进程只 spawn host，禁止 import @opentavi/* 进 renderer / main。
+  desktop: [],
 };
 
 /**

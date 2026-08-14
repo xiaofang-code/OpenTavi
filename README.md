@@ -33,6 +33,13 @@ npm start
 
 开发循环仍用 `npm run dev:web`（Vite + 热更新）。桌面壳（#72）会启动同一个 host。
 
+## 桌面安装包
+
+从 [GitHub Releases](https://github.com/xiaofang-code/OpenTavi/releases) 下载（打 `v*` tag 后由 [Release 流水线](docs/notes/release.md) 上传）。
+
+- **Windows x64**：第一期**不签名**（对标 Proma）。SmartScreen 会显示「Windows 已保护你的电脑」→ 点「更多信息」→「仍要运行」。这是预期行为，不是安装失败。
+- **macOS**：未公证包会被 Gatekeeper 判成「已损坏」，普通用户等 Apple 账号下来（F4）再发。CI 可以先出未签名包给开发自用。
+
 ## 开发
 
 模块边界见 [docs/adr/002-modules.md](docs/adr/002-modules.md)（不要按建设手册 §5 的旧骨架理解目录）。
