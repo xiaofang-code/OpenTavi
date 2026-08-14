@@ -541,3 +541,7 @@
 {"timestamp":"2026-08-14T10:36:17.6789079+08:00","action":"edit","task_id":63,"detail":"D3 把 scripts/** 纳入 lint：biome includes 漏了整个目录"}
 {"timestamp":"2026-08-14T10:36:17.7056352+08:00","action":"release","task_id":63,"detail":"grok-dev-2"}
 {"timestamp":"2026-08-14T10:36:18.1596782+08:00","action":"move","task_id":63,"detail":"in-progress -\u003e done"}
+{"timestamp":"2026-08-14T10:36:41.4283572+08:00","action":"edit","task_id":71,"detail":"E4 ADR-005 桌面客户端决策：Electron 推翻 ADR-001 UI 条款"}
+{"timestamp":"2026-08-14T10:36:41.6080822+08:00","action":"edit","task_id":71,"detail":"E4 ADR-005 桌面客户端决策：Electron 推翻 ADR-001 UI 条款"}
+{"timestamp":"2026-08-14T10:36:41.6302576+08:00","action":"release","task_id":71,"detail":"grok-dev-3"}
+{"timestamp":"2026-08-14T10:36:41.8865138+08:00","action":"move","task_id":71,"detail":"in-progress -\u003e done"}

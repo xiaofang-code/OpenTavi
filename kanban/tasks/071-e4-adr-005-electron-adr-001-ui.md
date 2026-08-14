@@ -1,10 +1,12 @@
 ---
 id: 71
 title: E4 ADR-005 桌面客户端决策：Electron 推翻 ADR-001 UI 条款
-status: backlog
+status: done
 priority: critical
 created: 2026-08-14T10:28:31.3402005+08:00
-updated: 2026-08-14T10:28:31.3402005+08:00
+updated: 2026-08-14T10:36:41.8544488+08:00
+started: 2026-08-14T10:32:33.3133637+08:00
+completed: 2026-08-14T10:36:41.8855213+08:00
 tags:
     - decision
     - adr
@@ -45,3 +47,6 @@ docs/adr/005-desktop-client.md，格式对齐 ADR-001/002/004（决定 / 选项�
 ## 注意
 
 第 5 条和第 7 条需要用户决策（花钱、建 remote），遇到就停下来问，不要替用户决定。
+
+[[2026-08-14]] Fri 10:36
+ADR-005: Web+Electron coexist. Host stays a Node child. First period: unsigned Windows only, no updater, no mac until remote. Signing/remote left for the user. Merged task/71-adr-005-desktop.
