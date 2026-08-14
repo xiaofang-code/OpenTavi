@@ -1,4 +1,4 @@
-import { type ChildProcess, spawn } from "node:child_process";
+import { spawn } from "node:child_process";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,8 +6,8 @@ import {
   app,
   BrowserWindow,
   dialog,
-  session as electronSession,
   Menu,
+  session as electronSession,
 } from "electron";
 import {
   contentSecurityPolicy,
@@ -18,16 +18,11 @@ import {
   relinkRequest,
   resolveHostLayout,
   windowWebPreferences,
-} from "./host-spawn.js";
+} from "../dist/host-spawn.js";
 
-const repoRoot = join(
-  dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-  "..",
-);
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
-let hostProcess: ChildProcess | undefined;
+let hostProcess;
 let hostUrl = "";
 
 function layout() {
@@ -38,7 +33,7 @@ function layout() {
   });
 }
 
-function spawnHost(): Promise<string> {
+function spawnHost() {
   const node = hostNodePath(
     process.execPath,
     process.env.PATH ?? "",
@@ -68,7 +63,7 @@ function spawnHost(): Promise<string> {
       reject(new Error("host did not print a listen url within 30s"));
     }, 30_000);
     let buf = "";
-    const onData = (chunk: Buffer) => {
+    const onData = (chunk) => {
       buf += chunk.toString("utf8");
       for (const line of buf.split(/\r?\n/)) {
         const url = parseHostReadyLine(line);
@@ -82,7 +77,7 @@ function spawnHost(): Promise<string> {
       }
     };
     child.stdout?.on("data", onData);
-    child.stderr?.on("data", (chunk: Buffer) => {
+    child.stderr?.on("data", (chunk) => {
       process.stderr.write(chunk);
     });
     child.once("error", (err) => {
@@ -100,16 +95,14 @@ function spawnHost(): Promise<string> {
   });
 }
 
-async function bindWorkspace(win: BrowserWindow): Promise<void> {
+async function bindWorkspace(win) {
   if (!hostUrl) return;
   const picked = await dialog.showOpenDialog(win, {
     properties: ["openDirectory"],
     title: "Bind project folder",
   });
   if (picked.canceled || !picked.filePaths[0]) return;
-  const listed = (await fetch(`${hostUrl}/api/workspaces`).then((r) =>
-    r.json(),
-  )) as { workspaces: Array<{ id: string }> };
+  const listed = await fetch(`${hostUrl}/api/workspaces`).then((r) => r.json());
   const ws = listed.workspaces[0];
   if (!ws) return;
   const req = relinkRequest(hostUrl, ws.id, picked.filePaths[0]);
@@ -117,30 +110,31 @@ async function bindWorkspace(win: BrowserWindow): Promise<void> {
   win.reload();
 }
 
-function installMenu(win: BrowserWindow): void {
-  const template: Electron.MenuItemConstructorOptions[] = [
-    {
-      label: "File",
-      submenu: [
-        {
-          label: "Bind project folder…",
-          click: () => {
-            void bindWorkspace(win);
+function installMenu(win) {
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate([
+      {
+        label: "File",
+        submenu: [
+          {
+            label: "Bind project folder…",
+            click: () => {
+              void bindWorkspace(win);
+            },
           },
-        },
-        { type: "separator" },
-        { role: "quit" },
-      ],
-    },
-    {
-      label: "View",
-      submenu: [{ role: "reload" }, { role: "toggleDevTools" }],
-    },
-  ];
-  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+          { type: "separator" },
+          { role: "quit" },
+        ],
+      },
+      {
+        label: "View",
+        submenu: [{ role: "reload" }, { role: "toggleDevTools" }],
+      },
+    ]),
+  );
 }
 
-function lockNavigation(win: BrowserWindow, origin: string): void {
+function lockNavigation(win, origin) {
   win.webContents.on("will-navigate", (event, url) => {
     if (!isAllowedNavigation(url, origin)) event.preventDefault();
   });
@@ -155,7 +149,7 @@ function lockNavigation(win: BrowserWindow, origin: string): void {
   });
 }
 
-async function createWindow(): Promise<void> {
+async function createWindow() {
   hostUrl = await spawnHost();
   const win = new BrowserWindow({
     width: 1280,
@@ -169,13 +163,13 @@ async function createWindow(): Promise<void> {
   await win.loadURL(hostUrl);
 }
 
-function stopHost(): void {
+function stopHost() {
   if (!hostProcess || hostProcess.killed) return;
   hostProcess.kill();
   hostProcess = undefined;
 }
 
-const quitting = app.whenReady().then(async () => {
+app.whenReady().then(async () => {
   try {
     await createWindow();
   } catch (err) {
@@ -195,5 +189,3 @@ app.on("window-all-closed", () => {
 app.on("before-quit", () => {
   stopHost();
 });
-
-void quitting;

@@ -5,5 +5,5 @@
     "rootDir": "src",
     "lib": ["ES2022"]
   },
-  "include": ["src/main.ts", "src/host-spawn.ts"]
+  "include": ["src/host-spawn.ts"]
 }
