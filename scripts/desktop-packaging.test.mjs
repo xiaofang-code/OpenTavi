@@ -18,16 +18,22 @@ test("Pi native paths stay unpacked; Electron shell files may be asar", () => {
     shouldStayUnpacked("node_modules/@earendil-works/pi-tui/native/win32.node"),
     true,
   );
-  assert.equal(shouldStayUnpacked("node_modules/sharp/build/Release/sharp.node"), true);
+  assert.equal(
+    shouldStayUnpacked("node_modules/sharp/build/Release/sharp.node"),
+    true,
+  );
   assert.equal(shouldStayUnpacked("dist/main.js"), false);
   assert.equal(
     shouldStayUnpacked("node_modules/@earendil-works/pi-ai/dist/index.js"),
     false,
   );
   assert.equal(
-    shouldStayUnpacked("node_modules/@earendil-works/pi-coding-agent/index.js", {
-      hostExtraResources: true,
-    }),
+    shouldStayUnpacked(
+      "node_modules/@earendil-works/pi-coding-agent/index.js",
+      {
+        hostExtraResources: true,
+      },
+    ),
     true,
   );
 });
@@ -37,7 +43,8 @@ test("builder yaml pins electron, unpacks natives, drops workspace links", () =>
   assert.match(yaml, new RegExp(`electronVersion: "${ELECTRON_VERSION}"`));
   assert.match(yaml, /npmRebuild: false/);
   assert.match(yaml, /extraResources\/host/);
-  for (const glob of ASAR_UNPACK) assert.match(yaml, new RegExp(glob.replaceAll("*", "\\*")));
+  for (const glob of ASAR_UNPACK)
+    assert.match(yaml, new RegExp(glob.replaceAll("*", "\\*")));
   for (const glob of FILES_EXCLUDE) {
     assert.ok(yaml.includes(`"!${glob}"`), glob);
   }

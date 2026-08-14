@@ -110,8 +110,18 @@ if (verify.status !== 0) {
 const commit = git(["commit", "-m", `merge: ${branch} (verified)`], {
   stdio: "inherit",
 });
-if (commit.status !== 0)
-  fail("verified merge commit failed", commit.status ?? 1);
+if (commit.status !== 0) {
+  // Abort, do not just exit. Board home is shared: a staged merge left sitting
+  // in the index is the #62 hazard — another agent's `chore(board)` commit
+  // swept one up and it reached main without ever passing the gate. The known
+  // trigger is a missing committer identity (#77), but any commit failure
+  // leaves the same booby trap.
+  git(["merge", "--abort"], { stdio: "inherit" });
+  fail(
+    "verified merge commit failed; merge aborted so nothing is left staged in board home",
+    commit.status ?? 1,
+  );
+}
 console.log(`merged ${branch} onto main after verify`);
 
 // Reclaim is mandatory (AGENTS.md). Never fatal — the merge already landed, and a

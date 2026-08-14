@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -8,6 +9,22 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const mergeVerified = path.join(here, "merge-verified.mjs");
+
+/**
+ * Give the fixture repo its own committer identity, in its own config.
+ *
+ * `git -c user.email=…` only covers the calls this file makes. merge-verified
+ * runs as a separate process and makes its own `git merge` / `git commit`, which
+ * fell through to the developer's global config. That passed on any dev machine
+ * and failed on the first real CI run: GitHub runners have no git identity, so
+ * both merge tests died with "Committer identity unknown" (#77). Writing it into
+ * the repo config means every process working in this directory inherits it.
+ */
+function initRepo(dir) {
+  git(dir, ["init", "-b", "main", "-q"]);
+  git(dir, ["config", "user.email", "gate@test"]);
+  git(dir, ["config", "user.name", "Gate"]);
+}
 
 function git(cwd, args) {
   const result = spawnSync(
@@ -68,7 +85,7 @@ function writePkg(dir, extra = {}) {
  */
 async function fixture() {
   const dir = await mkdtemp(path.join(tmpdir(), "ot-gate-"));
-  git(dir, ["init", "-b", "main", "-q"]);
+  initRepo(dir);
   await mkdir(path.join(dir, "src"));
   await mkdir(path.join(dir, "kanban", "tasks"), { recursive: true });
   await writePkg(dir);
@@ -172,6 +189,38 @@ test("merge-verified still refuses dirty code outside kanban/", async () => {
 // stdout of a merge-verified spawned inside a merge-verified's own verify run
 // proved non-reproducibly flaky (#62) — and a flaky test in the merge gate blocks
 // every agent. Decision logic gets unit tests; this file asserts git outcomes only.
+
+test("a failing commit aborts the merge instead of leaving it staged", async () => {
+  const root = await fixture();
+  // Strip the identity so `git commit` fails after a green verify — exactly the
+  // CI condition, and the only known trigger for the #62 booby trap.
+  git(root, ["config", "--unset", "user.email"]);
+  git(root, ["config", "--unset", "user.name"]);
+  const before = git(root, ["rev-parse", "HEAD"]);
+
+  const attempt = spawnSync(process.execPath, [mergeVerified, "task/good"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      GIT_CONFIG_GLOBAL: "/dev/null",
+      GIT_CONFIG_SYSTEM: "/dev/null",
+    },
+  });
+
+  assert.notEqual(attempt.status, 0);
+  assert.equal(git(root, ["rev-parse", "HEAD"]), before, "main must not move");
+  assert.equal(
+    git(root, ["status", "--porcelain"]),
+    "",
+    "nothing may be left staged for another agent's commit to sweep up",
+  );
+  assert.equal(
+    existsSync(path.join(root, ".git", "MERGE_HEAD")),
+    false,
+    "merge state must be gone",
+  );
+});
 
 test("merge-verified refuses a branch that has not rebased onto main", async () => {
   // Needs main ahead of the branch, the opposite of what fixture() leaves behind.

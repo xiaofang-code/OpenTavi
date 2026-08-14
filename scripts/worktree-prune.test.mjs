@@ -27,6 +27,18 @@ function git(cwd, args) {
   return result.stdout.trim();
 }
 
+/**
+ * Identity goes in the repo's own config, not just on this file's git calls:
+ * worktree-prune runs as a separate process and `git branch -d` / `git worktree`
+ * inherit config from the repo, not from us. CI runners have no global identity
+ * (#77).
+ */
+function initRepo(dir) {
+  git(dir, ["init", "-b", "main", "-q"]);
+  git(dir, ["config", "user.email", "wt@test"]);
+  git(dir, ["config", "user.name", "WT"]);
+}
+
 function runPrune(cwd, args = []) {
   return spawnSync(process.execPath, [prune, ...args], {
     cwd,
@@ -39,7 +51,7 @@ async function fixture() {
   const root = await mkdtemp(path.join(tmpdir(), "ot-wt-"));
   const home = path.join(root, "repo");
   await mkdir(home);
-  git(home, ["init", "-b", "main"]);
+  initRepo(home);
   await writeFile(path.join(home, "a.txt"), "base\n");
   git(home, ["add", "."]);
   git(home, ["commit", "-m", "base"]);
